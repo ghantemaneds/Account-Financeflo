@@ -1,0 +1,31 @@
+<style>
+    .modal[modal-render][index="1"] .modal-dialog {
+        width: 45% !important;
+        max-width: 45% !important;
+    }
+
+    .modal-body {
+        height: 30%;
+    }
+</style>
+<div class="modal-content">
+    <div class="modal-header dialog-header-confirm btn-default">
+        <button type="button" class="close" ng-click="cancelConfirmModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size:30px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title">Approve Transaction List</h4>
+    </div>
+    <!-- {{selectedBankLedgerID}}- -->
+    <div class="modal-body ">
+            <div class="form-horizontal">
+                <div class="form-group" style="padding:0px">
+                    <div class="col-lg-12">
+                        Are you sure you want to Approve All <b>{{ApprovedtransactionCount}}</b> Transaction for <b> {{LedgerNameForApproval}}</b>?
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer ">
+        <button   class="btn btn-cmd btn-danger"  ng-click="cancelConfirmModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" ng-click="ApproveUploadedTransactionList(ApprovalJobID)">Confirm</button>
+    </div>
+</div>

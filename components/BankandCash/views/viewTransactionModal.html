@@ -1,0 +1,236 @@
+<style>
+    .modal-dialog {
+        width: 80% !important;
+    }
+
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .ledger-table-container {
+        max-height: 350px;
+        overflow-y: auto;
+    }
+
+    .table-section-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        padding-bottom: 5px;
+    }
+
+    .custom-toggle {
+        width: 120px;
+        height: 28px;
+        background-color: #f0f0f0;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        display: flex;
+        cursor: pointer;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .custom-toggle .option {
+        width: 50%;
+        text-align: center;
+        line-height: 28px;
+        transition: background-color 0.3s, color 0.3s;
+        border-radius: 20px;
+    }
+
+    .custom-toggle .on {
+        background-color: #2196f3;
+        color: white;
+    }
+
+    .custom-toggle .off {
+        background-color: white;
+        color: black;
+        border-radius: 20px;
+    }
+
+    .hidden-checkbox {
+        display: none;
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm">
+        <button type="button" class="close" ng-click="closeViewModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;">
+            <span aria-hidden="false">&times;</span>
+        </button>
+        <div class="panel-heading">
+            <h4>Transaction No # <strong>{{transaction.transactionNumber}}</strong></h4>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-xs-12 col-md-9 col-lg-12">
+                <!-- Transaction Details -->
+                <!-- <div class="table-section-title">Transaction Details</div> -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <div class="table-section-title" style="margin: 0;">
+                        Transaction Details                   
+                    </div>
+                    <div ng-show="transaction.currencyID > 1">
+                        <div class="custom-toggle" ng-click="toggleState = !toggleState;">
+                            <div class="option" ng-class="{'on': !toggleState, 'off': toggleState}">
+                                INR
+                            </div>
+                            <div class="option" ng-class="{'on': toggleState, 'off': !toggleState}">
+                                {{transaction.currencyCode || 'INR'}}
+                            </div>
+                        </div>
+
+                        <input type="checkbox" class="hidden-checkbox" ng-model="toggleState">
+                    </div>
+                </div>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <td><strong>Transaction Type</strong></td>
+                            <td>{{ transaction.transactionType || 'N/A' }}</td>
+                            <td><strong>Payment Mode</strong></td>
+                            <td>{{ transaction.transactionMode || 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transaction Date</strong></td>
+                            <td>{{ transaction.transactionDate ? (transaction.transactionDate | date:'dd-MMM-yy') : 'N/A' }}</td>
+                            <td><strong>Reference No</strong></td>
+                            <td>{{ transaction.refNumber || 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Doc Ref ID</strong></td>
+                            <td>{{ transaction.docID || 'N/A' }}</td>
+                            <td><strong>Cheque Name</strong></td>
+                            <td>{{ transaction.transactionType.selected.data == '2' ?
+                                (transaction.additionalProps.chequeName || 'N/A') : 'N/A' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Ledger Details Header with Toggle -->
+                <!-- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <div class="table-section-title" style="margin: 0;">
+                        Ledger Details
+                    </div>
+                    <div>
+                        <div class="custom-toggle" ng-click="toggleState = !toggleState;">
+                            <div class="option" ng-class="{'on': !toggleState, 'off': toggleState}">
+                                INR
+                            </div>
+                            <div class="option" ng-class="{'on': toggleState, 'off': !toggleState}">
+                                USD
+                            </div>
+                        </div>
+
+                        <input type="checkbox" class="hidden-checkbox" ng-model="toggleState">
+                    </div>
+                </div> -->
+                <!-- Ledger Table -->
+                <div class="row touch-scroll" ng-init="getViewTransaction(transactionID)">
+                    <div class="col-md-12">
+                        <div class="panel panel-default">
+                            <div class="panel-body" style="padding:0px">
+                                <div class="table-responsive ledger-table-container">
+                                    <table class="table  table-bordered"
+                                        style="table-layout: fixed; width: 100%;">
+                                        <thead class="thead-dark sticky-top" style="background-color: #e5e5e5; color: #000;">
+                                            <tr>
+                                                <td style="width: 50%;"><strong>Ledgers</strong></td>
+                                                <td class="text-right" style="width: 25%;"><strong>Debit</strong></td>
+                                                <td class="text-right" style="width: 25%;"><strong>Credit</strong></td>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-ng-repeat="lineItem in viewList">
+                                            <tr>
+                                                <td>
+                                                    <i class="fa"
+                                                        ng-class="{'fa-chevron-down': !lineItem.isOpen, 'fa-chevron-up': lineItem.isOpen}"
+                                                        ng-click="lineItem.isOpen = !lineItem.isOpen"
+                                                        ng-if="lineItem.costCentersList.length > 0">
+                                                    </i>
+                                                    &nbsp; &nbsp;
+                                                    {{ lineItem.ledgerName }}
+                                                    <i class="fa fa-tag"
+                                                        uib-tooltip="{{lineItem.detailedTags}}"
+                                                        tooltip-append-to-body="true" tooltip-placement="right"
+                                                        ng-click="editReportGroupRow(lineItem)">
+                                                    </i>
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ (toggleState ? lineItem.debit : lineItem.inrDebit) | numberOrNull }}
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ (toggleState ? lineItem.credit : lineItem.inrCredit) | numberOrNull }}
+                                                </td>
+                                            </tr>
+                                            <!-- Cost Center Row -->
+                                            <tr ng-if="lineItem.isOpen">
+                                                <td colspan="3" class="p-0">
+                                                    <div class="accordion-body text-center">
+                                                        <div class="card shadow-sm border-0 d-inline-block"
+                                                            style="width: 50%;">
+                                                            <div class="card-body p-2">
+                                                                <table class="table table-sm table-bordered mb-0">
+                                                                    <tbody>
+                                                                        <tr ng-repeat="cc in lineItem.costCentersList">
+                                                                            <td class="text-left">{{ cc.name }}</td>
+                                                                            <td class="text-right text-primary">
+                                                                                {{ (toggleState ? cc.amount : cc.amount
+                                                                                * transaction.currencyRate) |
+                                                                                numberOrNull }}
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                          <!-- Totals -->
+                                        <!-- <tr>
+                                            <td class="thick-line text-right"><strong></strong></td>
+                                            <td class="thick-line text-right">
+                                                <strong>Total</strong> &nbsp;&nbsp;&nbsp;
+                                                {{ (toggleState ? totalDb : totalDb * transaction.currencyRate) |
+                                                numberOrNull }}
+                                            </td>
+                                            <td class="thick-line text-right">
+                                                {{ (toggleState ? totalCr : totalCr * transaction.currencyRate) |
+                                                numberOrNull }}
+                                            </td>
+                                        </tr> -->
+                                        <tr style="background-color:#f5f5f5; font-weight:bold;">
+    <td class="text-right">Total</td>
+    <td class="text-right">
+        {{ toggleState ? (totalDb | numberOrNull) : (totalInrDb | numberOrNull) }}
+    </td>
+    <td class="text-right">
+        {{ toggleState ? (totalCr | numberOrNull) : (totalInrCr | numberOrNull) }}
+    </td>
+</tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Notes Section -->
+                <div class="row pb-15">
+                    <div class="col-md-12">
+                        <strong>Notes:</strong><br />
+                        {{ transaction.description || 'N/A' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

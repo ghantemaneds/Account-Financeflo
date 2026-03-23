@@ -1,0 +1,29 @@
+ <!-- <style>
+.modal-dialog {
+        width: 70%!important;
+    }
+ </style> -->
+
+
+    <div class="modal-content" cg-busy="promise">
+        <div class="modal-header  btn-info">
+          <button type="button" class="close" ng-click="cancelUpdateResponseModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+          <h4 class="modal-title" ><i class="fa fa-check-square-o"></i>Invoice JSON </h4>		
+        </div>
+        
+        <div class="modal-body">
+            <label style="text-align:left!important"> Response </label>
+            <!-- <div class="col-sm-6" style="width:100%"> -->
+                <textarea class="form-control" style="resize:none" rows="20" name='updateDocResponse' ng-model="updateDocResponse"  required></textarea>
+            <!-- </div> -->
+         
+        </div>
+        
+        <div class="modal-footer ">
+              <button  class="btn  btn-danger"  ng-click="cancelUpdateResponseModal()">Cancel</button>
+           <button  data-dismiss="modal" class="btn  btn-success"  ng-click="updateDocumentResponse(updateDocResponse)">Update</button>
+  
+        </div>
+      </div>
+   
+    

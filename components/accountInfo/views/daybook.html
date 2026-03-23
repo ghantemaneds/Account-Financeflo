@@ -1,0 +1,301 @@
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="AccountController" ng-init="InitDayBook();getAllVoucherList();">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-book"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                                    </strong>
+			Day Book
+            </h2>
+            <div style="display:flex; width: 60%;">
+                <div class="col-md-4" >
+                    <!-- <p>{{SearchBy.selected.id}}</p> -->
+                    <ui-select ng-model="SearchBy.selected" theme="bootstrap" limit="20" search-enabled="true"
+                        reset-search-input="true" ng-disabled="disabled"
+                        on-select="SearchByFunction(SearchBy.selected.Id)" style="color:black;width:100%;" required>
+                        <ui-select-match class="ui-select-match" placeholder="Search By">
+                            {{$select.selected.SearchBy}}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="by in AdvanceSearchList |   filter: $select.search" refresh-delay="0">
+                            <span ng-bind-html="by.SearchBy | highlight: $select.search"></span><br>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+
+                <!-- <p>{{transactionLabel.selected.label}}</p> -->
+
+                <div class="col-md-4"  ng-show="SearchBy.selected.Id ==1">
+                    <ui-select ng-model="transactionLabel.selected" theme="bootstrap" limit="20" search-enabled="false"
+                        reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;"
+                        title="Choose an Status" ng-show="RecentListDisabled"
+                        on-select="getRecentTransactionList($select.selected.label, R)" required>
+                        <ui-select-match class="ui-select-match"
+                            placeholder="Select Type">{{$select.selected.label}}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="type in transactionTypeList | filter: $select.search |  limitTo:$select.limit "
+                            refresh-delay="0">
+                            <span ng-bind-html="type.label | highlight: $select.search"></span>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="col-md-4"  ng-show="SearchBy.selected.Id==2">
+                    <ui-select ng-model="transactionLabel.selected" theme="bootstrap" limit="20" search-enabled="false"
+                        reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;"
+                        title="Choose an Status"
+                        on-select="getDaybookList($select.selected.label,dateRange.start,dateRange.end,accountGroupID.selected.accountGroupID,O)"
+                        required>
+                        <ui-select-match class="ui-select-match" placeholder="Select Type">{{$select.selected.label
+                            }}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="type in transactionTypeList | filter: $select.search | limitTo:$select.limit "
+                            refresh-delay="0">
+                            <span ng-bind-html="type.label | highlight: $select.search"></span>
+                    </ui-select>
+                </div>
+                <div class="col-md-5" ng-show="SearchBy.selected.Id==2">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                        callback="getDaybookList(transactionLabel.selected.label,dateRange.start,dateRange.end,accountGroupID.selected.accountGroupID,O)">
+                    </ta-date-range-picker>
+                </div>
+                <!-- <div class="col-md-2" style="margin-top: -7px;" ng-show="SearchBy.selected.Id==3">
+                                <ui-select ng-model="transactionLabel.selected" theme="bootstrap" limit="20"
+                                    search-enabled="false" reset-search-input="true" ng-disabled="disabled"
+                                    style="color:black;width:100%;" title="Choose an Status"
+                                    on-select="getVoucherTypeList(transactionLabel.selected.label)" required>
+                                    <ui-select-match class="ui-select-match"
+                                        placeholder="Select Type">{{$select.selected.label }}</ui-select-match>
+                                    <ui-select-choices class="ui-select-choices"
+                                        repeat="type in transactionTypeList | filter: $select.search | filter: {statusID:'!0'} | limitTo:$select.limit "
+                                        refresh-delay="0">
+                                        <span ng-bind-html="type.label | highlight: $select.search"></span>
+                                </ui-select>
+                            </div> -->
+                <div class="col-md-4" ng-show="SearchBy.selected.Id==3" >
+                    <!-- <p>{{transaction.selected.voucher_name}}</p> -->
+                    <ui-select ng-model="Vtransaction.selected" theme="bootstrap" limit="20" search-enabled="false"
+                        reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;"
+                        title="Choose Voucher"
+                        on-select="getDaybookVoucherTxList(dateRange.start,dateRange.end,Vtransaction.selected.voucherName)">
+                        <ui-select-match class="ui-select-match"
+                            placeholder="Select Type">{{$select.selected.voucherName}}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="type in MasterVoucherList | filter: $select.search | limitTo:$select.limit "
+                            refresh-delay="0">
+                            <span ng-bind-html="type.voucherName | highlight: $select.search"></span><br>
+                            <small
+                                ng-bind-html="'Voucher Type'+' - '+type.voucherType| highlight: $select.search"></small>
+                    </ui-select>
+                    <!-- on-select="getVoucherTypeList(transaction.transactionType)" -->
+                </div>
+                <div class="col-md-5"  ng-show="SearchBy.selected.Id==3">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                        callback="getDaybookVoucherTxList(dateRange.start,dateRange.end,Vtransaction.selected.voucherName)">
+                    </ta-date-range-picker>
+                </div>
+
+ <!-- Date Range -->
+                <div class="col-md-5" ng-show="SearchBy.selected.Id==4"
+                    style="padding-right:6px; flex:0 0 28%; max-width:28%; min-width:260px;">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges">
+                    </ta-date-range-picker>
+                </div>
+
+                <!-- Search (WIDER) -->
+                <div class="col-md-5" ng-show="SearchBy.selected.Id==4"
+                    style="padding-left:6px; flex:1 1 auto; max-width:60%; min-width:380px;">
+                    <div class="input-group" style="width:100%;">
+                        <input type="text" class="form-control" placeholder="Search" popover-placement="top"
+                            popover="I appeared on focus! Click away and I'll vanish..." popover-trigger="focus" ng-model="SearchText"
+                            popover-append-to-body="true">
+
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" ng-click="getDayBookTransactionListBySearchText(dateRange.start,dateRange.end , SearchText)" ng-disabled="!SearchText" uib-tooltip="Search By Particular Text" tooltip-placement="bottom">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <button class="btn btn-primary btn-m " type="button" ng-click="InitDayBook();" title="Refresh DayBook" style="margin-top: -5px;margin-right: 5px;"  uib-tooltip="Refresh Screen" tooltip-placement="bottom">
+                    <i class="fas fa-sync"></i> </button>
+                <button class="btn btn-primary btn-m " type="button" style="margin-top: -5px;margin-right: 5px;"  uib-tooltip="Print Daybook Data" tooltip-placement="bottom"
+                    ng-click="DayBookPrintLedgerStatement(SearchBy.selected.data,transactionLabel.selected.label,transaction.selected.voucher_name,Vtransaction.selected.voucherName,dateRange.start,dateRange.end)">
+                    <i class="fas fa-print"></i></button>
+		<button class="btn btn-primary btn-m " type="button" style="margin-top: -5px;margin-right: 5px;" uib-tooltip="Excel Export" tooltip-placement="bottom"
+                    ng-click="ExportToDayBookExcel(dayBookList.data)">
+                    <i class="fas fa-file-excel"></i></button>
+                <button class="btn btn-primary btn-m " type="button" ng-show="SearchBy.selected.Id==2" style="margin-top: -5px;margin-right: 5px;"  uib-tooltip="Tally XML" tooltip-placement="bottom"
+                    ng-click="downloadVoucherXMLTxTypeScreen(transactionLabel.selected.label,dateRange.start,dateRange.end)">
+                    <i class="fas fa-download"></i></button>
+                <div class="btn-group" uib-dropdown dropdown-append-to-body>
+                    <button uib-dropdown-toggle class="btn btn-primary btn-m dropdown-toggle" type="button" style="margin-top: -5px;margin-right: 5px;"
+                        ng-click="popoverOpened=false;popoverOpened1=false;popoverOpened2=false"> Add Transaction
+                        <span class="caret"></span> </button>
+                    <ul class="dropdown-menu-right" uib-dropdown-menu role="menu" aria-labelledby="split-button">
+                        <!-- <li role="menuitem"><a href="javascript:void(0)" disable-double-click
+                                            ng-click="getAddLedgerScreen()">
+                                            <i class="fa fa-plus"></i> Add Ledger</a>
+                                    </li>
+
+                                    <li role="menuitem"><a href="javascript:void(0)" disable-double-click
+                                            ng-click="getUpdateLedgerScreen(ledger.selected)">
+                                            <i class="fa fa-edit"></i> Update Ledger</a>
+                                    </li>
+                                    <li role="menuitem"><a href="javascript:void(0)" disable-double-click
+                                            ng-click="getDeleteLedgerScreen(ledger.selected)">
+                                            <i class="fa fa-trash"></i> Delete Ledger</a>
+                                    </li> -->
+
+                        <li role="menuitem" ng-init="popoverOpened=false"><a href="javascript:void(0)"
+                                disable-double-click uib-popover-template="'SingleEntryTemplate.html'"
+                                popover-is-open="popoverOpened" popover-append-to-body="true"
+                                ng-click="popoverOpened1=false;popoverOpened2=false;$event.stopPropagation()"
+                                popover-placement="left" popover-trigger="click"
+                                popover-title="Single Entry Transactions"><i class="fas fa-caret-left "></i>Single Entry
+                                Transactions</a>
+                        </li>
+
+                        <li role="menuitem" ng-init="popoverOpened1=false"><a href="javascript:void(0)"
+                                disable-double-click uib-popover-template="'DoubleEntryTemplate.html'"
+                                popover-is-open="popoverOpened1" popover-append-to-body="true"
+                                ng-click="popoverOpened=false;popoverOpened2=false;$event.stopPropagation()"
+                                popover-placement="left" popover-trigger="click"
+                                popover-title="Double Entry Transactions"><i class="fas fa-caret-left "></i>Double Entry
+                                Transactions</a>
+                        </li>
+                        <li role="menuitem"><a href="" ng-click="getSynchReceiptScreen()"><i class="fa fa-receipt"
+                                    aria-hidden="true"></i> Synch Receipts </a></li>
+                        </li>
+                        <!-- <li role="menuitem"><a href="" ng-click="getDaybookStatementScreen()"><i
+                                        class="fa fa-print" aria-hidden="true"></i>Print Statement </a></li>
+                                    </li>-->
+
+                    </ul>
+                </div>
+
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                        <li><a href="#/components/accountInfo/views/chartOfAcc">Chart of Account</a></li>
+                        <hr>
+                        <li><a href="#/components/Transactions/views/transactionApproval">Pending Approval</a></li>
+                        <li><a href="#/components/Transactions/views/memoTransactions">Memo Transaction</a></li>
+                        <li><a href="#/components/accountInfo/views/Ledger-Monthly-Statement">Monthly Ledger Statement</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Daily Transaction Summary</a></li>
+                        <li><a href="#/components/accountInfo/views/dailyCollectionReport">Daily Collection Report </a></li>
+                        <li><a href="#/components/accountInfo/views/InterCompanyTransaction">InterCompany transactionLabel</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <!-- <header class="panel-heading">
+                        <span class="pull-left"
+                            style="font-size:18px; margin-right: 74px;"><strong>DayBook</strong></span>
+                        <span style="display:flex;">
+                           
+                        </span>
+                        <span class="pull-right" style="margin-top: -2%">
+                            <div class="btn-group" uib-dropdown dropdown-append-to-body is-open="status.isopen3">
+                                <button uib-dropdown-toggle class="btn btn-primary btn-sm dropdown-toggle"
+                                    type="button"> Action
+                                    <span class="caret"></span> </button>
+                                <ul class="dropright-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                                    <li role="menuitem"><a href=""><strong>Double Entry Transactions</strong></a>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Sales')"><i class="fa fa-plus"></i>
+                                            Sales</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Purchase')"><i class="fa fa-plus"></i>
+                                            Purchase</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Credit Note')"><i class="fa fa-plus"></i>
+                                            Credit Note</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Debit Note')"><i class="fa fa-plus"></i>
+                                            Debit Note</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Journal')"><i class="fa fa-plus"></i>
+                                            Journal</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Receipt')"><i class="fa fa-plus"></i>
+                                            Receipt</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Payment')"><i class="fa fa-plus"></i>
+                                            Payment</a></li>
+                                    <li role="menuitem"><a style="color: #333;" href=""
+                                            ng-click="getAddTransactionScreen('Contra')"><i class="fa fa-plus"></i>
+                                            Contra</a></li>
+                                    <li role="menuitem"><a href="" ng-click="getSynchReceiptScreen()"><i
+                                                class="fa fa-receipt" aria-hidden="true"></i> Synch Receipts </a></li>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </span> 
+                        <span class="pull-right" style="margin-top: -2%;">
+			
+                    </span>
+
+                    </header> -->
+
+                    <div class="panel-body">
+                        <div id="grid2" ui-grid="dayBookList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid" style="height: calc(100vh - 195px);">
+                            <div class="nodatatxt" ng-if="dayBookList.data.length==0">No Records Found</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/ng-template" id="SingleEntryTemplate.html">
+        <div></div>
+        <div class="form-group" id="action-ul">
+            <ul class="action-ul">
+                <li><a href="javascript:void(0)" ng-click="getAddReceiptModal('Receipt')"><i class="fa fa-plus"></i>Receipt</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddPaymentModal('Payment')"><i class="fa fa-plus"></i>Payment</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddContraModal('Contra')"><i class="fa fa-plus" ></i>Contra</a></li>
+        </div>
+    </script>
+    <script type="text/ng-template" id="DoubleEntryTemplate.html">
+        <div></div>
+        <div class="form-group" id="action-ul">
+            <ul class="action-ul">
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Sales','DayBook')"><i class="fa fa-plus"></i>Sales</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Purchase','DayBook')"><i class="fa fa-plus"></i>Purchase</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Credit Note','DayBook')"><i class="fa fa-plus"></i>Credit Note</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Debit Note','DayBook')"><i class="fa fa-plus"></i>Debit Note</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Journal','DayBook')"><i class="fa fa-plus"></i>Journal</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Receipt','DayBook')"><i class="fa fa-plus"></i>Receipt</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Payment','DayBook')"><i class="fa fa-plus"></i>Payment</a></li>
+                <li><a href="javascript:void(0)" ng-click="getAddTransactionScreen('Contra','DayBook')"><i class="fa fa-plus" ></i>Contra</a></li>
+        </div>
+    </script>
+</div>

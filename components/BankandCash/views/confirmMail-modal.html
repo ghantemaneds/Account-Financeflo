@@ -1,0 +1,27 @@
+
+<div class="modal-content">
+    <div class="modal-header dialog-header-confirm btn-info">
+       <button type="button" class="close" ng-click="cancelConfirmModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+      <h4 class="modal-title">Send Email</h4>
+    </div>
+     <div class="modal-body touch-scroll " >
+    <form role="form" name="emailForm" novalidate >    
+        <div class="form-horizontal">
+        <div class="form-group" style="padding:0px">
+        <input type="text"  class="form-control" name="from"  ng-model="confirmMail.fullName" ng-show="false" ng-show="false" required />
+        <input type="text"  class="form-control" name="description"  ng-model="confirmMail.emailID" ng-show="false" required /> 
+        <div class="col-lg-12">
+           Are you sure you want to send this Receipt via Email to Trasaction ID-<b>{{confirmMail.transactionID}}</b> and Ledger Name-<b>{{confirmMail.ledgerName}}</b>?
+        </div>
+        </div>	
+        </div>
+     </div>
+     
+    <div class="modal-footer ">
+       <!-- <button   class="btn btn-cmd btn-danger"  ng-click="cancelModal()">Cancel</button> -->
+       <button   class="btn btn-cmd btn-success"    ng-click="sendReceiptEmail (confirmMail)">Confirm</button>
+      
+      
+    </div>
+      </form>
+  </div>

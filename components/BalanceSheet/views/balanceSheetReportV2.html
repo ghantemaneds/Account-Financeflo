@@ -1,0 +1,122 @@
+<style>
+    .td-Center {
+        text-align: right;
+    }
+
+    .table-striped>tbody>tr:nth-child(odd)>td,
+    .table-striped>tbody>tr:nth-child(odd)>th {
+        background-color: #fff;
+
+    }
+
+    .panel-body {
+    max-height: 80vh; /* Set the maximum height for the container */
+    overflow-y: scroll; /* Enable vertical scrolling */
+}
+
+</style>
+<div  cg-busy="promise" data-ng-controller="BalanceController"
+    ng-init="getBalanceSheetByLedger(dateRange.start,dateRange.end)">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong> Balance Sheet Report V2 </strong></span>
+                        <span>
+
+                            <div class="col-md-4" style="margin-top: -5px;">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getBalanceSheetByLedger(dateRange.start,dateRange.end) ">
+                                </ta-date-range-picker>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-secondary btn-sm" type="button" uib-tooltip="Print Report"
+                                    tooltip-placement="bottom">
+                                    <a href="" ng-click="printTable()"><i class="fa fa-print"></i><b>Print</b></a>
+                                </button>
+                            </div>
+                        </span>
+                        <span class=" pull-right">
+                            <div class="col-md-4" style="margin-top: -5px;">
+                                <button class="btn btn-default" type="button" ng-click="getBalanceSheetScreen()">
+                                    <i class="fa fa-chart-bar"></i> Standard Format
+                                </button>
+                            </div>
+                        </span>
+
+                        <br>
+                    </header>
+                    <div class="panel-body" id="report">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-striped table-bordered" style="margin-bottom: 0px!important;">
+                                    <thead>
+                                        <tr style="background-color:#f6f6f6;">
+                                            <th>Liability</th>
+                                            <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="Liability in LiaList">
+                                            <td>{{Liability.ledgerName}} </td>
+                                            <td style="text-align: right;"><a style="cursor: pointer;"
+                                                    ng-click="getLedgerDetailsBSScreen(row,Liability)"
+                                                    uib-tooltip="View category details" tooltip-append-to-body="true"
+                                                    tooltip-placement="bottom">{{Liability.closingBalance}}</a></td>
+                                            &nbsp;
+                                            &nbsp;
+                                            &nbsp;
+                                    <tfoot>
+                                        <tr style="background-color:#f6f6f6;">
+                                            <td class="col-lg-10"><b>Total</b></td>
+                                            <td class="col-lg-2" style="text-align: right;">
+                                                &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.totLiability}}</b>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                    </tr>
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-striped table-bordered" style="margin-bottom: 0px!important;">
+                                    <thead>
+                                        <tr style="background-color:#f6f6f6;">
+                                            <th>Asset</th>
+                                            <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="asset in assetList">
+                                            <td>{{asset.ledgerName}}</td>
+                                            <td style="text-align: right;"><a style="cursor: pointer;"
+                                                    ng-click="getLedgerDetailsBSScreen(row,asset)"
+                                                    uib-tooltip="View category details" tooltip-append-to-body="true"
+                                                    tooltip-placement="bottom">{{asset.closingBalance}}</a></td>
+                                            &nbsp;
+                                            &nbsp;
+                                            &nbsp;
+                                    <tfoot>
+                                        <tr style="background-color:#f6f6f6;">
+                                            <td class="col-lg-10"><b>Total</b></td>
+                                            <td class="col-lg-2" style="text-align: right;">
+                                                &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.totAssets}}</b></td>
+                                        </tr>
+                                    </tfoot>
+                                    </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

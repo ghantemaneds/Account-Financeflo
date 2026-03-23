@@ -1,0 +1,26 @@
+<style>
+    .modal-dialog {
+        width: 40% !important;
+    }
+    
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header  btn-success">
+        <button class="close" style="font-weight:bold"></button>
+        <h4 class="modal-title"><i class="fa fa-check-square-o"></i> Success</h4>
+    </div>
+
+    <div class="modal-body">
+        <p class="text-success">{{ledgerData.message}} </p>
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn  btn-danger" ng-click="CancleSuccessModal()">Cancel</button>
+        <button data-dismiss="modal" class="btn  btn-success" ng-click="ConfirmUpload(ledgerData.UploadedData)">Confirm Import</button>
+
+    </div>
+</div>

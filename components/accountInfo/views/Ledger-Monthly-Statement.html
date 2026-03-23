@@ -1,0 +1,122 @@
+<div cg-busy="promise" data-ng-controller="AccountController"
+    ng-init="initViewStatement(ledgerID,dateRange.start,dateRange.end)">
+    <!-- Page Header End -->
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-calendar"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                    </strong>Monthly Ledgers Statement 
+            </h2>
+            <div style="display:flex; width: 55%;">
+                <div class="col-md-8" style="margin-top: -5px;">
+                    <!-- <p>{{ledger.selected.ledgerID }}</p> isHiddenLedgerFilter -->
+                    <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20" reset-search-input="true"
+                        ng-disabled="disabled" style="color:black;width:100%;"
+                        on-select="getSummary(ledger.selected.ledgerID,fyName.selected.startDate,fyName.selected.endDate)"
+                        required>
+                        <ui-select-match
+                            placeholder="Select Ledger">{{$select.selected.strAccountHeadName}}</ui-select-match>
+                        <ui-select-choices
+                            repeat="ledger in masterList | filter: $select.search| limitTo:$select.limit "
+                            refresh-delay="0">
+                            <span ng-switch on="ledger.isPrimary>0">
+                                <span ng-switch-when="true">
+                                    <span
+                                        ng-bind-html="ledger.strAccountHeadName +' [Primary]' | highlight: $select.search"></span><br />
+                                    <small
+                                        ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </span>
+                                <span ng-switch-default>
+                                    <span
+                                        ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                    <small
+                                        ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </span>
+                            </span>
+                    </ui-select>
+                </div>
+                <div class="col-md-4" style="margin-top: -5px;">
+                    <!-- <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getSummary(ledger.selected.ledgerID,dateRange.start,dateRange.end) ">
+                                </ta-date-range-picker> -->
+                    <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false"
+                        reset-search-input="false" ng-disabled="disabled" style="width: 200px; color:black"
+                        on-select="getSummary(ledger.selected.ledgerID,fyName.selected.startDate,fyName.selected.endDate)"
+                        title="Choose an Year">
+                        <ui-select-match class="ui-select-match"
+                            placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search"
+                            refresh-delay="0">
+                            <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;margin-top: -5px;">
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                        <li><a href="#/components/accountInfo/views/chartOfAcc">Chart of Account</a></li>
+                        <hr>
+                        <li><a href="#/components/Transactions/views/transactionApproval">Pending Approval</a></li>
+                        <li><a href="#/components/Transactions/views/memoTransactions">Memo Transaction</a></li>
+                        <li><a href="#/components/accountInfo/views/Ledger-Monthly-Statement">Monthly Ledger
+                                Statement</a>
+                        </li>
+                        <li><a href="#/components/accountInfo/views/ledger">Daily Transaction Summary</a></li>
+                        <li><a href="#/components/accountInfo/views/dailyCollectionReport">Daily Collection Report </a>
+                        </li>
+                        <li><a href="#/components/accountInfo/views/InterCompanyTransaction">InterCompany
+                                transactionLabel</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body">
+                                <div class="panel-body">
+                                    <div id="grid3" ui-grid="monthSummaryList" ui-grid-resize-columns="true"
+                                        ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid"
+                                        style="height:460px">
+                                        <div class="nodatatxt" ng-if="monthSummaryList.data.length==0">No
+                                            Records Found</div>
+                                    </div>
+                                </div>
+                                <!-- <uib-tab heading="Daily Summary"
+                                        ng-click="getDaySummary(ledger.selected.ledgerID,dateRange.start,dateRange.end)"
+                                        index="3">
+                                        <div class="panel-body">
+                                            <div id="grid3" ui-grid="daySummaryList" ui-grid-resize-columns="true"
+                                                ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid"
+                                                style="height:520px">
+                                                <div class="nodatatxt" ng-if="daySummaryList.data.length==0">No
+                                                    Records Found</div>
+                                            </div>
+                                        </div>
+                                    </uib-tab> -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

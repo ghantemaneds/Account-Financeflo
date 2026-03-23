@@ -1,0 +1,435 @@
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<!-- initAllReport -->
+<div cg-busy="promise" data-ng-controller="BalanceController"
+    ng-init="initAllBalanceReport();getBalanceSheetInd(dateRange.start,dateRange.end);">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-file"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                                    </strong>
+Balance Sheet Report
+            </h2>
+            <div style="display:flex; width: 40%;">
+                <div class="col-md-8">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                        callback="getBalanceSheetInd(dateRange.start,dateRange.end);getBalanceSheetTformat(dateRange.start,dateRange.end);getBalanceSheetByReportType(dateRange.start,dateRange.end,'G') ">
+                    </ta-date-range-picker>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <div>
+                    <div class="col-md-4" style="margin-top: -5px;">
+                        <ui-select ng-model="SearchBy.selected" theme="bootstrap" search-enabled="false"
+                            reset-search-input="false" ng-disabled="disabled"
+                            on-select="SearchByFunction(SearchBy.selected.id)" style="width: 166px; color:black"
+                            title="Select Format">
+                            <ui-select-match class="ui-select-match"
+                                placeholder="Select Format">{{$select.selected.SearchBy}}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices"
+                                repeat="by in AdvanceSearchList | orderBy:'-data' | filter: $select.search"
+                                refresh-delay="0">
+                                <span ng-bind-html="by.SearchBy | highlight: $select.search"></span>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+                <div  ng-show="SearchBy.selected.id==3">
+                    <button type="button" ng-if="BalanceSheetSummaryTab.selectedIndex == 1"
+                        ng-click="ExportSummaryToExcel(BalanceSheetSummaryList.data , dateRange.start,dateRange.end)"
+                        class="btn btn-primary btn-m" style="margin-top: -5px;margin-right: 5px;"><i
+                            class="fa fa-file"></i> Excel  Export</button>
+                    <button type="button" ng-if="BalanceSheetSummaryTab.selectedIndex !== 1"
+                        ng-click="ExportToDetailExcel(BalanceSheetStandardDetailList.data , dateRange.start,dateRange.end)"
+                        class="btn btn-primary btn-m" style="margin-top: -5px;margin-right: 5px;"><i
+                            class="fa fa-file"></i> Excel  Export</button>
+                    <button type="button" ng-click="getAIScreen(dateRange.start,dateRange.end,'BalanceSheet')"
+                        class="btn btn-primary btn-m" style="margin-top: -5px;margin-right: 5px;"><i
+                            class="fa fa-robot"></i> AI Analysis</button>
+                </div>
+                <div ng-show="SearchBy.selected.id==3" class="btn-group" uib-dropdown dropdown-append-to-body is-open="status.isopen3"
+                    ng-show="SearchBy.selected.id==3" style="margin-top: -5px;">
+                    <button uib-dropdown-toggle class="btn btn-primary btn-m dropdown-toggle" type="button"> <i
+                            class="fa fa-download"></i>&nbsp;Print
+                        <span class="caret"></span> </button>
+                    <ul class="dropright-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li role="menuitem"><a href=""
+                                ng-click="PrintBalanceSheetReport(dateRange.start,dateRange.end,'G')"><i
+                                    class="fa fa-download"></i> Summary PDF </a></li>
+                        <li role="menuitem"><a href=""
+                                ng-click="PrintBalanceSheetReport(dateRange.start,dateRange.end,'L')"><i
+                                    class="fa fa-download"></i> Detail PDF </a></li>
+                    </ul>
+                </div>
+
+                <!-- Three dots menu -->
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/BalanceSheet/views/balancesheet">BalanceSheet Report</a></li>
+                        <li><a href="#/components/profitLoss/views/profitloss">Profit vs Loss</a></li>
+                        <li><a href="#/components/report/views/cashFlowTformat">Cash FLow Report</a></li>
+                        <li><a href="#/components/Trialbalance/views/trialbalance">Trial Balance Report</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                        <li><a href="#/components/AiAssistant/view/AI-Report">AI Report</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="row">
+                        <div class="panel-body" ng-show="SearchBy.selected.id==1">
+
+                            <div class="col-xs-12 col-md-9 col-lg-12">
+                                <div id="grid2" ui-grid="balanceSheetList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-cellNav ui-grid-tree-view ui-grid-exporter class="grid"
+                                    style="height:480px">
+                                    <div class="nodatatxt" ng-if="balanceSheetList.data.length==0">No Records Found
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-9 col-lg-12" ng-show="SearchBy.selected.id==3">
+                            <uib-tabset class="tab-block" active="BalanceSheetSummaryTab.selectedIndex">
+                                <uib-tab heading="Summary" style="margin-bottom:10px" index="1"
+                                    ng-click="getBalanceSheetByReportType(dateRange.start,dateRange.end,'G')">
+                                    <div class="col-xs-12 col-md-9 col-lg-6">
+                                        <div class="panel-body">
+                                            <div id="grid" ui-grid="HorizontalLiabilityReportList" ui-grid-cellNav
+                                                ui-grid-exporter class="grid" style="height:480px; overflow: hidden;">
+                                                <div class="nodatatxt"
+                                                    ng-if="HorizontalLiabilityReportList.data.length==0">No Records
+                                                    Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-9 col-lg-6">
+                                        <div class="panel-body">
+                                            <div id="grid" ui-grid="HorizontalAssetReportList" ui-grid-cellNav
+                                                ui-grid-exporter class="grid" style="height:480px;">
+                                                <div class="nodatatxt" ng-if="HorizontalAssetReportList.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </uib-tab>
+                                <uib-tab heading="Detail" style="margin-bottom:10px" 
+                                    ng-click="getBalanceSheetByReportType(dateRange.start,dateRange.end,'L')">
+                                    <div class="col-xs-12 col-md-9 col-lg-6">
+                                        <div class="panel-body">
+                                            <div id="grid" ui-grid="HorizontalDetailLiabilityReportList" ui-grid-cellNav
+                                                ui-grid-exporter class="grid" style="height:480px;">
+                                                <div class="nodatatxt"
+                                                    ng-if="HorizontalDetailLiabilityReportList.data.length==0">No
+                                                    Records
+                                                    Found</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-md-9 col-lg-6">
+                                        <div class="panel-body">
+                                            <div id="grid" ui-grid="HorizontalDetailAssetReportList" ui-grid-cellNav
+                                                ui-grid-exporter class="grid" style="height:480px;">
+                                                <div class="nodatatxt"
+                                                    ng-if="HorizontalDetailAssetReportList.data.length==0">No Records
+                                                    Found</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </uib-tab>
+                            </uib-tabset>
+                            <!-- <uib-tabset class="tab-block"  active="BalanceSheetSummaryTab.selectedIndex">
+                            <uib-tab heading="Summary" style="margin-bottom:10px" 
+                            ng-click="getBalanceSheetByReportType(dateRange.start,dateRange.end,'G')" index="1">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Liability</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="Liability in LiaList">
+                                                <td>{{Liability.rootGroupName}} </td>
+                                                <td style="text-align: right;"><a style="cursor: pointer;"
+                                                        ng-click="ViewCategoryDetailsTFormat(Liability.categoryID,Liability.rootGroupName,Liability.txType)"
+                                                        uib-tooltip="View category details"
+                                                        tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{Liability.closingBalance|
+                                                        number:2}}</a></td>
+                                                &nbsp;
+                                                &nbsp;
+                                                &nbsp;
+                                        <tfoot>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <td class="col-lg-10"><b>Total</b></td>
+                                                <td class="col-lg-2" style="text-align: right;">
+                                                    &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.totLiability|number:2}}</b>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                        </tr>
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Asset</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="asset in assetList">
+                                                <td>{{asset.rootGroupName}}</td>
+                                                <td style="text-align: right;"><a style="cursor: pointer;"
+                                                        ng-click="ViewCategoryDetailsTFormat(asset.categoryID,asset.rootGroupName,asset.txType)"
+                                                        uib-tooltip="View category details"
+                                                        tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{asset.closingBalance|
+                                                        number:2}}</a></td>
+                                                &nbsp;
+                                                &nbsp;
+                                                &nbsp;
+                                        <tfoot>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <td class="col-lg-10"><b>Total</b></td>
+                                                <td class="col-lg-2" style="text-align: right;">
+                                                    &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.totAssets|
+                                                        number:2}}</b></td>
+                                            </tr>
+                                        </tfoot>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                            </uib-tab>
+                            <uib-tab heading="Detail" style="margin-bottom:10px" index="2"
+                            ng-click="getBalanceSheetByReportType(dateRange.start,dateRange.end,'L')">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Liability</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="Liability in LiaList">
+                                                <td>{{Liability.ledgerName}} </td>
+                                                <td style="text-align: right;"><a style="cursor: pointer;"
+                                                        ng-click="ViewCategoryDetailsTFormat(Liability.categoryID,Liability.rootGroupName,Liability.txType)"
+                                                        uib-tooltip="View category details"
+                                                        tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{Liability.closingBalance|
+                                                        number:2}}</a></td>
+                                                &nbsp;
+                                                &nbsp;
+                                                &nbsp;
+                                        <tfoot>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <td class="col-lg-10"><b>Total</b></td>
+                                                <td class="col-lg-2" style="text-align: right;">
+                                                    &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.totLiability|
+                                                        number:2}}</b>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                        </tr>
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Asset</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="asset in assetList">
+                                                <td>{{asset.ledgerName}}</td>
+                                                <td style="text-align: right;"><a style="cursor: pointer;"
+                                                        ng-click="ViewCategoryDetailsTFormat(asset.categoryID,asset.rootGroupName,asset.txType)"
+                                                        uib-tooltip="View category details"
+                                                        tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{asset.closingBalance|
+                                                        number:2}}</a></td>
+                                                &nbsp;
+                                                &nbsp;
+                                                &nbsp;
+                                        <tfoot>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <td class="col-lg-10"><b>Total</b></td>
+                                                <td class="col-lg-2" style="text-align: right;">
+                                                    &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.totAssets|
+                                                        number:2}}</b></td>
+                                            </tr>
+                                        </tfoot>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                            </uib-tab>
+                            </uib-tabset> -->
+
+
+                        </div>
+                        <!-- <div class="col-xs-12 col-md-9 col-lg-12" ng-show="SearchBy.selected.id==3" style="max-height: 580px; overflow-y: auto;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Liability</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="Liability in LiaList">
+                                                <td>{{Liability.groupName}} </td>
+                                                <td style="text-align: right;"><a style="cursor: pointer;"
+                                                        ng-click="ViewCategoryDetailsTFormat(Liability.categoryID,Liability.groupName,Liability.txType)"
+                                                        uib-tooltip="View category details"
+                                                        tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{Liability.closingBalance| number:2}}</a></td>
+                                                &nbsp;
+                                                &nbsp;
+                                                &nbsp;
+                                        <tfoot>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <td class="col-lg-10"><b>Total</b></td>
+                                                <td class="col-lg-2" style="text-align: right;">
+                                                    &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.liabilityTotalClosing| number:2}}</b>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                        </tr>
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Asset</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="asset in assetList">
+                                                <td>{{asset.groupName}}</td>
+                                                <td style="text-align: right;"><a style="cursor: pointer;"
+                                                        ng-click="ViewCategoryDetailsTFormat(asset.categoryID,asset.groupName,asset.txType)"
+                                                        uib-tooltip="View category details"
+                                                        tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{asset.closingBalance| number:2}}</a></td>
+                                                &nbsp;
+                                                &nbsp;
+                                                &nbsp;
+                                        <tfoot>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <td class="col-lg-10"><b>Total</b></td>
+                                                <td class="col-lg-2" style="text-align: right;">
+                                                    &nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalList.assetTotalClosing| number:2}}</b></td>
+                                            </tr>
+                                        </tfoot>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div> -->
+
+
+                            <div class="col-xs-12 col-md-9 col-lg-12"  ng-show="SearchBy.selected.id==4">
+                                <uib-tabset class="tab-block">
+                                    <!-- <uib-tab heading="Summary" style="margin-bottom:10px" index="1"
+                                        ng-click="getIncomeReportByGroup(dateRange.start,dateRange.end)">
+                                        <div id="grid2" ui-grid="balanceSheetList" ui-grid-resize-columns="true"
+                                            ui-grid-auto-resize ui-grid-cellNav ui-grid-tree-view ui-grid-exporter
+                                            class="grid" style="height:540px">
+                                            <div class="nodatatxt" ng-if="balanceSheetList.data.length==0">No Records
+                                                Found
+                                            </div>
+                                        </div>
+                                    </uib-tab> -->
+                                    <uib-tab heading="Summary" style="margin-bottom:10px" index="1"  active="BalanceSheetSummaryTab.selectedIndex"
+                                        ng-click="getBalanceSheetByReportType(dateRange.start,dateRange.end,'G')">
+                                        <div id="grid2" ui-grid="BalanceSheetSummaryList" ui-grid-resize-columns="true"
+                                            ui-grid-auto-resize ui-grid-cellNav ui-grid-tree-view ui-grid-exporter
+                                            class="grid" style="height:480px">
+                                            <div class="nodatatxt" ng-if="BalanceSheetSummaryList.data.length==0">No
+                                                Records
+                                                Found
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                    <uib-tab heading="Detail" style="margin-bottom:10px" 
+                                        ng-click="getBalanceSheetByReportType(dateRange.start,dateRange.end,'L')">
+                                        <div id="grid2" ui-grid="BalanceSheetStandardDetailList"
+                                            ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-cellNav
+                                            ui-grid-tree-view ui-grid-exporter class="grid" style="height:480px">
+                                            <div class="nodatatxt"
+                                                ng-if="BalanceSheetStandardDetailList.data.length==0">No Records
+                                                Found
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                </uib-tabset>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

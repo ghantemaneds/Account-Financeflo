@@ -1,0 +1,102 @@
+<!-- Page Header Start -->
+<div cg-busy="promise" data-ng-controller="ReportController">
+  <div class="pageheader">
+    <h2><i class="fa fa-chart-line"></i>Consolidated Reports</h2>
+    <div class="breadcrumb-wrapper hidden-xs">
+      <ol class="breadcrumb">
+
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- Page Header End -->
+<div class="page" ng-controller="ReportController" >
+  <div class="row">
+
+    <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-body" ng-click="getConsolidatedProfitLossFormatModal()" style="cursor: pointer;"
+          title="To get more details about Report" data-toggle="tooltip">
+          <div class="col-xs-3">
+            <div class="counter-icon bg-danger"> <i class="fa fa-chart-bar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-left">
+            <span style="font-size: 16px;"><strong>Profit Vs Loss</strong></span>
+            <p class="text-muted nm">View Consolidated Profit Loss Report</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-body" ng-click="getConsBalanceSheetFormatModal()" style="cursor: pointer;"
+          title="To get more details about Report" data-toggle="tooltip">
+          <div class="col-xs-3">
+            <div class="counter-icon bg-success"> <i class="fa fa-chart-bar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-left">
+            <span style="font-size: 16px;"><strong>Balance Sheet</strong></span>
+            <p class="text-muted nm">View Consolidated Balance Sheet Report</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-body" ng-click="getConsolidatedTrialBalanceScreen()" style="cursor: pointer;"
+          title="To get more details about Report" data-toggle="tooltip">
+          <div class="col-xs-3">
+            <div class="counter-icon bg-warning"> <i class="fa fa-chart-bar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-left">
+            <span style="font-size: 16px;"><strong>Trial Balance </strong></span>
+            <p class="text-muted nm">View Consolidated Trial Balance Report</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-body" ng-click="getConsolidatedFinancialTrailBalanceReport()" style="cursor: pointer;"
+          title="To get more details about Report" data-toggle="tooltip">
+          <div class="col-xs-3">
+            <div class="counter-icon bg-warning"> <i class="fa fa-chart-bar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-left">
+            <span style="font-size: 16px;"><strong>Consolidated Trial Balance </strong></span>
+            <p class="text-muted nm">View Consolidated Trial Balance Report</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-body" ng-click="getConsolidatedFinancialBalanceSheetReport()" style="cursor: pointer;"
+          title="To get more details about Report" data-toggle="tooltip">
+          <div class="col-xs-3">
+            <div class="counter-icon bg-warning"> <i class="fa fa-chart-bar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-left">
+            <span style="font-size: 16px;"><strong>Consolidated BalanceSheet </strong></span>
+            <p class="text-muted nm">View Consolidated BalanceSheet Report</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+      <div class="panel panel-default">
+        <div class="panel-body" ng-click="getConsCashFlowFormatModal()" style="cursor: pointer;"
+          title="To get more details about Report" data-toggle="tooltip">
+          <div class="col-xs-3">
+            <div class="counter-icon bg-info"> <i class="fa fa-chart-bar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-left">
+            <span style="font-size: 16px;"><strong>Cash Flow </strong></span>
+            <p class="text-muted nm">View Consolidated Cash Flow Report</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

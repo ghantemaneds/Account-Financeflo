@@ -1,0 +1,127 @@
+<style>
+    .modal[modal-render][index="1"] .modal-dialog {
+        width: 45% !important;
+        max-width: 45% !important;
+    }
+
+    .modal-body {
+        height: 30%;
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm">
+        <button type="button" class="close" ng-click="closeReportModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="text-large" style="font-size: 15px;"><strong> Cost Center Allocation </strong></span>
+        </div>
+    </div>
+    <div class="modal-body">
+        <form role="form" name="reportGroupForm" novalidate>
+            <div class="row align-items-center" style="margin-bottom: 15px;">
+                <div class="col-md-6 d-flex">
+                    <span style="font-weight: 600; margin-right: 8px; font-size: 15px;">Ledger:</span>
+                    <span style="font-size: 13px;">{{ targetRowForCostCenter.ledgerName }}</span>
+                </div>
+                <div class="col-md-6 d-flex justify-content-end">
+                    <span style="font-weight: 600; margin-right: 8px; font-size: 15px;">Total Amount:</span>
+                    <span style="font-size: 13px;">{{ fixedTotalAmount | number:2 }}</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group" style="padding:3px">
+                        <!-- <label>Cost Center</label><br> -->
+                        <ui-select ng-model="CostCenter.selected" theme="bootstrap" limit="50" name='ledger'
+                            search-enabled="true" reset-search-input="true" style="color:black;width:100%;"
+                            title="Choose CostCenter" remove-selected="true">
+                            <ui-select-match placeholder="Select Cost Center">
+                                {{$select.selected.projectAcronyms }} - {{$select.selected.projectName}}
+                            </ui-select-match>
+                            <ui-select-choices
+                                repeat="query in projectTags | filter: $select.search | limitTo:$select.limit"
+                                refresh-delay="0" ng-hide="!$select.open">
+                                <span ng-bind-html="query.projectAcronyms | highlight: $select.search"></span><br />
+                                <small ng-bind-html="query.projectName | highlight: $select.search"></small>
+                            </ui-select-choices>
+                        </ui-select>
+                        <!-- Validation message for Cost Center -->
+                        <!-- ? Simple validation message -->
+                        <small class="text-danger" ng-if="!CostCenter.selected">Please select a cost center.</small>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="form-group" style="padding:3px">
+                        <!-- <label>Amount <small>(Total should not exceed {{fixedTotalAmount}})</small></label> -->
+                        <input type="text" class="form-control" name='CostCenterItemAmount' placeholder="Amount"
+                            ng-model="CostCenterItem.Amount" ng-maxlength="15" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/"
+                            step="0.01">
+                        <!-- ? Simple validation message -->
+                        <!-- Show error only if amount > remaining -->
+                        <small class="text-danger" ng-if="CostCenterItem.Amount > (fixedTotalAmount - totalValue)">
+                            Amount exceeds remaining total ({{fixedTotalAmount - totalValue | number:2}})
+                        </small>
+
+                        <!-- Show remaining only if amount is valid and remaining > 0 -->
+                        <small class="text-info"
+                            ng-if="!(CostCenterItem.Amount > (fixedTotalAmount - totalValue)) && (fixedTotalAmount - totalValue) > 0">
+                            Remaining amount: {{fixedTotalAmount - totalValue | number:2}}
+                        </small>
+                    </div>
+                </div>
+
+                <div class="col-md-2" style="width: 4.33333%;">
+                    <div class="form-group" style="padding-top:2px">
+                        <button class="btn btn-primary" style="border-radius: 50%;"
+                            ng-disabled="!CostCenter.selected || !CostCenterItem.Amount" uib-tooltip="Add CostCenter"
+                            tooltip-append-to-body="true" tooltip-placement="bottom"
+                            ng-click='DoubleEntryCostCenterList(CostCenter.selected,CostCenterItem.Amount)'>+
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-striped">
+                <thead>
+                    <tr style="font-weight: bold; background-color: #eaeaea;">
+                        <th style="width: 35%;">Cost Center</th>
+                        <th style="text-align: right;">Allocated Amount</th>
+                        <th style="text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody data-ng-repeat="item in costCentersList">
+                    <tr>
+                        <td style="width:35%;">{{item.acronyms}}</td>
+                        <td style="text-align: right;">{{item.amount}}</td>
+                        <td style="text-align: center;"><i class="fa fa-trash"
+                                ng-click="deleteDoubleEntryCostCenterItem($index)"></i></td>
+                    </tr>
+                </tbody>
+
+                <!-- TOTAL ROW -->
+                <tfoot ng-if="costCentersList.length">
+                    <tr style="font-weight: bold; background-color: #f9f9f9;">
+                        <td>Total</td>
+                        <td style="text-align: right;">{{totalValue | number:2}}</td>
+                        <td></td>
+                    </tr>
+                    <!--<tr style="font-weight: bold; background-color: #f9f9f9;">
+                        <td>Remaining</td>
+                        <td style="text-align: right;">{{fixedTotalAmount - totalValue | number:2}}</td>
+                        <td></td>
+                    </tr> -->
+                </tfoot>
+
+            </table>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-cmd btn-danger" ng-click="closeReportModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success"
+            ng-click="reportGroupForm.$valid && SaveCostCenterItemToLedger(costCentersList)"
+            ng-disabled="reportGroupForm.$invalid || !isAmountMatched() || !costCentersList.length">Save</button>
+
+
+    </div>
+</div>

@@ -1,0 +1,118 @@
+<style>
+    .modal-dialog {
+        width: 45% !important;
+        /* overflow-y: initial !important */
+    }
+
+    .modal-body {
+        height: 30%;
+        /* overflow-y: auto; */
+    }
+</style>
+<div class="modal-content" ng-init="" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="text-large" style="font-size: 15px;"><strong> Update Report Group </strong></span>&nbsp;&nbsp;
+            <!-- <strong class="text-small"> </strong> -->
+        </div>
+    </div>
+    <div class="modal-body">
+        <form role="form" name="updateProjectForm" novalidate>
+            <div class="form-horizontal " style="padding:0px">
+                <div class="form-group required-field" style="padding:3px" >
+                    <label class="col-lg-3 control-label" style="padding-top:3px;text-align:left!important">Status
+                    </label>
+                    <!-- <p>{{updateProject.isDeleted}}</p> -->
+                    <div class="col-lg-8">
+                        <label class="ui-radio">
+                            <input type="radio" value="0" ng-model="updateProject.isDeleted">
+                            <span>Active</span></label>
+                        <label class="ui-radio">
+                            <input type="radio" value="1" ng-model="updateProject.isDeleted">
+                            <span>InActive</span></label>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Name</label>
+                    <div class="col-lg-8">
+                        <input type="text" name='projectName' class="form-control " ng-maxlength="100"
+                            ng-model="updateProject.projectName" placeholder=" Cost Center Name" required>
+
+                        <div class="help-block"
+                            ng-show="updateProjectForm.projectName.$dirty && updateProjectForm.projectName.$invalid">
+                            <small class="text-danger" ng-show="updateProjectForm.projectName.$error.required">
+                                Cost Center Name is required
+                            </small>
+                            <small class="text-danger" ng-show="updateProjectForm.projectName.$error.minlength">
+                                Cost Center Name is required to be at least 3 characters
+                            </small>
+                            <small class="text-danger" ng-show="updateProjectForm.projectName.$error.maxlength">
+                                Cost Center Name cannot be longer than 100 characters
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Acroynyms</label>
+                    <div class="col-lg-8">
+                        <input type="text" name='projectAcronyms' class="form-control " ng-maxlength="100"
+                            ng-model="updateProject.projectAcronyms" placeholder="Cost Center Acronyms"
+                            ng-readonly="true" required>
+                        <h6 class="text-danger">* You can not change acronyms after creation.</h6>
+                        <div class="help-block"
+                            ng-show="updateProjectForm.projectAcronyms.$dirty && updateProjectForm.projectAcronyms.$invalid">
+                            <small class="text-danger" ng-show="updateProjectForm.projectAcronyms.$error.required">
+                                Cost Center Acronyms is required
+                            </small>
+                            <small class="text-danger" ng-show="updateProjectForm.projectAcronyms.$error.minlength">
+                                Cost Center Acronyms is required to be at least 3 characters
+                            </small>
+                            <small class="text-danger" ng-show="updateProjectForm.projectAcronyms.$error.maxlength">
+                                Cost Center Acronyms cannot be longer than 100 characters
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group required-field " style="padding:3px">
+                    <label class="col-sm-3 control-label " style="text-align:left!important">Reference ID</label>
+                    <div class="col-lg-8">
+                        <input type="text" name="referenceID" class="form-control" maxlength="30"
+                            ng-model="updateProject.referenceID" placeholder="Reference ID" required>
+                    </div>
+                    <div class="help-block"
+                        ng-show="updateProjectForm.referenceID.$dirty && updateProjectForm.referenceID.$invalid">
+                        <small class="text-danger" ng-show="updateProjectForm.referenceID.$error.required">
+                            Reference ID is required</small>
+                        <small class="text-danger" ng-show="updateProjectForm.referenceID.$error.pattern">
+                            Reference ID is required
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label " style="text-align:left!important">Notes</label>
+                    <div class="col-lg-8">
+                        <textarea class="form-control" style="resize:none" rows="2" maxlength="150"
+                            placeholder="Enter Notes" name='description' ng-model="updateProject.description"
+                            ng-pattern="/^[w+(\s\w+)/&quot&quot\\\]\[:;.|=,+-_&*?<>]+$/" required></textarea>
+                    </div>
+                    <div class="help-block"
+                        ng-show="updateProjectForm.description.$dirty && updateProjectForm.description.$invalid">
+                        <small class="text-danger" ng-show="updateProjectForm.description.$error.required">Notes is
+                            required</small>
+                        <small class="text-danger" ng-show="updateProjectForm.description.$error.pattern">Notes is
+                            required</small>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" disable-double-click
+            ng-click="updateProjectForm.$valid && updateCost(updateProject)"
+            ng-disabled="updateProjectForm.$invalid">Save</button>
+    </div>
+    </form>
+</div>

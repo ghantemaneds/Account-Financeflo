@@ -1,0 +1,27 @@
+<style>
+    .modal-dialog {
+        width: 90%!important;
+    }
+    
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+<div class="modal-content" ng-init="" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm">
+        <button type="button" class="close" ng-click="cancelSynchReceipts()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+         <h4 class="modal-title"><strong>Synch Receipts</strong></h4><br>
+         <ta-date-range-picker ng-model="todaysDateRange" ranges="customRanges" callback="">
+        </ta-date-range-picker>	
+&nbsp;&nbsp;&nbsp;&nbsp;
+          <button class="btn btn-default btn-sm" type="button" uib-tooltip="Synch Receipts"  tooltip-placement="bottom" ng-click="getSynchReceipts(todaysDateRange.start,todaysDateRange.end)"><i class="fas fa-refresh"></i>Synch Receipts</button>
+            </div>
+    
+    <div class="modal-body">
+        <div class="row">
+    
+        </div>
+       
+    </div>
+</div>

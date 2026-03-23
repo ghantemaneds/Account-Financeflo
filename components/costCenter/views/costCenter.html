@@ -1,0 +1,125 @@
+<div cg-busy="promise" data-ng-controller="CostController" ng-init="getAllCostCenterList();getCostCenterCategoryList()">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <!-- <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong>Cost Center</strong></span>
+                        <span>
+                            <div class="col-md-4" style="margin-top: 0px;">
+
+                            </div>
+                        </span>
+                        <span style="margin-left: 65%!important;">
+                            <button class="btn btn-primary btn-sm" type="button" uib-tooltip="New Cost Center"
+                                tooltip-placement="bottom" ng-click="getAddCostCenterModal()"><i class="fas fa-plus btn-xs"></i>
+                                Add Cost Center
+                            </button>
+                        </span>
+                        <span class=" pull-right">
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                    </header>
+                    <div class="panel-body">
+                        <div id="grid3" ui-grid="costCenterList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-cellNav ui-grid-exporter class="grid" style="height:520px">
+                            <div class="nodatatxt" ng-if="costCenterList.data.length==0">No
+                                Records Found</div>
+                        </div>
+
+                    </div>
+                </section> -->
+                <uib-tabset class="tab-block" active="statementTab.selectedIndex" id="nav-tab">
+                    <uib-tab heading="CostCenter" index="1">
+                        <section class="panel panel-default">
+                            <header class="panel-heading">
+                                <!-- <span class="pull-left" style="font-size:18px;"> <strong>Cost Center</strong></span> -->
+                                <span>
+                                    <div class="col-md-4" style="margin-top: 0px;">
+        
+                                    </div>
+                                </span>
+                                <span style="margin-left: 75%!important;">
+                                    <button class="btn btn-primary btn-sm" type="button" uib-tooltip="New Cost Center"
+                                        tooltip-placement="bottom" ng-click="getAddCostCenterModal()"><i class="fas fa-plus btn-xs"></i>
+                                        Add Cost Center
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" type="button" uib-tooltip="C C Category Report"
+                                    tooltip-placement="bottom" ng-click="getCostCenterIncVsExpReport()"><i class="fa fa-chart-bar"></i>
+                                    CostCenter Report
+                                </button>
+                                </span>
+                                <span class=" pull-right">
+                                    <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                                tooltip-placement="bottom"
+                                style="display:inline-block; vertical-align:middle; margin-left:15px;">
+
+                                <span>
+                                    <i class="fa fa-ellipsis-v"
+                                        style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                                        onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                                        onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                                    </i>
+                                </span>
+
+                                <!-- Dropdown menu -->
+                                <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                                    <li><a href="#/components/costCenter/views/costCenter">Cost Center</a></li>
+                                    <li><a href="#/components/costCenter/views/costCenter">cost center categories</a></li>
+                                    <li><a href="#/components/costCenter/views/costCenterAssetVsLiability">Cost Center Asset Vs Liability Report</a></li>
+                                    <li><a href="#/components/costCenter/views/CostCenterIncomeExpenseSummaryReport">Income
+                                            Expense Summary report</a></li>
+                                    <li><a href="#/components/costCenter/views/CostCenterAssetLiabilitySummaryReport">Asset
+                                            Liability Summary Report</a></li>
+                                </ul>
+                            </div>
+                                </span>
+                            </header>
+                            <div class="panel-body">
+                                <div id="grid3" ui-grid="costCenterList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                                    ui-grid-cellNav ui-grid-exporter class="grid" style="height:520px">
+                                    <div class="nodatatxt" ng-if="costCenterList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+        
+                            </div>
+                        </section>
+                    </uib-tab>
+                    <uib-tab heading="CostCenter Category" index="2">
+                        <section class="panel panel-default">
+                            <header class="panel-heading">
+                                <!-- <span class="pull-left" style="font-size:18px;"> <strong>Cost Center Category</strong></span> -->
+                                <span>
+                                    <div class="col-md-4" style="margin-top: 0px;">
+        
+                                    </div>
+                                </span>
+                                <span style="margin-left: 65%!important;">
+                                    <button class="btn btn-primary btn-sm" type="button" uib-tooltip="New C C Category"
+                                        tooltip-placement="bottom" ng-click="getAddCCCategoryModal()"><i class="fas fa-plus btn-xs"></i>
+                                        Add Cost Center Category
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" type="button" uib-tooltip="C C Category Report"
+                                        tooltip-placement="bottom" ng-click="getCCCategoryIncVsExpReport()"><i class="fa fa-chart-bar"></i>
+                                        CostCenter Category Report
+                                    </button>
+                                </span>
+                                <span class=" pull-right">
+                                    <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                                </span>
+                            </header>
+                            <div class="panel-body">
+                                <div id="grid3" ui-grid="CategoryList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                                    ui-grid-cellNav ui-grid-exporter class="grid" style="height:520px">
+                                    <div class="nodatatxt" ng-if="CategoryList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+        
+                            </div>
+                        </section>
+                    </uib-tab>
+                </uib-tabset>
+            </div>
+        </div>
+    </div>
+</div>

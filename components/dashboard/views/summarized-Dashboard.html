@@ -1,0 +1,272 @@
+<!-- Page Header Start -->
+<div class="pageheader" style="padding: 10px!important;">
+    <h2><i class="fa fa-home"></i> Overview </h2>
+    <div class="breadcrumb-wrapper hidden-xs">
+        <ol class="breadcrumb">
+            <li><a href="#">Home</a></li>
+        </ol>
+    </div>
+</div>
+<!-- Page Header End -->
+<!-- Scrollable Dashboard Container -->
+<div class="scrollable-dashboard">
+    <!-- Dashboard Page Content -->
+    <div class="page" data-ng-controller="DashboardController">
+        <!-- Bar Chart Section -->
+        <div class="welcome-message">
+            <h2><strong>Welcome, {{ userName }}!</h2></strong>
+            <p>This is your overview this year.</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <h4 class="nm pad-15"><strong>Statistics</strong></h4>
+                    <div class="panel-body">
+                        <canvas id="myBarChart" chart-data="chartData"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Accounts Overview Section -->
+        <div class="section-header">
+            <h3>Accounts Overview</h3>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+                <div class="panel panel-default">
+                    <h4 class="nm pad-15"><strong>Standard Accounts Category</strong></h4>
+                    <div class="panel-body">
+                        <h3>29</h3>
+                        <p class="text-muted">Total Categories</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="panel panel-default">
+                    <h4 class="nm pad-15"><strong>Group Accounts</strong></h4>
+                    <div class="panel-body">
+                        <h3>15</h3>
+                        <p class="text-muted">Total Group Accounts</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="panel panel-default">
+                    <h4 class="nm pad-15"><strong>General Ledger Accounts</strong></h4>
+                    <div class="panel-body">
+                        <h3>45</h3>
+                        <p class="text-muted">Total Ledger Accounts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+                <div class="panel panel-default">
+                    <h4 class="nm pad-15"><strong>Cost Centers</strong></h4>
+                    <div class="panel-body">
+                        <h3>22</h3>
+                        <p class="text-muted">Total Cost Centers</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="panel panel-default">
+                    <h4 class="nm pad-15"><strong>Cost Center Categories</strong></h4>
+                    <div class="panel-body">
+                        <h3>22</h3>
+                        <p class="text-muted">Total Cost Center Categories</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+   <!-- Financial Dropdown and Table Header -->
+<div class="section-header d-flex justify-content-between align-items-center">
+    <h3>Transaction Summary</h3>
+    <div class="form-group" style="margin-bottom: 0;">
+        <select id="financialYear" class="form-control" data-ng-model="selectedYear" ng-options="year for year in financialYears">
+            <option value="">Select Financial Year</option>
+        </select>
+    </div>
+</div>
+
+<!-- Transaction Summary Table -->
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Count</th>
+                <th>Amount</th>
+                <th>Last Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="transaction in transactionSummary">
+                <td>{{ transaction.type }}</td>
+                <td>{{ transaction.count }}</td>
+                <td>{{ transaction.amount | currency:'?' }}</td>
+                <td>{{ transaction.lastCreated }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+    </div>
+</div>
+
+<!-- Additional Styles -->
+<style>
+    /* Your existing styles... */
+/* Table Header and Row Styling */
+.table thead th {
+    background-color: #199df6; /* Table header background color */
+    color: #fff; /* White text for table header */
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    background-color: #f8f9fa; /* Light background color for table rows */
+    transition: background-color 0.3s ease; /* Smooth hover transition */
+}
+
+/* Alternate row colors for better readability */
+.table tbody tr:nth-child(odd) {
+    background-color: #e9ecef; /* Alternate light gray color */
+}
+
+.table tbody tr:hover {
+    background-color: #d4edda; /* Light green on hover */
+    cursor: pointer; /* Change cursor on hover */
+}
+
+/* Table Borders */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Add spacing between rows */
+    border-radius: 10px;
+    border: none;
+}
+
+/* Table Cells Styling */
+.table th, .table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 15px;
+    border-top: none;
+}
+
+.table tbody td {
+    border-left: 2px solid #b3b6b9; /* Left border for visual separation */
+    border-right: 2px solid #c3c9ce;
+    background-color: #fff;
+}
+
+/* Table Row Borders */
+.table tbody tr {
+    border-radius: 15px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Customize Financial Dropdown */
+#financialYear {
+    width: auto;
+    border: 2px solid #a6a8aa;
+    color: #b1b5ba;
+    font-weight: bold;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    display: inline-block;
+    margin-bottom: 0;
+}
+
+/* Add padding and margin for visual separation */
+.table-responsive {
+    padding: 20px;
+    margin-top: 10px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+
+
+
+
+    .panel {
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+
+    .panel-body {
+        padding: 20px;
+        display: flex; /* Use flexbox for alignment */
+        align-items: center; /* Center items vertically */
+    }
+
+    .counter-icon {
+        font-size: 2.5em;
+        padding: 20px;
+        border-radius: 50%;
+        color: #fff;
+        display: flex; /* Use flexbox */
+        align-items: center; /* Center icon vertically */
+        justify-content: center; /* Center icon horizontally */
+    }
+
+    .bg-success { background-color: #5cb85c; }
+    .bg-warning { background-color: #f0ad4e; }
+    .bg-primary { background-color: #337ab7; }
+    .bg-danger { background-color: #d9534f; }
+
+    .text-right { text-align: right; }
+    h4.nm.pad-15 { padding: 10px 15px; background: #f8f9fa; border-bottom: 1px solid #e9ecef; margin: 0; font-weight: bold; border-radius: 10px 10px 0 0; }
+    .text-muted { color: #6c757d; }
+    .nm { margin: 0; }
+
+    .scrollable-dashboard {
+        height: calc(100vh - 80px); /* Adjust the height as needed, subtracting header height */
+        overflow-y: auto; /* Enable vertical scrolling */
+        padding: 15px; /* Padding for better layout */
+        background-color: #f4f5f7; /* Light background */
+        display: flex; /* Use flexbox for better layout control */
+        flex-direction: column; /* Column direction for stacking */
+    }
+
+    .page {
+        flex: 1; /* Allow the page to grow and fill available space */
+    }
+
+    /* Custom scrollbar */
+    .scrollable-dashboard::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .scrollable-dashboard::-webkit-scrollbar-thumb {
+        background: #888; 
+        border-radius: 10px;
+    }
+
+    .scrollable-dashboard::-webkit-scrollbar-thumb:hover {
+        background: #555; 
+    }
+
+    .section-header {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+</style>
+

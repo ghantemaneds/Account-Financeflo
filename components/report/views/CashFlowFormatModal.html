@@ -1,0 +1,53 @@
+<style>
+    .modal-dialog {
+        width: 80% !important;
+        /* overflow-y: initial !important */
+    }
+
+    .modal-body {
+        height: 60%;
+        /* overflow-y: auto; */
+    }
+</style>
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="pull-left" style="font-size:18px;"><strong>Cash Flow Report </strong></span>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="panel-body">
+            <h4><strong>Please Select the format</strong></h4>
+            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-12">
+                <div class="panel panel-default">
+                    <div class="panel-body" ng-click="getCashFlowScreen()" style="cursor: pointer;"
+                        title="To get more details about Standard Format Report" data-toggle="tooltip">
+                        <div class="col-xs-2">
+                            <div class="counter-icon bg-danger"> <i class="fa fa-chart-bar"></i> </div>
+                        </div>
+                        <div class="col-xs-8 text-left">
+                            <span style="font-size: 16px;"><strong>Standard Format Report</strong></span>
+                            <p class="text-muted nm">View Cash Flow Standard Format Report</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-12">
+                <div class="panel panel-default">
+                    <div class="panel-body" ng-click="getCashFlowTformatScreen()" style="cursor: pointer;"
+                        title="To get more details about T-Format Report" data-toggle="tooltip">
+                        <div class="col-xs-2">
+                            <div class="counter-icon bg-success"> <i class="fa fa-chart-bar"></i> </div>
+                        </div>
+                        <div class="col-xs-8 text-left">
+                            <span style="font-size: 16px;"><strong>T Format Report</strong></span>
+                            <p class="text-muted nm">View Cash Flow T Format Report</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

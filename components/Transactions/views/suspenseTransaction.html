@@ -1,0 +1,108 @@
+
+<!-- Page Header Start -->
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<!-- Page Header Start -->
+<div cg-busy="promise" data-ng-controller="AccountController">
+
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-clock"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                    </strong>
+                        Suspense Transactions
+            </h2>
+            <div style="display:flex; width: 60%;">
+               <div class="col-md-7">
+                                <!-- <p>{{ledger.selected.ledgerID }}</p> -->
+                                <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20" reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;"
+                                    on-select="getStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end)" required>
+                                    <ui-select-match placeholder="Select Ledgers A/c">{{$select.selected.strAccountHeadName}}</ui-select-match>
+                                    <ui-select-choices repeat="ledger in masterList | SuspenseLedgerFilter|filter: $select.search | limitTo:$select.limit "
+                                        refresh-delay="0">
+                                        <span ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                        <small ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </ui-select>
+                            </div>
+                <div class="col-md-5" >
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                callback="getStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end)">
+                                <!--$scope.getUnReconciled callback="getBalanceSheetInd(ledger.selected.ledgerID ,dateRange.start,dateRange.end)" -->
+                            </ta-date-range-picker>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                     <button uib-dropdown-toggle class="btn btn-primary btn-sm dropdown-toggle" type="button"
+                                ng-click="printLedgerStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end)" style="margin-top: -5px;"> <i class="fa fa-print"></i> Print </button>
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/AiAssistant/view/paperDocument">AI Assistant</a></li>
+                        <li><a href="#/components/BankandCash/views/bankStatements">Bank Statement</a></li>
+                        <li><a href="#/components/BankandCash/views/bankBooks">Bank Book</a></li>
+                        <li><a href="#/components/BankandCash/views/cashBook">Cash Book</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+    <div class="page" ng-init="initSuspense(masterList)">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class=" col-xs-4 col-md-4"></div>
+                            <div class="col-xs-4 col-md-3"></div>
+                            <div class="col-md-5">
+                                <span class="pull-right">Opening Balance: <i class="fa fa-rupee-sign"></i>
+                                    {{ledgerDetail.drOpnBalance|
+                                    numberOrNull}} | <i class="fa fa-rupee-sign"></i>
+                                    {{ledgerDetail.crOpnBalance|numberOrNull}}</span>
+                                <!-- <span class="pull-right">Opening Balance: <i
+                                class="fa fa-rupee-sign"></i> {{ledger.selected.openingBalance|
+                            numberOrNull}}</span> -->
+                            </div>
+                        </div>
+                        <div id="grid3" ui-grid="SuspenseDetailList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-cellNav ui-grid-exporter class="grid" style="height:520px">
+                            <div class="nodatatxt" ng-if="SuspenseDetailList.data.length==0">No
+                                Records Found</div>
+                        </div>
+                        <div class="row" style="padding:0px">
+                            <div class="col-sm-4 col-md-3">
+                            </div>
+                            <div class="col-md-9" style="margin:0px">
+                                <span class="pull-right">Closing Balance: <i class="fa fa-rupee-sign"></i>
+                                    {{ledgerDetail.drClsBalance|
+                                    numberOrNull}} | <i class="fa fa-rupee-sign"></i>
+                                    {{ledgerDetail.crClsBalance|numberOrNull}}</span>
+                                <!-- <span class="pull-right">Closing Balance: <i
+                                class="fa fa-rupee-sign"></i> {{ledger.selected.closingBalance|
+                            numberOrNull}} </span> -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,108 @@
+<style>
+    .modal-dialog {
+        width: 50% !important;
+        /* overflow-y: initial !important */
+    }
+    
+    .modal-body {
+        height: 60%;
+        /* overflow-y: auto; */
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+  <div class="modal-header dialog-header-confirm btn-info">
+    <button type="button" class="close" ng-click="cancelUploadPaperDocumentModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title">Upload Bank Statement</h4>
+  </div>
+
+  <div class="modal-body">
+    <form role="form" name="uploadform" novalidate style="padding: 10px;">
+      <div class="row">
+        <!-- First Column (Ledger and Sub Category) -->
+        <div class="col-md-6">
+          <div class="form-group" style="padding:5px">
+            <label>Bank Ledger</label>
+            <ui-select-wrap>
+              <ui-select ng-model="ledger.selected"
+                         theme="bootstrap"
+                         limit="20"
+                         reset-search-input="true"
+                         ng-disabled="disabled"
+                         style="color:black;width:100%;" 
+                         required>
+                <ui-select-match placeholder="Select Ledgers A/c">{{$select.selected.strAccountHeadName }}</ui-select-match>
+                <ui-select-choices repeat="ledger in masterList | filter: $select.search |bankLedgerFilter| limitTo:$select.limit " refresh-delay="0">
+                  <span ng-switch on="ledger.isPrimary>0">
+                    <span ng-switch-when="true">
+                      <span ng-bind-html="ledger.strAccountHeadName +' [Primary]' | highlight: $select.search"></span><br/>
+                      <small ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                    </span>
+                    <span ng-switch-default>
+                      <span ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br/>
+                      <small ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                    </span>
+                  </span>
+                </ui-select-choices>
+              </ui-select>
+            </ui-select-wrap>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group" style="padding:5px" ng-class="{'has-error': uploadform.myFile.$touched && uploadform.myFile.$error.required, 'has-success': uploadform.myFile.$valid}">
+            <label>Upload File</label>
+            <input type="file" accept=".xlsx, .pdf, .docx ,.csv,.txt" enctype="multipart/form-data" id="paperFile" data-max-size="2048" name="paperFile" required placeholder="Select your file" class="form-control" file-model="paperFile">
+            <span class="help-block" style="color:red" ng-show="uploadform.myFile.$touched && uploadform.myFile.$error.required">
+              File is Required.
+            </span>
+ 	    <span class="help-block" style="color:red">
+              Only .xlsx file supported.
+            </span>
+          </div>
+        </div>
+
+        <!-- <div class="col-md-6">
+          <div class="form-group" style="padding:5px">
+            <label>Sub Category</label>
+            <ui-select-wrap>
+              <ui-select ng-model="doc.category.selected" theme="bootstrap" limit="20" search-enabled="true"
+                         reset-search-input="true" style="color:black;width:100%;" required>
+                <ui-select-match placeholder="Select Sub Category">
+                  {{$select.selected.subCategoryName}}
+                </ui-select-match>
+                <ui-select-choices repeat="category in subCategoryList | filter: $select.search | limitTo:$select.limit" refresh-delay="0">
+                  <span ng-bind-html="category.subCategoryName | highlight: $select.search"></span>
+                </ui-select-choices>
+              </ui-select>
+            </ui-select-wrap>
+          </div>
+        </div> -->
+      </div>
+
+      <div class="row">
+        <!-- Second Column (Description and File Upload) -->
+        <!-- <div class="col-md-6">
+          <div class="form-group" style="padding:5px" ng-class="{'has-error': uploadform.docName.$touched && uploadform.docName.$error.required, 'has-success': uploadform.docName.$valid}">
+            <label>Description</label>
+            <input type="text" id="docName" name="docName" placeholder="Enter Description" class="form-control" ng-model="doc.docName" required>
+            <span class="help-block" style="color:red" ng-show="uploadform.docName.$touched && uploadform.docName.$error.required">
+              Document Name is Required.
+            </span>
+          </div>
+        </div> -->
+
+    
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-cmd btn-danger" ng-click="cancelUploadPaperDocumentModal()">Cancel</button>
+        <button class="btn btn-success" ng-disabled="uploadform.$invalid" ng-click="uploadFileDocument(doc, ledger, paperFile)" value="uploadFile">
+          <i class="fa fa-upload" aria-hidden="true"></i> Upload File
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

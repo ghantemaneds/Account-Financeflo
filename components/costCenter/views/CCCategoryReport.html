@@ -1,0 +1,60 @@
+<div cg-busy="promise" data-ng-controller="CostController" ng-init="initCostCenterCategory()">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong>Income Vs Expense Category Report
+                            </strong></span>
+                        <span>
+                            <div class="col-md-4" style="margin-top: -5px;">
+                                <!-- <p>{{CategoryTag.selected.projectCategoryID}}</p> -->
+                                <ui-select ng-model="CategoryTag.selected" theme="bootstrap" limit="50"
+                                    search-enabled="true" reset-search-input="true" ng-disabled="disabled"
+                                    style="color:black;width:100%;"
+                                    on-select="getProjectDetailsCategoryWise(CategoryTag.selected.projectCategoryID,dateRange.start,dateRange.end)"
+                                    required>
+                                    <ui-select-match class="ui-select-match" placeholder="Select Category">
+                                        {{$select.selected.projectCategoryName}}</ui-select-match>
+                                    <ui-select-choices class="ui-select-choices"
+                                        repeat="CategoryTag in CategoryReport | orderBy:'-data' | filter: $select.search"
+                                        refresh-delay="0">
+                                        <span
+                                            ng-bind-html="CategoryTag.projectCategoryName + ' - ' + CategoryTag.description | highlight: $select.search"></span><br />
+                                    </ui-select-choices>
+                                </ui-select>
+                            </div>
+                            <div class="col-md-4" style="margin-top: -7px;">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getProjectDetailsCategoryWise(CategoryTag.selected.projectCategoryID,dateRange.start,dateRange.end)">
+                                </ta-date-range-picker>
+                            </div>
+
+                        </span>
+                        <span style="margin-left: -10%!important;">
+                            <!-- <button class="btn btn-default" style="margin-top: -10px;"
+                                ng:click="selectedSummaryProjectDetails(dateRange.start,dateRange.end)">
+                                <i class="fa fa-search"></i> Search
+                            </button> -->
+                        </span>
+                        <span class=" pull-right">
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                    </header>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body">
+                                <div id="grid2" ui-grid="IncomeExpenseCategoryWiseList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:540px">
+                                    <div class="nodatatxt" ng-if="IncomeExpenseCategoryWiseList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

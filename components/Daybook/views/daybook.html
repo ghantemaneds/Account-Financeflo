@@ -1,0 +1,53 @@
+<div cg-busy="promise" data-ng-controller="DayBookController" ng-init="initDayBook()">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong> DayBook </strong></span>
+                        <span>
+                        <div class="col-md-2" style="margin-top: -7px;">
+                            <!-- <p>{{transactionType.selected.label}}</p> -->
+                                <ui-select ng-model="transactionLabel.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;" title="Choose an Status" on-select="getDaybookList($select.selected.label,dateRange.start,dateRange.end,accountGroupID.selected.accountGroupID)"
+                                    required>
+                                    <ui-select-match class="ui-select-match" placeholder="Select Type">{{$select.selected.label }}</ui-select-match>
+                                    <ui-select-choices class="ui-select-choices" repeat="type in transactionTypeList | filter: $select.search | filter: {statusID:'!0'} | limitTo:$select.limit " refresh-delay="0">
+                                        <span ng-bind-html="type.label | highlight: $select.search"></span>
+                        </ui-select>
+
+            </div>
+            </span>
+            <span>
+                            <div class="col-md-4" ng-init="getGroupList();" style="margin-top: -7px;">
+                                <!-- <p>{{accountGroupID.selected.accountGroupID }}</p> -->
+                                <ui-select ng-model="accountGroupID.selected"
+                                theme="bootstrap"
+                                limit = "20"
+                                search-enabled="true"
+                                reset-search-input="true"
+                                style="color:black;width:100%;"
+                                title="Select Group "  on-select="getDaybookList(transactionLabel.selected.label,dateRange.start,dateRange.end,accountGroupID.selected.accountGroupID)" 
+                                required>
+                               <ui-select-match placeholder="Select Group ">{{$select.selected.strAccountHeadName }}</ui-select-match>
+                               <ui-select-choices repeat="type in subGroupList | filter: $select.search | limitTo:$select.limit"  refresh-delay="0">
+                                 <span  ng-bind-html="type.strAccountHeadName | highlight: $select.search"></span> <br/>
+            <small ng-bind-html="type.rootGroupName | highlight: $select.search"></small>
+            </ui-select-choices>
+            </ui-select>
+        </div>
+        <div class="col-md-4" style="margin-top: -8px;">
+            <ta-date-range-picker ng-model="dateRange" ranges="customRanges" callback="getDaybookList(transactionLabel.selected.label,dateRange.start,dateRange.end,accountGroupID.selected.accountGroupID)">
+            </ta-date-range-picker>
+        </div>
+        </span>
+        <span style="margin-left: 12%!important;">
+                        </span>
+        </header>
+        <div id="grid2" ui-grid="dayBookList" ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid" style="height:600px">
+            <div class="nodatatxt" ng-if="dayBookList.data.length==0">No Records Found</div>
+        </div>
+        </section>
+    </div>
+</div>
+</div>
+</div>

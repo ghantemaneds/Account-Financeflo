@@ -1,0 +1,54 @@
+<style>
+    .uib-datepicker tbody .text-muted {
+      opacity: 0.5; /* Adjust opacity as needed */
+  }
+</style>
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span
+          aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title">{{screenTitle}} BANK DATE</h4>
+    </div>
+    <div class="modal-body touch-scroll ">
+        <form role="form" name="updateBankDateForm" novalidate>
+            <div class="form-horizontal " style="padding:0px">
+                <input type="text" class="form-control" ng-model="bank.transactionID" ng-show="false" required>
+                <input type="text" class="form-control" ng-model="bank.screenType" ng-show="false">
+
+
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Particulars</label>
+                    <div class="col-lg-6" style="padding-top:7px">
+                        {{bank.ledgerName}}
+
+                    </div>
+                </div>
+
+
+                <div class="form-group" style="padding:3px" style="overflow-y: auto;">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Bank Date</label>
+                    <div class="col-lg-4">
+                        <div class="input-group" ng-class="{'pb-150': popup1.opened==true}">
+                            <input type="text" name="chargeDate" class="form-control" ng-readonly="true" style="background-color: #fff;color:inherit" uib-datepicker-popup="dd-MMM-yy" ng-model="bank.bankDate" is-open="popup1.opened" datepicker-options="{startingDay: 0,showWeeks: false, minDate: bank.bankDate}" show-button-bar="false"
+                                required />
+                            <span class="input-group-addon" ng-click="open1()"><i class="fa fa-calendar"></i></span>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-success" disable-double-click ng-click="addBankDate(bank,bank.bankDate,bank.screenType,'R')">{{buttonTitle}}</button>
+        <button class="btn btn-cmd btn-default" disable-double-click ng-show="showUnreconcileButton" ng-click="UnreconciliedTransaction(bank,bank.screenType,'U')">Unreconcile</button>
+        <button class="btn btn-cmd btn-danger" ng-click="closeModal()">Cancel</button>
+
+
+    </div>
+    </form>
+</div>

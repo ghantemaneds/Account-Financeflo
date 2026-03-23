@@ -1,0 +1,51 @@
+<style>
+    .modal-dialog {
+        width: 50% !important;
+    }
+
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeViewModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="pull-left" style="font-size:18px;"> List of <strong>{{projectCategoryName}}</strong> Category</span>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-6" style="margin-top: 0px;">
+                <!-- <p>{{ledgerTag.selected.projectID}}</p> -->
+                <ui-select ng-model="ledgerTag.selected" theme="bootstrap" limit="50" search-enabled="true"
+                    reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;" required>
+                    <ui-select-match class="ui-select-match" placeholder="Select Report Group">
+                        {{$select.selected.projectAcronyms}}</ui-select-match>
+                    <ui-select-choices class="ui-select-choices"
+                        repeat="ledgerTag in tags | orderBy:'-data' | filter: $select.search" refresh-delay="0">
+                        <span
+                            ng-bind-html="ledgerTag.projectAcronyms + ' - ' + ledgerTag.projectName | highlight: $select.search"></span><br />
+                    </ui-select-choices>
+                </ui-select>
+            </div>
+            <div class="col-md-2"></div>
+            <div class="col-md-4">
+                <button class="btn btn-primary btn-sm" type="button" uib-tooltip="Link Cost Center"
+                    tooltip-placement="bottom" ng-click="LinkCostCategory(ledgerTag.selected.projectID)">
+                    <i class="fas fa-plus btn-xs"></i>
+                    Link Cost Center
+                </button>
+            </div>
+        </div>
+        <hr>
+        <div id="grid3" ui-grid="viewCategoryListbyId" ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-cellNav
+            ui-grid-exporter class="grid" style="height:320px">
+            <div class="nodatatxt" ng-if="viewCategoryListbyId.data.length==0">No
+                Records Found</div>
+        </div>
+    </div>
+</div>

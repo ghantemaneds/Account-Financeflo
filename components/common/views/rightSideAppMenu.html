@@ -1,0 +1,100 @@
+<style>
+  .list-group-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px; /* Increased padding for card-like feel */
+  margin-bottom: 10px; /* More space between the cards */
+  background-color: #fff; /* White background for the card */
+  border: 1px solid #ddd; /* Light border for card outline */
+  border-radius: 8px; /* Rounded corners for the card */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+  transition: box-shadow 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.list-group-item:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Deeper shadow on hover for a floating effect */
+  background-color: #f8f9fa; /* Slightly different background color on hover */
+}
+
+.list-group-item a {
+  display: flex;
+  align-items: center;
+  text-decoration: none; /* Prevent underline on links */
+  color: inherit; /* Inherit color from parent */
+  width: 100%; /* Ensure anchor takes full width of the card */
+}
+
+.list-group-item .fa-2x {
+  width: 40px; /* Ensure consistent icon size */
+  height: 40px;
+  margin-right: 15px; /* Add space between icon and text */
+  display: flex;
+  align-items: center;
+}
+
+.inline-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-small,
+.text-medium {
+  display: block;
+}
+
+.ph-10 {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.pad-10 {
+  padding: 10px;
+}
+
+.Input_search {
+  margin: 10px;
+}
+
+.SideHoverEffect:hover {
+  background-color: #e9ecef; /* Slight hover background color change */
+}
+
+</style>
+
+<div class="rightsidebar">
+  <div class="panel panel-default nm">
+    <!-- Bootstrap Simple Tab -->
+    <div class="panel-body np" data-ng-controller="AppCtrl" ng-init="getUserAppList()" style="    display: flex;
+        align-items: center;
+        flex-direction: column;">
+      <div style="margin: 10px 10px 0 10px;" class="Input_search">
+        <input type="text" class="form-control" placeholder="Search App..." ng-model="searchQuery">
+      </div>
+      <div data-slim-scroll data-scroll-height="600px">
+        <ul class="list-group">
+          <a style="color:#454545;" href="/login/#/components/dashboard/views/dashboard-v1" target="_self"
+            data-append-to-body="true" data-placement="bottom">
+            <li class="list-group-item nb SideHoverEffect">
+              <i class="fa fa-university fa-2x" style="color:#63acff"></i>
+              <div class="inline-block">
+                <div class="text-medium ph-10">DashBoard</div>
+              </div>
+            </li>
+          </a>
+        </ul>
+        <h5 class=" pad-10" style="margin-top: -8%;"> Apps <strong> ({{userAccessList.length}})</strong></h5>
+        <ul class="list-group">
+          <li class="list-group-item nb SideHoverEffect" ng-repeat="data in userAccessList | filter:searchQuery">
+            <a href="{{data.domain}}">
+              <i class="{{data.logoUrl}}  fa-2x" style="color:#63acff"></i>
+              <div class="inline-block">
+                <div class="text-small ph-10">{{data.appName}}</div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

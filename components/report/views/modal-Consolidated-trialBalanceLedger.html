@@ -1,0 +1,55 @@
+<style>
+    .modal-dialog {
+        width: 80%!important;
+        /* overflow-y: initial !important */
+    }
+    
+    .modal-body {
+        height: 45%;
+        /* overflow-y: auto; */
+    }
+</style>
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header dialog-header-confirm ">
+        <button type="button" class="close" ng-click="ConsolidatedCancel()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span
+          aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title"> <strong>{{ConsolidatedOrgName}}</strong></h4>
+	<b>{{COnsolidatedGroupName}}</b><br>
+        <b>Period: </b> {{rptFromDate | date:"dd-MMM-yy"}} <b>To</b> {{rptToDate | date:"dd-MMM-yy"}}
+    </div>
+    <div class="modal-body" ng-init="getConsolidatedTrailBalanceReportForLedgerByOrgIDModal(ConsolidatedOrgID,rptFromDate,rptToDate,COnsolidatedGroupName)">
+        <form role="form" name="invoice-details" novalidate>
+            <div class="row">
+                <div class="col-xs-12 col-md-9 col-lg-12">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class=" col-xs-4 col-md-4"></div>
+                            <div class="col-xs-4 col-md-3"></div>
+                            <!-- <div class="col-md-5">
+                                <span class="pull-right">Opening Balance: <i
+                                        class="fa fa-rupee-sign"></i> {{ledgerDetail.drOpnBalance|
+                                    numberOrNull}} | <i class="fa fa-rupee-sign"></i>
+                                    {{ledgerDetail.crOpnBalance|numberOrNull}}</span>
+                            </div> -->
+                        </div>
+                        <div id="grid3" ui-grid="ConsolidatedLedgerDetailList" ui-grid-cellNav ui-grid-exporter class="grid" style="height:400px;">
+                            <div class="nodatatxt" ng-if="ConsolidatedLedgerDetailList.data.length==0">No Records Found</div>
+                        </div>
+                        <div class="row" style="padding:0px">
+                            <div class="col-sm-4 col-md-3">
+                            </div>
+                            <!-- <div class="col-md-9" style="margin:0px">
+                                <span class="pull-right">Closing Balance: <i
+                                        class="fa fa-rupee-sign"></i> {{ledgerDetail.drClsBalance|
+                                    numberOrNull}} | <i class="fa fa-rupee-sign"></i>
+                                    {{ledgerDetail.crClsBalance|numberOrNull}}</span>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    </div>
+
+    </form>
+</div>

@@ -1,0 +1,24 @@
+<style>
+    .modal[modal-render][index="1"] .modal-dialog {
+        width: 80% !important;
+        max-width: 80% !important;
+    }
+</style>
+<div class="modal-content" ng-init="" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeLedgerViewModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <div style="font-size:18px;"><strong>Cost Center - {{costCenterDetailName}}</strong></div>
+            <div> <b>Account Head - {{costCenterLedgerName}}</b> </div>
+            <div><b>Period:</b>{{fromDate | date:"dd-MMM-yy"}} <b>To</b> {{toDate | date:"dd-MMM-yy"}}</div>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div id="grid3" ui-grid="commonCostCenterLedgerModalGrid" ui-grid-resize-columns="true" ui-grid-auto-resize
+            ui-grid-cellNav ui-grid-exporter class="grid" style="height:420px">
+            <div class="nodatatxt" ng-if="commonCostCenterLedgerModalGrid.data.length==0">No
+                Records Found</div>
+        </div>
+    </div>
+</div>

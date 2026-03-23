@@ -1,0 +1,65 @@
+<!-- Page Header Start -->
+<!-- <style>
+    body{
+        overflow: hidden;
+    }
+        InitTrialBalanceByType(dateRange.start,dateRange.end);
+</style> -->
+<div cg-busy="promise" data-ng-controller="ReportController"
+    ng-init="getConsolidatedTrialBalanceByType(dateRange.start,dateRange.end,'G')">
+    <div class="page">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;">Consolidated Trial<strong> Balance </strong></span>
+                        <span>
+                            <div class="col-md-6" style="margin-top: -8px;">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="InitTrialBalanceByType(dateRange.start,dateRange.end)">
+                                </ta-date-range-picker>
+                            </div>
+                        </span>
+                        <span style="margin-left: 12%!important;">
+                        </span>
+                        <span class="pull-right" style="margin-top: -5px;">
+                            <div class="btn-group" uib-dropdown dropdown-append-to-body is-open="status.isopen3">
+                                <button uib-dropdown-toggle class="btn btn-sm dropdown-toggle" type="button"> <i
+                                    class="fa fa-download"></i>&nbsp;Print
+                                    <span class="caret"></span> </button>
+                                <ul class="dropright-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                                    <li role="menuitem"><a href="" ng-click="PrintBalanceSheetReport(dateRange.start,dateRange.end,'G')"><i
+                                                class="fa fa-download"></i> Summary PDF </a></li>
+                                    <li role="menuitem"><a href="" ng-click="PrintBalanceSheetReport(dateRange.start,dateRange.end,'L')"><i
+                                                class="fa fa-download"></i> Detail PDF </a></li>
+                                </ul>
+                            </div>
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                    </header>
+
+                    <!-- <uib-tabset class="tab-block" active="TrailBalanceTab.selectedIndex"> -->
+                        <!-- <uib-tab heading="Summary" style="margin-bottom:10px" index="1" ng-click="getConsolidatedTrialBalanceByType(dateRange.start,dateRange.end,'G')"> -->
+                            <div id="grid2" ui-grid="trialBalanceListForGroup" ui-grid-resize-columns="true"
+                                ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid" style="height:560px">
+                                <div class="nodatatxt" ng-if="trialBalanceListForGroup.data.length==0">No Records Found
+                                </div>
+                            </div>
+                        <!-- </uib-tab> -->
+                        <!-- <uib-tab heading="Detail" style="margin-bottom:10px"index="2"  ng-click="getConsolidatedTrialBalanceByType(dateRange.start,dateRange.end,'L')">
+                            <div id="grid2" ui-grid="trialBalanceListForLedger" ui-grid-resize-columns="true"
+                                ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid" style="height:510px">
+                                <div class="nodatatxt" ng-if="trialBalanceListForLedger.data.length==0">No Records Found
+                                </div>
+                            </div> -->
+                        <!-- </uib-tab> -->
+
+                    <!-- </uib-tabset> -->
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

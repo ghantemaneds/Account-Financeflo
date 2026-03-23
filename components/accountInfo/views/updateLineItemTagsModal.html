@@ -1,0 +1,53 @@
+<style>
+    .modal[modal-render][index="1"] .modal-dialog {
+        width: 45% !important;
+        max-width: 45% !important;
+    }
+
+    .modal-body {
+        height: 30%;
+    }
+</style>
+<div class="modal-content"  data-ng-controller="AccountController" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeReportModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="text-large" style="font-size: 15px;"><strong> Update Report Group </strong></span>&nbsp;&nbsp;
+            <!-- <strong class="text-small"> </strong> -->
+        </div>
+    </div>
+    <div class="modal-body">
+        <form role="form" name="reportGroupForm" novalidate>
+            <div class="form-horizontal" style="padding:0px">
+
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Action</label>
+                    <div class="col-lg-8">
+                        <ui-select multiple ng-model="lineItemTags.selected" theme="bootstrap" limit="20"
+                            search-enabled="true" reset-search-input="true" close-on-select="true"
+                            style="color:black;width:100%;" remove-selected="true" required>
+                            <ui-select-match placeholder="Select Report Groups ">{{$item.projectAcronyms }} - {{$item.projectName }}</ui-select-match>
+                            <ui-select-choices
+                                repeat="query in projectTags | filter: $select.search | limitTo:$select.limit "
+                                refresh-delay="0" ng-hide="!$select.open" position="down">
+                                <span
+                                    ng-bind-html="query.projectAcronyms+' '+query.projectName | highlight: $select.search"></span><br />
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+
+            </div>
+
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeReportModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" ng-click="reportGroupForm.$valid && updateReportGroupTxLineItem(lineItemTags.selected)"
+            ng-disabled="reportGroupForm.$invalid">Save</button>
+
+    </div>
+    </form>
+</div>

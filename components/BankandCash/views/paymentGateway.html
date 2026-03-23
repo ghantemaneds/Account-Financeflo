@@ -1,0 +1,51 @@
+
+<!-- Page Header Start -->
+<div  cg-busy="promise" data-ng-controller="BankAndCashController" ng-init="getPayUStatementList(dateRange.start,dateRange.end)">
+    <!-- <div class="pageheader" >
+      <h2><i class="fa fa-file-invoice"></i><strong> Receipts By Date</strong></h2>
+    
+    </div> -->
+    <!-- Page Header End -->
+    
+    <div class="page">
+         
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="panel panel-default">
+            <header class="panel-heading">
+              <span class="pull-left" style="font-size:18px; margin-right: 74px;"><strong> Payment Gateway </strong></span>
+  
+              <span style =" margin-top: -20px; margin-bottom: -20px;">
+                <!-- <div class="pad-5">  -->
+               <ta-date-range-picker ng-model="dateRange" ranges="customRanges" callback="getPayUStatementList(dateRange.start,dateRange.end)">
+                </ta-date-range-picker>				
+               <!-- </div>	 -->
+              </span>
+              <span  style="margin-left: 500px;">
+           
+                <!-- <button class="btn btn-default btn-sm" type="button" uib-tooltip="Print Bulk"  tooltip-placement="bottom" ng-click="initViewReceipt()"><i class="fas fa-print"></i>Print</button> -->
+            
+                </span>
+             
+            <span class=" pull-right">
+              <!-- <i class="fa fa-chevron-down mr-5" data-panel-Toggle=""></i>  -->
+              <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i> 
+            </span> 
+          </header>
+                <div id="grid2" ui-grid="payuStatementList" ui-grid-resize-columns="true"  ui-grid-auto-resize  ui-grid-cellNav   ui-grid-exporter class="grid" style="height:400px">
+                <div class="nodatatxt" ng-if="payuStatementList.data.length==0">No Records Found</div>
+                </div>
+  
+          
+    <!-- </div> -->
+    </div>
+    </div>
+    </div>  
+  
+  
+  
+    </div>
+    
+    
+    
+    </div >

@@ -1,0 +1,40 @@
+<style>
+
+</style>
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header dialog-header-confirm ">
+        <button type="button" class="close" ng-click="cancelUpdateStatusModal()" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Update Payment Status</h4>
+    </div>
+    <div class="modal-body  " style="height: 254px!important;">
+        <form role="form" name="updateStatusForm" novalidate>
+            <div class="form-horizontal " style="padding:0px">
+
+
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Status </label>
+                    <div class="col-lg-6">
+                        <ui-select ng-model="rowStatusData.status.selected" theme="bootstrap" limit="20" search-enabled="true" reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%" required>
+                            <ui-select-match placeholder="Select Status">{{$select.selected.name }}</ui-select-match>
+                            <ui-select-choices repeat="status in statusList | filter: $select.search" refresh-delay="0">
+                                <span ng-bind-html="status.name | highlight: $select.search"></span><br/>
+
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+
+            </div>
+
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-success" disable-double-click ng-click="updateStatusForm.$valid && updateStatus(rowStatusData)" ng-disabled="updateStatusForm.$invalid">Save</button>
+        <button class="btn btn-cmd btn-danger" ng-click="cancelUpdateStatusModal()">Cancel</button>
+
+
+
+    </div>
+    </form>
+</div>

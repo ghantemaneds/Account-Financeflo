@@ -1,0 +1,20 @@
+ 
+    <div class="modal-content" cg-busy="promise">
+        <div class="modal-header  btn-danger">
+          <button type="button" class="close" ng-click="cancelDeleteDocumentModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+          <h4 class="modal-title" ><i class="fa fa-check-square-o"></i>Confirm Delete Document </h4>		
+        </div>
+        
+        <div class="modal-body">
+          <!-- <p>{{invoiceIdCollection}}</p> -->
+          <p class="text-success">Are you sure want to Delete this paper document where <strong>JOB ID </strong> of document is <b>{{deleteDocument.jobID}}</b> ?  </p>
+        </div>
+        
+        <div class="modal-footer ">
+              <button  class="btn  btn-danger"  ng-click="cancelDeleteDocumentModal()">Cancel</button>
+           <button  data-dismiss="modal" class="btn  btn-success"  ng-click="deleteImportedDocument(deleteDocument)"> Confirm Delete</button>
+  
+        </div>
+      </div>
+   
+    

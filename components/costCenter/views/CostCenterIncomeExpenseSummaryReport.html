@@ -1,0 +1,114 @@
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="CostController"
+    ng-init="toggleState=false; initData();getCostCenterCommonReportForAllType(dateRange.start,dateRange.end , 1);">
+    <!-- old function  getCostCenterIncExpSummaryReport(dateRange.start,dateRange.end); -->
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2>
+ 	<strong> 
+                <i class="fa fa-file"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                    </strong>{{ toggleState ? 'Expense' : 'Income' }} Cost Center Report
+            </h2>
+            <div style="display:flex; width: 60%;">
+                <div class="col-md-6" style="margin-top: -5px;">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                        callback="getCostCenterCommonReportForAllType(dateRange.start,dateRange.end);">
+                    </ta-date-range-picker>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <div>
+                    <p class="input-group">
+                        <label class="switch switch-primary">
+                            <span style="vertical-align:5px!important">Income</span>&nbsp;&nbsp;
+                            <input type="checkbox" id="toggle" ng-model="toggleState" ng-change="toggleDiv()"
+                                style="color:#000">
+                            <i></i>&nbsp;&nbsp;<span style="vertical-align:5px!important">Expense</span>
+                        </label>
+                    </p>
+                </div>
+              <div style="margin-top: -4px; margin-left:15px;">
+                    <!-- <p>{{toggleState}}</p> -->
+                    <button type="button" ng-if="toggleState == false"
+                        ng-click="ExportCostCenterIncomeExpenseSummaryToExcel(CommonReportForIncome.data ,dateRange.start,dateRange.end , 'Income' )"
+                        ng-disabled="CommonReportForIncome.data.length == 0" class="btn btn-primary btn-sm">
+                        <i class="fa fa-file-excel"></i>&nbsp; Summary Income Excel Export
+                    </button>
+                    <button type="button" ng-if="toggleState == true"
+                        ng-click="ExportCostCenterIncomeExpenseSummaryToExcel(CommonReportForExpense.data , dateRange.start,dateRange.end  , 'Expense')"
+                        ng-disabled="CommonReportForExpense.data.length == 0" class="btn btn-primary btn-sm">
+                        <i class="fa fa-file-excel"></i>&nbsp; Summary Expense Excel Export
+                    </button>
+                    <button type="button"
+                        ng-click="getCostCenterCommonReportForAllTypePrintApi(dateRange.start,dateRange.end , 1 ,2 , 'IncomeExpenseSummaryReport')"
+                        ng-disabled="CommonReportForIncome.data.length == 0" class="btn btn-primary btn-sm">
+                        <i class="fa fa-file-excel"></i>&nbsp; Detail Excel Export
+                    </button>
+                </div>
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:-2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/costCenter/views/costCenter">Cost-Center</a></li>
+                        <li><a href="#/components/costCenter/views/costCenterReport">Cost-Center Income Vs Expense
+                                Report</a></li>
+                        <li><a href="#/components/costCenter/views/CCCashFlowReport">Cost-Center Cash Flow Report</a>
+                        </li>
+                        <li><a href="#/components/costCenter/views/costCenterAssetVsLiability">Cost-Center Asset Vs
+                                Liability Report</a></li>
+                        <li><a href="#/components/costCenter/views/CostCenterIncomeExpenseSummaryReport">Income Expense
+                                Summary report</a></li>
+                        <li><a href="#/components/costCenter/views/CostCenterAssetLiabilitySummaryReport">Asset
+                                Liability Summary Report</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body" ng-show="!toggleState">
+                                <div id="grid2" ui-grid="CommonReportForIncome" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:480px">
+                                    <div class="nodatatxt" ng-if="CommonReportForIncome.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body" ng-show="toggleState">
+                                <div id="grid2" ui-grid="CommonReportForExpense" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:480px">
+                                    <div class="nodatatxt" ng-if="CommonReportForExpense.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

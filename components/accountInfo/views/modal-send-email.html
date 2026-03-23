@@ -1,0 +1,55 @@
+<style>
+    .modal-dialog {
+        width: 45% !important;
+        /* overflow-y: initial !important */
+    }
+
+    .modal-body {
+        height: 30%;
+        /* overflow-y: auto; */
+    }
+</style>
+<div class="modal-content" ng-init="" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="text-large" style="font-size: 15px;"><strong>Send Email Report</strong></span>&nbsp;&nbsp;
+            <!-- <strong class="text-small"> </strong> -->
+        </div>
+    </div>
+    <div class="modal-body">
+        <form role="form" name="EmailForm" novalidate>
+            <div class="form-horizontal " style="padding:0px">
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Select Date</label>
+                    <div class="col-lg-8" style="margin-top: -8px;">
+                        <ta-date-range-picker ng-model="PrintDateRange" ranges="customRanges">
+                        </ta-date-range-picker>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Email To</label>
+                    <div class="col-lg-8">
+                        <input name='email' class="form-control " ng-maxlength="100"
+                            ng-model="email.To" placeholder="Email To " required>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Email Cc</label>
+                    <div class="col-lg-8">
+                        <input type="text" name='email' class="form-control " ng-maxlength="100"
+                            ng-model="email.Cc" placeholder="Email Cc ">
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" disable-double-click
+            ng-click="EmailForm.$valid && SendEmailLedgerStatement(PrintDateRange.start,PrintDateRange.end,email)"
+            ng-disabled="EmailForm.$invalid">Send</button>
+    </div>
+    </form>
+</div>

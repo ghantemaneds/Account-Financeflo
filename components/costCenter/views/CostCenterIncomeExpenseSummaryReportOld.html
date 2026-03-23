@@ -1,0 +1,68 @@
+<div cg-busy="promise" data-ng-controller="CostController"
+    ng-init="toggleState=false; initData();getCostCenterIncExpSummaryReport(dateRange.start,dateRange.end);">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;">
+                            <strong>{{ toggleState ? 'Expense' : 'Income' }} Cost Center Statement</strong>
+                        </span>
+                        <span>
+                            <div class="col-md-6" style="margin-top: -8px;">
+                                 <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getCostCenterIncExpSummaryReport(dateRange.start,dateRange.end);">
+                                </ta-date-range-picker> 
+                                <!-- <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false"
+                                    reset-search-input="false" ng-disabled="disabled" style="width: 200px; color:black"
+                                    on-select="getCostCenterIncExpSummaryReport(fyName.selected.startDate,fyName.selected.endDate,SearchBy.selected.SearchBy)"
+                                    title="Choose an Year">
+                                    <ui-select-match class="ui-select-match"
+                                        placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+                                    <ui-select-choices class="ui-select-choices"
+                                        repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search"
+                                        refresh-delay="0">
+                                        <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+                                    </ui-select-choices>
+                                </ui-select>-->
+                            </div>
+                        </span>
+                        <span class="pull-right" style="margin-right: 8%;">
+                            <p class="input-group">
+                                <label class="switch switch-primary">
+                                    <span style="vertical-align:5px!important">Income</span>&nbsp;&nbsp;
+                                    <input type="checkbox" id="toggle" ng-model="toggleState" ng-change="toggleDiv()"
+                                        style="color:#000">
+                                    <i></i>&nbsp;&nbsp;<span style="vertical-align:5px!important">Expense</span>
+                                </label>
+                            </p>
+                        </span>
+                        <br>
+                    </header>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body" ng-show="!toggleState">
+                                <div id="grid2" ui-grid="HorizontalDetailIncomeReportList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:480px">
+                                    <div class="nodatatxt" ng-if="HorizontalDetailIncomeReportList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body" ng-show="toggleState">
+                                <div id="grid2" ui-grid="HorizontalDetailExpenseReportList"
+                                    ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav
+                                    ui-grid-exporter class="grid" style="height:480px">
+                                    <div class="nodatatxt" ng-if="HorizontalDetailExpenseReportList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

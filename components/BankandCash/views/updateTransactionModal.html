@@ -1,0 +1,359 @@
+<style>
+    .modal-dialog {
+        width: 80% !important;
+    }
+
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+
+    .touch-scroll {
+        max-height:540px !important;
+    }
+
+    .uib-datepicker tbody .text-muted {
+        opacity: 0.5;
+        /* Adjust opacity as needed */
+    }
+
+
+
+</style>
+
+<div class="modal-content " cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span  style="font-size: 23px;">Update <strong>{{transaction.transactionType}} </strong> Transaction</span>&nbsp;&nbsp;
+            <span style="font-size: 18px;margin-left: 60%"><strong>{{transaction.currencyCode ||'INR'}} {{transactionFixed  | numberOrNull: 2}}</strong></span>
+        </div>
+    </div>
+    <div class="modal-body touch-scroll">
+        <!-- <p>Here is Your ID - {{transaction.DefaultCurrencyID}}</p> -->
+        <div class="alert alert-warning" ng-if="transaction.DefaultCurrencyID > 1"
+            style="margin-bottom: 15px; color: white; font-weight: bold;">
+            <strong><span class="glyphicon glyphicon-warning-sign"></span> Note:</strong> This transaction is not in INR . Ledger entries and amounts cannot be modified for foreign currency transactions. You can only update <strong>Notes</strong>. 
+        </div>
+        <form role="form" name="updateTransactionForm" novalidate>
+            <div class="row">
+                <div class="col-md-4  ">
+                    <!-- <p>{{upTrans.transactionDate}}</p> -->
+                    <div class="form-group required-field" style="padding:3px">
+                        <label>Transaction Date</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" style="background-color: #fff;color:inherit"
+                                uib-datepicker-popup="yyyy-MM-dd" name='transactionDate'
+                                ng-model='transaction.transactionDate' is-open="date1.opened" placeholder="yyyy-MM-dd"
+                                datepicker-options="{startingDay: 0,showWeeks: false}" show-button-bar="false" />
+                            <span class="input-group-addon" ng-click="date1()"><i class="fa fa-calendar"></i></span>
+
+                        </div>
+                        <div class="help-block"
+                            ng-show="updateTransactionForm.transactionDate.$dirty && updateTransactionForm.transactionDate.$invalid">
+                            <small class="text-danger" ng-show="updateTransactionForm.transactionDate.$error.required">
+                                Date is
+                                required</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group required-field" style="padding:3px">
+                        <!-- <p>Here is data - {{transaction.Currency.selected}}</p> -->
+                        <label class=" control-label">Currency & Exchange Rate</label>
+                        <!-- <ui-select ng-model="transaction.Currency.selected" theme="bootstrap" limit="20" search-enabled="false"
+                            reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;"
+                            title="Choose Currency" ng-disabled="transaction.DefaultCurrencyID > 1">
+                            <ui-select-match class="ui-select-match"
+                                placeholder="Select Type">{{$select.selected.currencyCode}}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices"
+                                repeat="type in currencyList | filter: $select.search | limitTo:$select.limit "
+                                refresh-delay="0">
+                                <span ng-bind-html="type.currencyCode | highlight: $select.search"></span>
+                        </ui-select> -->
+                        <div class="input-group">
+                            <ui-select ng-model="transaction.Currency.selected" theme="bootstrap" limit="20"
+                                search-enabled="false" reset-search-input="true" style="color:black;width:100%;" 
+				ng-disabled="true"
+                                title="Choose Currency">
+                                <ui-select-match class="ui-select-match"
+                                    placeholder="Type">{{$select.selected.currencyCode}}</ui-select-match>
+                                <ui-select-choices class="ui-select-choices"
+                                    repeat="type in currencyList | filter: $select.search | limitTo:$select.limit "
+                                    refresh-delay="0">
+                                    <span ng-bind-html="type.currencyCode | highlight: $select.search"></span>
+                            </ui-select>
+                            <span class="input-group-addon input-group-separator"></span>
+                            <input type="text" class="form-control " name='currencyRate' placeholder="Currency "
+				ng-disabled="true"
+                                ng-model="transaction.currencyRate" ng-pattern="/^[0-9-]+(\.[0-9]{1,4})?$/" step="0.0001"
+                                required>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" ng-show="false">
+                    <div class="form-group  required-field" style="padding:3px">
+                        <label>Transaction Type</label><br>
+                        <input type="text" ng-model="transaction.transactionType" class="form-control"
+                            ng-readonly="true" />
+                    </div>
+                </div>
+                <div class="col-md-4" ng-show="true">
+                    <div class="form-group optional-field" style="padding:3px">
+                        <div style="width:100%">
+                            <label class=" control-label">Doc Ref ID</label>
+                            <input type="text" name="invoiceNumber" ng-model="transaction.docID" maxlength="50"
+                                placeholder="Invoice number (Optional)" class="form-control">
+                        </div>
+                        <div class="error-container"
+                            ng-show="updateTransactionForm.invoiceNumber.$dirty && updateTransactionForm.invoiceNumber.$invalid">
+                            <small class="error" ng-show="updateTransactionForm.invoiceNumber.$error.required">Invoice
+                                No is required</small>
+                        </div>
+                    </div>
+                </div>
+               
+                <!-- <div class="col-md-3">
+                    <div class="form-group  required-field" style="padding:3px">
+                        <label class=" control-label">Custom Voucher ID </label><br>
+                        <input type="text" ng-model="transaction.additionalProps.invoiceNO" class="form-control"
+                            ng-readonly="true" />
+                    </div>
+                </div> -->
+            </div>
+            <div class="row">
+ <div class="col-md-4" ng-show="transaction.additionalProps.voucherName != undefined">
+                    <label class=" control-label">Custom Voucher & ID</label><br>
+
+                    <div class="input-group">
+                        <input type="text" ng-model="transaction.additionalProps.voucherName" class="form-control"
+                            ng-readonly="true" />
+                        <span class="input-group-addon input-group-separator"></span>
+
+                        <input type="text" ng-model="transaction.additionalProps.invoiceNO" class="form-control"
+                            ng-readonly="true" />
+                    </div>
+                </div>
+                <div class="col-md-4" 
+                    ng-if="transaction.transactionType!=='Journal' && transaction.transactionType!=='Sales' && transaction.transactionType!=='Purchase' && transaction.transactionType!=='Debit Note' && transaction.transactionType!=='Credit Note'">
+                    <div class="form-group required-field" style="padding:3px ; display: flex;gap: 15px;align-items: center;height: 38px;padding-top: 8%;">
+                        <div style="width:100%">
+                            <label class=" control-label">Payment Mode </label>
+                            <dl class="dl-vertical" style="margin-bottom:0px">
+                                <dd>
+                                    <label class="ui-radio">
+                                        <input type="radio" value="Cash" ng-model="transaction.transactionMode"
+                                            ng-click="updatePaymentMode(transaction.transactionType,transaction.transactionMode)">
+                                        <span>Cash</span></label>
+                                    <label class="ui-radio">
+                                        <input type="radio" value="Cheque" ng-model="transaction.transactionMode"
+                                            ng-click="updatePaymentMode(transaction.transactionType,transaction.transactionMode)">
+                                        <span>Cheque</span></label>
+                                    <label class="ui-radio">
+                                        <input type="radio" value="DD" ng-model="transaction.transactionMode"
+                                            ng-click="updatePaymentMode(transaction.transactionType,transaction.transactionMode)">
+                                        <span>DD</span></label>
+                                    <label class="ui-radio">
+                                        <input type="radio" value="Bank Transfer" ng-model="transaction.transactionMode"
+                                            ng-click="updatePaymentMode(transaction.transactionType,transaction.transactionMode)">
+                                        <span>Bank</span></label>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4"
+                    ng-if="transaction.transactionType!=='Journal' && transaction.transactionType!=='Sales' && transaction.transactionType!=='Purchase' && transaction.transactionType!=='Debit Note' && transaction.transactionType!=='Credit Note'">
+                    <div class="form-group required-field" style="padding:3px">
+                        <div style="width:100%">
+                            <label class=" control-label">Reference No</label>
+                            <input type="text" name="refNumber" ng-model="transaction.refNumber" maxlength="30"
+                                ng-disabled="transaction.transactionMode== 'Cash'" placeholder="Reference no"
+                                class="form-control" ng-required="requiredRef">
+                        </div>
+                        <div class="error-container"
+                            ng-show="updateTransactionForm.refNumber.$dirty && updateTransactionForm.refNumber.$invalid">
+                            <small class="error" ng-show="updateTransactionForm.refNumber.$error.required">Reference No
+                                is
+                                required</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" ng-show="transaction.transactionType=='Payment'">
+                    <div class="form-group optional-field" style="padding:3px">
+                        <div style="width:100%">
+                            <label class=" control-label">Paid To</label>
+                            <input type="text" name="chequeName" ng-model="transaction.additionalProps.chequeName"
+                                maxlength="100" placeholder="Cheque Name (Optional)" class="form-control">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-4" ng-show="transaction.transactionType=='Receipt'">
+                    <div class="form-group optional-field" style="padding:3px">
+                        <div style="width:100%">
+                            <label class=" control-label">Received From</label>
+                            <input type="text" name="chequeName" ng-model="transaction.additionalProps.chequeName"
+                                maxlength="100" placeholder="Cheque Name (Optional)" class="form-control">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+<br>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group required-field" style="padding:3px">
+                        <div style="display:inline-block;width:100%">
+                            <label class=" control-label">Notes</label>
+                            <input type="text" class="form-control" style="resize:none" rows="3" maxlength="300"
+                                placeholder="Enter Notes" name='description' ng-model="transaction.description"
+                                required>
+                            <!-- ng-pattern="/^[w+(\s\w+)/&quot&quot\\\]\[:;.|=,+-_&*?<>]+$/" -->
+                            <div class="error-container"
+                                ng-show="updateTransactionForm.description.$dirty && updateTransactionForm.description.$invalid">
+                                <small class="error" ng-show="updateTransactionForm.description.$error.required">
+                                    Description is required </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- <div class="col-xs-12 col-md-9 col-lg-12">
+                    <div class="panel-body"> -->
+                <div class="panel-body">
+                    <form name="addJournalEntryForm" novalidate >
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="form-group" style="padding:3px">
+                                    <div style="width:100%">
+                                        <label>Ledger</label><br>
+                                        <ui-select ng-model="journal.ledger.selected" theme="bootstrap" limit="20"
+                                            name='ledger' search-enabled="true" reset-search-input="true"
+                                            ng-disabled="isLedgerDisable" style="color:black;width:100%;"
+                                            title="Choose an Ledgers A/c">
+                                            <ui-select-match placeholder="Select Ledger ">
+                                                {{$select.selected.strAccountHeadName }}
+                                            </ui-select-match>
+                                            <ui-select-choices
+                                                repeat="ledger in masterList | isHiddenLedgerFilter | filter: $select.search | limitTo:$select.limit "
+                                                refresh-delay="0">
+                                                <span
+                                                    ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                                <small
+                                                    ng-bind-html="ledger.rootGroupName+' : '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group " style="padding:3px">
+                                    <div style="width:100%">
+                                        <label>Type </label>
+                                        <dl class="dl-vertical" style="margin-bottom:0px">
+                                            <dd>
+                                                <label class="ui-radio">
+                                                    <input type="radio" value="D" ng-model="journal.type">
+                                                    <span>Dr</span></label>
+                                                <label class="ui-radio">
+                                                    <input type="radio" value="C" ng-model="journal.type">
+                                                    <span>Cr</span></label>
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2" style="width: 12.66667%;">
+                                <div class="form-group " style="padding:3px">
+                                    <div style="width:100%">
+                                        <label>Amount</label>
+                                        <input type="text" class="form-control" name='journalAmount'
+                                            placeholder="Amount " ng-model="journal.amount" ng-maxlength="15"
+                                            ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" step="0.01">
+                                    </div>
+                                    <div class="error-container"
+                                        ng-show="addJournalEntryForm.journalAmount.$dirty && addJournalEntryForm.journalAmount.$invalid">
+                                        <small class="error"
+                                            ng-show="addJournalEntryForm.journalAmount.$error.required">
+                                            Amount is required </small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3" style="width: 31%;">
+                                <div class="form-group" style="padding:3px">
+                                    <div style="width:100%">
+                                        <label>Report Groups</label><br>
+                                        <ui-select-wrap>
+                                            <ui-select multiple ng-model="journal.ledgerTags.selected" theme="bootstrap"
+                                                limit="20" search-enabled="true" reset-search-input="true"
+                                                ng-disabled="disabled" style="color:black;width:100%;"
+                                                remove-selected="true">
+                                                <ui-select-match placeholder="Select Report Group">
+                                                    {{$item.projectAcronyms }} - {{$item.projectName
+                                                    }}</ui-select-match>
+                                                <ui-select-choices
+                                                    repeat="query in projectTags | filter: $select.search | limitTo:$select.limit "
+                                                    refresh-delay="0" ng-hide="!$select.open">
+                                                    <span
+                                                        ng-bind-html="query.projectAcronyms | highlight: $select.search"></span><br />
+                                                    <small
+                                                        ng-bind-html="query.projectName | highlight: $select.search"></small>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </ui-select-wrap>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-1" style="width: 4.33333%;">
+                                <div class="form-group" style="padding-top:25px">
+                                    <button class="btn btn-primary" style="border-radius: 50%;"
+                                        ng-disabled="addJournalEntryForm.$invalid || transaction.DefaultCurrencyID != 1" uib-tooltip="Add Ledger"
+                                        tooltip-append-to-body="true" tooltip-placement="bottom"
+                                        ng-click='addJournalEntry(transaction.transactionDate,societyLockDate,journal.ledger.selected.lockDate)'>+
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group" style="padding:3px">
+                                <div id="grid3" ui-grid="transactionLedgerEntries" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:200px">
+                                    <div class="nodatatxt" ng-if="transactionLedgerEntries.data.length==0">No Records
+                                        Found
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- </div>
+                </div> -->
+            </div>
+            
+    </div>
+<div class="modal-footer">
+                <button class="btn btn-success disable-double-click"
+                    ng-click="updateTransactionForm.$valid && updateTransaction(transaction)"
+                    ng-disabled="updateTransactionForm.$invalid || transactionLedgerEntries.data.length==1 || transactionLedgerEntries.data.length==0 || TotalDebit != TotalCredit ">Save</button>
+                <button class="btn  btn-danger" ng-click="closeModal()"> Cancel </button>
+            </div>
+        </form>
+</div>
+<script>
+    $(document).ready(function () {
+        // Add a click event listener to elements with the 'disable-double-click' class
+        $('.disable-double-click').click(function () {
+            // Disable the button
+            $(this).prop('disabled', true);
+        });
+    });
+</script>

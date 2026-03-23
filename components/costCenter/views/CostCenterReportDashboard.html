@@ -1,0 +1,205 @@
+<!-- Page Header Start -->
+<div cg-busy="promise" data-ng-controller="CostController">
+    <div class="pageheader">
+        <h2><i class="fa fa-chart-line"></i>Reports </h2>
+        <div class="breadcrumb-wrapper hidden-xs">
+            <ol class="breadcrumb">
+
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- Page Header End -->
+<div class="page" ng-controller="CostController">
+    <header class="panel-heading">
+        <span style="font-size:18px;    padding: 10px 10px;"> <strong> <i class="fa fa-chart-bar"></i>&nbsp;&nbsp;Cost Center Report</strong></span>
+    </header>
+    <div class="row">
+        <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCostCenterIncVsExpReport()" style="cursor: pointer;"
+                    title="To get more details about Projects Report" data-toggle="tooltip">
+                    <div class="col-xs-3">
+                        <div class="counter-icon bg-danger"> <i class="fa fa-chart-bar"></i> </div>
+                    </div>
+                    <div class="col-xs-6 text-left">
+                        <span style="font-size: 16px;"><strong>Income Vs Expense (Cost Center)</strong></span>
+                        <p class="text-muted nm">View Cost Center Income Vs Expense Report</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCostCenterAssetVsLiabilityReport()" style="cursor: pointer;"
+                    title="To get more details about Item Summary Report" data-toggle="tooltip">
+                    <div class="col-xs-3">
+                        <div class="counter-icon bg-success"> <i class="fa fa-chart-bar"></i> </div>
+                    </div>
+                    <div class="col-xs-6 text-left">
+                        <span style="font-size: 16px;"><strong>Asset Vs Liability (Cost Center)</strong></span>
+                        <p class="text-muted nm">View Cost Center Asset Vs Liability Report</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCCCashFlowReport()" style="cursor: pointer;"
+                    title="To get more details about Projects Report" data-toggle="tooltip">
+                    <div class="col-xs-3">
+                        <div class="counter-icon bg-info"> <i class="fa fa-chart-bar"></i> </div>
+                    </div>
+                    <div class="col-xs-6 text-left">
+                        <span style="font-size: 16px;"><strong>Cash Flow (Cost Center)</strong></span>
+                        <p class="text-muted nm">View Cost Center Cash Flow Report</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        <!--  <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body" ng-click="getApplicationScreen()" style="cursor: pointer;" title="To get More details About Applications" data-toggle="tooltip">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-warning"> <i class="fa fa-clone"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">{{applications}}</h3>
+                      <p class="text-muted nm">Applications</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body" ng-click="getRoleScreen()" style="cursor: pointer;" title="To get More details about Roles Available" data-toggle="tooltip">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-danger"> <i class="fa fa-user"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">{{roles}}</h3>
+                      <p class="text-muted nm">Roles</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body" ng-click="getUserScreen()" style="cursor: pointer;" title="To get More details about Users" data-toggle="tooltip">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-success"> <i class="fa fa-users"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">{{users}}</h3>
+                      <p class="text-muted nm">Users</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body" ng-click="getApiScreen()" style="cursor: pointer;" title="To get More details about API Available" data-toggle="tooltip">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-azure"> <i class="fa fa-building"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">{{total_API}}</h3>
+                      <p class="text-muted nm">Total API</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body" ng-click="getUnassignedScreen()" style="cursor: pointer;" title="To get More details about Unassigned API" data-toggle="tooltip">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-warning"> <i class="fa fa-key"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">{{unassinged_API}}</h3>
+                      <p class="text-muted nm">Unassigned API</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body" ng-click="getUnsecuredScreen()" style="cursor: pointer;" title="To get More details about Unsecured API" data-toggle="tooltip">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-danger"> <i class="fa fa-key"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">{{unsecured_api}}</h3>
+                      <p class="text-muted nm">Unsecured API</p>
+                  </div>
+              </div>
+          </div>
+      </div> -->
+        <!-- <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-success"> <i class="fa fa-users"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">745</h3>
+                      <p class="text-muted nm">New User</p>
+                  </div>
+              </div>
+          </div>
+      </div> -->
+        <!-- <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+          <div class="panel panel-default">
+              <div class="panel-body">
+                  <div class="col-xs-4">
+                      <div class="counter-icon bg-azure"> <i class="fa fa-twitter"></i> </div>
+                  </div>
+                  <div class="col-xs-8 text-right pad-10">
+                      <h3 class="nm">348</h3>
+                      <p class="text-muted nm">Tweets</p>
+                  </div>
+              </div>
+          </div>
+      </div> -->
+
+    </div>
+    <br>
+
+
+    <header class="panel-heading">
+        <span style="font-size:18px;    padding: 10px 10px;"> <strong> <i class="fa fa-chart-bar"></i>&nbsp;&nbsp;Cost Center Category Report</strong></span>
+    </header>
+    <div class="row">
+        <div class="col-lg-6 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCCCategoryIncVsExpReport()" style="cursor: pointer;"
+                    title="To get more details about Projects Report" data-toggle="tooltip">
+                    <div class="col-xs-3">
+                        <div class="counter-icon bg-dark"> <i class="fa fa-chart-bar"></i> </div>
+                    </div>
+                    <div class="col-xs-6 text-left">
+                        <span style="font-size: 16px;"><strong>Income Vs Expense (Cost Center Category)</strong></span>
+                        <p class="text-muted nm">View Cost Center Category Income Vs Expense Report</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCCCategoryAssetVsLiabilityReport()" style="cursor: pointer;"
+                    title="To get more details about Item Summary Report" data-toggle="tooltip">
+                    <div class="col-xs-3">
+                        <div class="counter-icon bg-warning"> <i class="fa fa-chart-bar"></i> </div>
+                    </div>
+                    <div class="col-xs-6 text-left">
+                        <span style="font-size: 16px;"><strong>Asset Vs Liability (Cost Center Category)</strong></span>
+                        <p class="text-muted nm">View Cost Center Category Asset Vs Liability Report</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

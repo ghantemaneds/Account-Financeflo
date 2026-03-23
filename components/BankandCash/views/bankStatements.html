@@ -1,0 +1,108 @@
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<!-- Page Header Start -->
+<div cg-busy="promise" data-ng-controller="BankAndCashController">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-book"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                </strong>
+                    Bank Statement
+            </h2>
+            <div style="display:flex; width: 60%;">
+                <div class="col-md-7" style="display:flex;">
+                    <!-- <p>{{ledger.selected.ledgerID }}</p>
+                                <p>{{ledger.selected.strAccountHeadName }}</p> -->
+                    <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20" reset-search-input="true"
+                        ng-disabled="disabled" style="color:black;width:100%;"
+                        on-select="getBankStatement(ledger.selected.ledgerID,BankStatementDateRange.start,BankStatementDateRange.end)"
+                        required>
+                        <ui-select-match placeholder="Select Ledgers A/c">{{$select.selected.strAccountHeadName
+                            }}</ui-select-match>
+                        <ui-select-choices
+                            repeat="ledger in masterList | filter: $select.search |bankLedgerFilter| limitTo:$select.limit "
+                            refresh-delay="0">
+                            <span ng-switch on="ledger.isPrimary>0">
+                                <span ng-switch-when="true">
+                                    <span
+                                        ng-bind-html="ledger.strAccountHeadName +' [Primary]' | highlight: $select.search"></span><br />
+                                    <small
+                                        ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </span>
+                                <span ng-switch-default>
+                                    <span
+                                        ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                    <small
+                                        ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </span>
+                            </span>
+                    </ui-select>
+                </div>
+                <div class="col-md-5" style="margin-left: 25px;">
+                    <ta-date-range-picker ng-model="BankStatementDateRange" ranges="customRanges"
+                        callback="getBankStatement(ledger.selected.ledgerID,BankStatementDateRange.start,BankStatementDateRange.end)">
+                    </ta-date-range-picker>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <button class="btn btn-primary btn-m " type="button" style="margin-top: -5px;margin-right: 5px;"
+                    ng-disabled="bankStatementList.data.length==0"
+                    ng-click="ExportToBankStatementExcel(bankStatementList.data)">
+                    <i class="fas fa-file"></i> Export Excel</button>
+                <button class="btn btn-primary btn-m  me-2" ng-click="getReconcileBankStatementConfirm()"
+                    style="margin-top: -5px;margin-right: 5px; cursor: pointer;" ng-disabled="!ledger.selected.ledgerID"> <i class="fa fa-sync "></i>
+                    &nbsp;Match All
+                </button>
+                <button class="btn btn-primary btn-m "
+                    ng-click="reconcileSelectedBankStatement(ledger.selected.ledgerID)" style="margin-top: -5px;margin-right: 5px; cursor: pointer;" 
+                    ng-disabled="!ledger.selected.ledgerID"> <i class="fa fa-sync "></i>
+                    &nbsp;Match Selected
+                </button>
+
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/AiAssistant/view/paperDocument">AI Assistant</a></li>
+                        <li><a href="#/components/BankandCash/views/bankStatements">Bank Statement</a></li>
+                        <li><a href="#/components/BankandCash/views/bankBooks">Bank Book</a></li>
+                        <li><a href="#/components/BankandCash/views/cashBook">Cash Book</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+
+           
+                    <div class="panel-body">
+                        <div id="grid1" ui-grid="bankStatementList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-cellNav ui-grid-selection ui-grid-exporter class="grid" style="height:560px">
+                            <div class="nodatatxt" ng-if="bankStatementList.data.length==0">No Records Found</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

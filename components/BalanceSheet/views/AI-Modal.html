@@ -1,0 +1,110 @@
+<style>
+    .modal-dialog {
+        width: 90% !important;
+    }
+
+    .modal-header {
+        padding: 5px 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .modal-body {
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .loader-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 400px;
+        /* Prevent loader from getting compressed */
+        width: 100%;
+        text-align: center;
+    }
+
+    .loader {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #3498db;
+        border-top: 4px solid transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<div class="modal-content">
+    <div class="modal-header dialog-header-confirm" style="background: #f7f7f7!important;">
+        <button type="button" class="close" ng-click="cancelAIDetailsModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <div class="panel-heading">
+            <span class="text-large">
+                <b> AI Assisted Analysis: Period For ({{ReportFromDate}} - {{ReportToDate}})</b>
+            </span>
+        </div>
+    </div>
+
+    <div class="modal-body">
+        <div class="panel-body">
+            <!-- Prompt Input {{screenType}} -->
+            <label>Hello, I am your A.I. Accountant, How Can I Help You today ?</label>
+            <div style="display: flex; align-items: center;">
+                <div class="col-lg-10">
+                    <input type="text" class="form-control me-2" ng-model="prompt"
+                        placeholder="Enter your prompt here..." ng-disabled="!isEditing" ng-init="isEditing=false">
+                </div>
+                <div>
+                    <!-- Edit Button -->
+                    <button class="btn btn-primary" ng-click="isEditing = true" ng-show="!isEditing">
+                        <i class="fa fa-edit"></i> Edit
+                    </button>
+                    <!-- Save & Cancel Buttons -->
+                    <div ng-show="isEditing">
+                        <button class="btn btn-success me-2" ng-if="screenType == 'BalanceSheet'"
+                            ng-click="GetAIGeneratedReport(ReportFromDate,ReportToDate,prompt); isEditing = false">
+                            <i class="fa fa-check"></i> Ask Me
+                        </button>
+                        <button class="btn btn-danger" ng-click="isEditing = false">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <br>
+
+            <!-- AI Generated Report -->
+            <div ng-if="AIGeneratedReport">
+                <textarea ckeditor ng-model="AIGeneratedReport" style="height: 450px;"
+                    required></textarea>
+            </div>
+
+            <!-- Loader (If report is not available) -->
+            <div ng-if="!AIGeneratedReport" class="loader-container">
+                <div class="loader"></div>
+                <h3 style="margin-top: 10px;color: #555;">AI Accountant analyzing your data...</h3>
+            </div>
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button class="btn btn-success me-2" ng-if="screenType == 'BalanceSheet' && AIGeneratedReport"
+                    ng-click="GetAIGeneratedReport(ReportFromDate,ReportToDate,prompt); ">
+                    <i class="fa fa-sync"></i> Refresh Analysis
+                </button>
+                <button class="btn btn-danger" ng-click="cancelAIDetailsModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

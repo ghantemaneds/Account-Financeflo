@@ -1,0 +1,99 @@
+<style>
+    .modal-dialog {
+        width: 80% !important;
+    }
+
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+
+            <h4>Transaction No # {{transactionNumber}}</h4>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+
+            <div class="col-xs-12 col-md-9 col-lg-12">
+
+                <div class="row">
+                    <div class="col-xs-4">
+                        <address>
+                            <strong>Transaction Type : </strong> {{transactionType}}<br /><br />
+
+                            <strong>Payement Mode : </strong> {{transactionMode}}<br />
+
+                        </address>
+                    </div>
+                    <div class="col-xs-4">
+                        <address>
+                            <strong>Transaction Date : </strong> {{transactionDate |
+                            date:'dd-MMM-yy'}}<br /><br />
+                            <strong>Reference No : </strong> {{refNumber}}<br />
+                        </address>
+                    </div>
+                    <div class="col-xs-4">
+                        <address>
+                            <strong>Doc RefID : </strong> {{docID}}<br /><br />
+                            <strong ng-show="transaction.transactionType.selected.data=='2'">Cheque Name :
+                            </strong>
+                            {{transaction.additionalProps.chequeName}}<br />
+                        </address>
+                    </div>
+                </div>
+                <br /><br /><br /><br />
+                <div class="row" ng-init="getViewTransaction(transactionID)">
+                    <div class="col-md-12">
+                        <div class="panel panel-default">
+                            <div class="panel-body" style="padding:0px">
+                                <div class="table-responsive">
+                                    <table class="table table-condensed">
+                                        <thead>
+                                            <tr>
+                                                <td><strong>Ledgers</strong></td>
+                                                <td class="text-right"><strong>Debit</strong></td>
+                                                <td class="text-right"><strong>Credit</strong></td>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-ng-repeat="lineItem in viewList">
+                                            <tr>
+                                                <td>{{lineItem.ledgerName}} <i class="fa fa-tag"
+                                                        uib-tooltip="{{showTags(lineItem.ledgerTags,lineItem.projectTags)}}"
+                                                        tooltip-append-to-body="true" tooltip-placement="right"></i>
+                                                </td>
+                                                <td class="text-right">{{lineItem.debit|numberOrNull}}</td>
+                                                <td class="text-right">{{lineItem.credit|numberOrNull}}</td>
+                                            </tr>
+                                        </tbody>
+                                        <tr>
+                                            <td class="thick-line text-right"><strong></strong></td>
+                                            <td class="thick-line text-right">Total &nbsp;&nbsp;&nbsp;<i
+                                                    class="fa fa-rupee-sign"></i> {{totalDb|numberOrNull}}
+                                            </td>
+                                            <td class="thick-line text-right"><i class="fa fa-rupee-sign"></i>
+                                                {{totalCr|numberOrNull}}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row pb-15">
+                    <div class="col-md-12">
+                        <strong>Notes:</strong><br />
+                        {{description}}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="AccountController" ng-init="InitDailyCollectionReport()">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-calendar"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                    </strong> Daily Collection Report
+                
+            </h2>
+            <div style="display:flex; width: 55%;">
+                <div class="col-md-5" style="margin-top: -7px;">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                        callback="getDailyCollectionTxList(dateRange.start,dateRange.end)">
+                    </ta-date-range-picker>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom"
+                    style="display:inline-block; vertical-align:middle; margin-left:5px;margin-top: -5px;">
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                        <li><a href="#/components/accountInfo/views/chartOfAcc">Chart of Account</a></li>
+                        <hr>
+                        <li><a href="#/components/Transactions/views/transactionApproval">Pending Approval</a></li>
+                        <li><a href="#/components/Transactions/views/memoTransactions">Memo Transaction</a></li>
+                        <li><a href="#/components/accountInfo/views/Ledger-Monthly-Statement">Monthly Ledger
+                                Statement</a>
+                        </li>
+                        <li><a href="#/components/accountInfo/views/ledger">Daily Transaction Summary</a></li>
+                        <li><a href="#/components/accountInfo/views/dailyCollectionReport">Daily Collection Report </a>
+                        </li>
+                        <li><a href="#/components/accountInfo/views/InterCompanyTransaction">InterCompany
+                                transactionLabel</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="page">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div id="grid2" ui-grid="DailyCollectionList" ui-grid-resize-columns="true"
+                                ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                style="height:500px">
+                                <div class="nodatatxt" ng-if="DailyCollectionList.data.length==0">No Records Found</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

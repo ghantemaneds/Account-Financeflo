@@ -1,0 +1,86 @@
+<!-- Page Header Start -->
+<div cg-busy="promise" data-ng-controller="CostController" ng-init="">
+    <div class="pageheader">
+        <h2><i class="fas fa-credit-card"></i> Cost Center </h2>
+        <div class="breadcrumb-wrapper hidden-xs">
+            <ol class="breadcrumb">
+
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- Page Header End -->
+<div class="page" data-ng-controller="CostController">
+    <div class="row">
+        <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCostCenter()" style="cursor: pointer;"
+                    title="To get More details about Cost Center" data-toggle="tooltip">
+                    <div class="col-xs-4">
+                        <div class="counter-icon bg-danger"> <i class="fas fa-credit-card"></i> </div>
+                    </div>
+                    <div class="col-xs-8 text-right pad-10">
+                        <span style="font-size: 16px;"><strong>Cost Center</strong></span>
+                        <p class="text-muted nm">View </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCostCategory()" style="cursor: pointer;"
+                    title="To get more details about Cost Center Category" data-toggle="tooltip">
+                    <div class="col-xs-4">
+                        <div class="counter-icon bg-success"> <i class="fas fa-credit-card"></i> </div>
+                    </div>
+                    <div class="col-xs-8 text-right pad-10">
+                        <span style="font-size: 16px;"><strong>C C Category</strong></span>
+                        <p class="text-muted nm">View</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getlocation()" style="cursor: pointer;"
+                    title="To get more details about Locations" data-toggle="tooltip">
+                    <div class="col-xs-4">
+                        <div class="counter-icon bg-azure"> <i class="fas fa-map-marker-alt" ></i> </div>
+                    </div>
+                    <div class="col-xs-8 text-right pad-10">
+                        <span style="font-size: 16px;"><strong>Locations</strong></span>
+                        <p class="text-muted nm">View</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getProject()" style="cursor: pointer;"   title="To get more details about Projects Report" data-toggle="tooltip">
+                    <div class="col-xs-4">
+                        <div class="counter-icon bg-warning"> <i class="fa fa-clone"></i> </div>
+                    </div>
+                    <div class="col-xs-8 text-right pad-10">
+                        <span style="font-size: 16px;"><strong>Projects</strong></span>
+                        <p class="text-muted nm">View</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="col-lg-4 col-sm-6 col-md-6 col-xs-12">
+            <div class="panel panel-default">
+                <div class="panel-body" ng-click="getCashFlowScreen()" style="cursor: pointer;"
+                    title="To get more details about Projects Report" data-toggle="tooltip">
+                    <div class="col-xs-4">
+                        <div class="counter-icon bg-azure"> <i class="fa fa-cube"></i> </div>
+                    </div>
+                    <div class="col-xs-8 text-right pad-10">
+                        <span style="font-size: 16px;"><strong>Projects</strong></span>
+                        <p class="text-muted nm">View</p>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</div>

@@ -1,0 +1,171 @@
+<!-- Page Header Start -->
+<div class="pageheader" >
+  <h2><i class="fa fa-home"></i> Dashboard </h2>
+  <div class="breadcrumb-wrapper hidden-xs">
+    <ol class="breadcrumb">
+
+    </ol>
+  </div>
+</div>
+<!-- Page Header End -->
+
+<div class="page" data-ng-controller="DashboardController" cg-busy="promise" >
+
+  <div class="row" ng-init="getProfitLoss(dateRange.start,dateRange.end)">
+
+    <div class="col-lg-6">
+      <div class="panel panel-default">
+        <h4 class="nm pad-15">Expense <strong>Distribution</strong> </h4>
+        <div class="panel-body">
+          <!-- <p>{{pieChart.data}}  data-flot-chart data="pieChart.data" data-options="pieChart.options"</p> -->
+          <div id="pie-chart" ng-click="openModal(pie)" style="width: 100%; height: 360px;"></div>
+
+          <!-- <canvas id="pie-chart" class="chart chart-pie" chart-data="data" chart-labels="label" chart-options="options"
+            chart-click="openModal(index)">
+          </canvas> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="panel panel-default pb-5">
+        <div class="panel-body">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-warning"> <i class="fa fa-calendar"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right ">
+            <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false" reset-search-input="false"
+              ng-show="false" ng-disabled="disabled" on-select="getProfitLoss(fyName.selected)"
+              style="width: 120px; color:black" title="Choose an Year">
+              <ui-select-match class="ui-select-match"
+                placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+              <ui-select-choices class="ui-select-choices"
+                repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search" refresh-delay="0">
+                <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+              </ui-select-choices>
+            </ui-select>
+            <h3>{{fyName.selected.label}}</h3>
+            <p class="text-muted nm text-bold">Finacial Year </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-default pb-5">
+        <div class="panel-body"
+          ng-click="ViewCategoryDetailsTFormat(payableAmt.groupID,payableAmt.groupName,payableAmt.txType)"
+          style="cursor: pointer;">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-success"> <i class="fa fa-rupee-sign"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3>{{dashboard.totalIncome | numberOrNull}}</h3>
+            <p class="text-muted nm text-bold">Income</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-default pb-5">
+        <div class="panel-body"
+          ng-click="ViewCategoryDetailsTFormat(payableAmt.groupID,payableAmt.groupName,payableAmt.txType)"
+          style="cursor: pointer;">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-info"> <i class="fa fa-rupee-sign"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3>{{dashboard.totalExpense | numberOrNull}}</h3>
+            <p class="text-muted nm text-bold">Expense</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-default pb-5">
+        <div class="panel-body">
+          <div class="col-xs-4">
+            <div class="{{dashboard.excessTypeColor}}"> <i class="{{dashboard.excessTypeIcon}}"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3 class="{{dashboard.excessTypeTextColor}}" >{{dashboard.excessAmount| numberOrNull}}</h3>
+            <h6 class="{{dashboard.excessTypeTextColor}}"><b>{{dashboard.excessType}}</b></h6>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="row" ng-init="getBalanceSheet(dateRange.start,dateRange.end)">
+    <div class="col-lg-6">
+      <div class="panel panel-default pb-5">
+        <div class="panel-body"
+          ng-click="ViewCategoryDetailsTFormat(receivableAmt.groupID,receivableAmt.groupName,receivableAmt.txType)"
+          style="cursor: pointer;">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-warning"> <i class="fa fa-rupee-sign"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3>{{receivableAmt.closingBalance|numberOrNull}}</h3>
+            <p class="text-muted nm text-bold">Receivable Amount</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-default pb-5">
+        <div class="panel-body" ng-click="ViewCategoryDetailsTFormat(cashAmt.groupID,cashAmt.groupName,cashAmt.txType)"
+          style="cursor: pointer;">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-danger"> <i class="fa fa-rupee-sign"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3>{{cashAmt.closingBalance|numberOrNull}}</h3>
+            <p class="text-muted nm text-bold">Cash in Hand</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+      <div class="panel panel-default pb-5">
+        <div class="panel-body"
+          ng-click="ViewCategoryDetailsTFormat(payableAmt.groupID,payableAmt.groupName,payableAmt.txType)"
+          style="cursor: pointer;">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-dark"> <i class="fa fa-rupee-sign"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3>{{payableAmt.closingBalance|numberOrNull}}</h3>
+            <p class="text-muted nm text-bold">Payments Due</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-default pb-5">
+        <div class="panel-body" ng-click="ViewCategoryDetailsTFormat(bankAmt.groupID,bankAmt.groupName,bankAmt.txType)"
+          style="cursor: pointer;">
+          <div class="col-xs-4">
+            <div class="counter-icon bg-primary"> <i class="fa fa-rupee-sign"></i> </div>
+          </div>
+          <div class="col-xs-8 text-right">
+            <h3>{{bankAmt.closingBalance|numberOrNull}}</h3>
+            <p class="text-muted nm text-bold">Bank Accounts</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12" ng-init="getCashFlow(dateRange.start,dateRange.end)">
+      <ta-date-range-picker ng-model="dateRange" ranges="customRanges" ng-show="false"
+        callback="getCashFlow(dateRange.start,dateRange.end) ">
+      </ta-date-range-picker>
+      <div class="panel panel-default" style="height:450px">
+        <h4 class="nm pad-10">CashFlow <strong>Trend</strong></h4>
+        <div class="panel-body">
+          <div id="line-chart" style="width: 100%; height: 300px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>

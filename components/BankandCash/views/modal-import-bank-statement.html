@@ -1,0 +1,135 @@
+<style>
+    .modal-dialog {
+        width: 80% !important;
+    }
+    
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span
+			aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title">{{statmentLable}} For <strong>{{bank.AccountLedgerName}}</strong></h4>
+    </div>
+    <div class="modal-body  ">
+        <div ng-show="showMsg" class="alert alert-danger">{{message}}</div>
+        <form role="form" name="bankStatementForm" novalidate>
+            <div class="form-horizontal " style="padding:0px">
+                <!-- <p>{{UploadedData}}</p> -->
+                <!-- <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Select File</label>
+                    <div class="col-lg-4">
+                        <input type="file" id="exampleInputFile" file-model="bank.file">
+                    </div>
+                </div>
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Select Bank</label>
+                    <div class="col-lg-4">
+                        <p>{{bank.selected.ledgerID }}</p>
+                        <ui-select ng-model="bank.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" ng-disabled="disabled" reset-search-input="false" style="color:black;width:260px;" title="Choose an Ledgers A/c" required>
+                            <ui-select-match class="ui-select-match" placeholder="Select Ledgers A/c">{{$select.selected.strAccountHeadName }}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices" repeat="ledger in masterList | filter: $select.search |bankLedgerFilter | limitTo:$select.limit " refresh-delay="0">
+                                <span ng-switch on="ledger.isPrimary>0">
+							   <span ng-switch-when="true">
+								 <span  ng-bind-html="ledger.strAccountHeadName +' [Primary]' | highlight: $select.search"></span><br/>
+                                <small ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </span>
+                                <span ng-switch-default>
+								<span  ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br/>
+                                <small ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                </span>
+                                </span>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+
+                </div>
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Select Template</label>
+                    <div class="col-lg-4">
+                        <ui-select ng-model="bank.template.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" ng-disabled="disabled" reset-search-input="false" style="color:black;width:260px;" title="Choose an Ledgers A/c" required>
+                            <ui-select-match class="ui-select-match" placeholder="Select Template">{{$select.selected.label }}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices" repeat="template in templateType | filter: $select.search | limitTo:$select.limit " refresh-delay="0">
+                                <span ng-bind-html="template.label  | highlight: $select.search"></span><br/>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Select Date Format</label>
+                    <div class="col-lg-4">
+                        <ui-select ng-model="bank.date.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" ng-disabled="disabled" reset-search-input="false" style="color:black;width:260px;" title="Select Date Format" required>
+                            <ui-select-match class="ui-select-match" placeholder="Select Date Format">{{$select.selected.data }}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices" repeat="date in dateFormatList | filter: $select.search | limitTo:$select.limit " refresh-delay="0">
+                                <span ng-bind-html="date.data  | highlight: $select.search"></span><br/>
+                                    <small ng-bind-html="'Example'+' - '+date.label| highlight: $select.search"></small>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+ -->
+
+
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <!-- <p>{{bank.ledgerID}}--- {{bank.AccountLedgerName}}</p> -->
+                        <input type="text" class="form-control" ng-model="bank.AccountLedgerName" ng-show="false">
+                        <input type="text" class="form-control" ng-model="bank.ledgerID" ng-show="false">
+                        <div class="form-group" style="padding:3px">
+                            <div style="width:100%">
+                                <label style="margin-left: 10px!important;">Select File</label><br>
+                                <div class="col-lg-4">
+                                    <input type="file" id="exampleInputFile" file-model="bank.file">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group" style="padding:3px">
+                            <div style="width:100%">
+                                <label style="margin-left: 10px!important;">Select Template</label><br>
+                                <ui-select ng-model="bank.template.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" reset-search-input="false" style="color:black;width:260px;" title="Choose an Ledgers A/c" required>
+                                    <ui-select-match class="ui-select-match" placeholder="Select Template">{{$select.selected.label }}</ui-select-match>
+                                    <ui-select-choices class="ui-select-choices" repeat="template in templateType | filter: $select.search | limitTo:$select.limit " refresh-delay="0">
+                                        <span ng-bind-html="template.label  | highlight: $select.search"></span><br/>
+                                    </ui-select-choices>
+                                </ui-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group required-field" style="padding:3px">
+                            <label class=" control-label" style="margin-left: 10px!important;">Select Date</label><br>
+                            <ui-select ng-model="bank.date.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" reset-search-input="false" style="color:black;width:260px;" title="Select Date Format" required>
+                                <ui-select-match class="ui-select-match" placeholder="Select Date Format">{{$select.selected.data }}</ui-select-match>
+                                <ui-select-choices class="ui-select-choices" repeat="date in dateFormatList | filter: $select.search | limitTo:$select.limit " refresh-delay="0">
+                                    <span ng-bind-html="date.data  | highlight: $select.search"></span><br/>
+                                    <small ng-bind-html="'Example'+' - '+date.label| highlight: $select.search"></small>
+
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="panel-body">
+                        <div id="grid1" ui-grid="UploadedBankStatementList" ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-cellNav ui-grid-selection ui-grid-exporter class="grid" style="height:400px">
+                            <div class="nodatatxt" ng-if="UploadedBankStatementList.data.length==0">No Records Found</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" ng-if="UploadedBankStatementList.data.length==0" disable-double-click ng-click="bankStatementForm.$valid && importReconcileStatement(bank)" ng-disabled="bankStatementForm.$invalid">Import</button>
+        <button class="btn btn-cmd btn-success" ng-if="UploadedBankStatementList.data.length>0" disable-double-click ng-click="bankStatementForm.$valid && ConfirmUpload(UploadedData,fromDate,toDate,bankLedgerID)" ng-disabled="bankStatementForm.$invalid">Confirm Import</button>
+    </div>
+    </form>
+</div>

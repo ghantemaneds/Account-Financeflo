@@ -1,0 +1,93 @@
+<style>
+    .modal-dialog {
+        width: 40% !important;
+        /* overflow-y: initial !important */
+    }
+
+    .modal-body {
+        height: 30%;
+        /* overflow-y: auto; */
+    }
+</style>
+<div class="modal-content" ng-init="" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="text-large" style="font-size: 15px;"><strong>Print DayBook Report</strong></span>&nbsp;&nbsp;
+            <!-- <strong class="text-small"> </strong> -->
+        </div>
+    </div>
+    <div class="modal-body">
+        <form role="form" name="EmailForm" novalidate>
+            <div class="form-horizontal " style="padding:0px">
+                <div class="form-group required-field" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Report Type</label>
+                    <div class="col-md-5" style="margin-top: -7px;">
+                        <!-- <p>{{PrintType.selected}}</p> -->
+                        <ui-select ng-model="PrintType.selected" theme="bootstrap" limit="20"
+                            search-enabled="true" reset-search-input="true" ng-disabled="disabled"
+                            on-select="OnPrintTypeChange()"
+                             style="color:black;width:100%;"
+                            required>
+                            <ui-select-match class="ui-select-match" placeholder="Search By">
+                                {{$select.selected.Plabel}}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices"
+                                repeat="by in PrintTypeList |   filter: $select.search" refresh-delay="0">
+                                <span ng-bind-html="by.Plabel | highlight: $select.search"></span><br>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px" ng-show="PrintType.selected.Id ==2 || PrintType.selected.Id ==1">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Voucher Type</label>
+                    <div class="col-md-5" style="margin-top: -7px;">
+                        <!-- <p>{{PrintTypeLabel.selected}}</p> -->
+                        <ui-select ng-model="PrintTypeLabel.selected" theme="bootstrap" limit="20"
+                            search-enabled="false" reset-search-input="true" ng-disabled="disabled"
+                            style="color:black;width:100%;" title="Choose an Status"
+                            required>
+                            <ui-select-match class="ui-select-match"
+                                placeholder="Select Type">{{$select.selected.Plabel }}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices"
+                                repeat="type in PrintTransactionTypeList | filter: $select.search | limitTo:$select.limit "
+                                refresh-delay="0">
+                                <span ng-bind-html="type.Plabel | highlight: $select.search"></span>
+                        </ui-select>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px" ng-show="PrintType.selected.Id ==3">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Voucher Type</label>
+                    <div class="col-md-5" style="margin-top: -7px;">
+                        <!-- <p>{{PrintTypeVoucher.selected}}</p> -->
+                        <ui-select ng-model="PrintTypeVoucher.selected" theme="bootstrap" limit="20"
+                            search-enabled="false" reset-search-input="true" ng-disabled="disabled"
+                            style="color:black;width:100%;" title="Choose an Status"
+                            required>
+                            <ui-select-match class="ui-select-match"
+                                placeholder="Select Type">{{$select.selected.voucherName }}</ui-select-match>
+                            <ui-select-choices class="ui-select-choices"
+                                repeat="type in MasterVoucherList | filter: $select.search | limitTo:$select.limit "
+                                refresh-delay="0">
+                                <span ng-bind-html="type.voucherName | highlight: $select.search"></span>
+                        </ui-select>
+                    </div>
+                </div>
+                <div class="form-group required-field" style="padding:3px" ng-show="PrintType.selected.Id ==2">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Select Date</label>
+                    <div class="col-lg-8" style="margin-top: -8px;">
+                        <ta-date-range-picker ng-model="PrintDayBookDateRange" ranges="customRanges">
+                        </ta-date-range-picker>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" disable-double-click
+            ng-click=" DayBookPrintLedgerStatement(PrintType.selected.data,PrintTypeLabel.selected.Plabel,PrintTypeVoucher.selected.voucherName,PrintDayBookDateRange.start,PrintDayBookDateRange.end)"
+            ng-disabled="!PrintType.selected.data">Print</button>
+    </div>
+    </form>
+</div>

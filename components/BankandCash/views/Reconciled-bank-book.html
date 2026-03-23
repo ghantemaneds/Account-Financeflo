@@ -1,0 +1,143 @@
+<!-- Page Header Start -->
+<div cg-busy="promise" data-ng-controller="BankAndCashController">
+    <!-- Page Header End -->
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px; margin-right: 25px;"> Reconciled Bank <strong> Books
+                            </strong></span>
+                            <span style="display:flex;">
+                                <!-- <div style="margin-left: 2%;margin-top: 0.5%;">
+                                    <label class="switch switch-primary "><span  style="vertical-align:5px!important">Date Range</span>  
+                                      <input type="checkbox" id="toggle" value = "bankDate" ng-model="toggleValue" ng-change = "toggleApi(ledger.selected.ledgerID,dateRange.start,dateRange.end,toggleValue)"  style="color:#000">
+                                    <i></i>  <span  style="vertical-align:5px!important"> Bank Date-wise</span></label>      
+                               </div> -->
+                            <div class="col-md-4" style="display: flex ;">
+                                    <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20"
+                                        reset-search-input="true" ng-disabled="disabled" style="color:black;width:100%;"
+                                        on-select="getReconciledStatement($select.selected.ledgerID,dateRange.start,dateRange.end,toggleValue)"
+                                        required>
+                                        <ui-select-match
+                                            placeholder="Select Ledgers A/c">{{$select.selected.strAccountHeadName }}</ui-select-match>
+                                        <ui-select-choices
+                                            repeat="ledger in masterList | filter: $select.search|bankLedgerFilter | limitTo:$select.limit "
+                                            refresh-delay="0">
+                                            <span ng-switch on="ledger.isPrimary>0">
+                                                <span ng-switch-when="true">
+                                                    <span
+                                                        ng-bind-html="ledger.strAccountHeadName +' [Primary]' | highlight: $select.search"></span><br />
+                                                    <small
+                                                        ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                                </span>
+                                                <span ng-switch-default>
+                                                    <span
+                                                        ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                                    <small
+                                                        ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                                </span>
+                                            </span>
+                                    </ui-select>
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default" ng-click="getAddLedgerScreen()"><i
+                                                class="fas fa-plus"></i></button>
+                                    </span>
+                            </div>
+                        <div style="margin-left: 10%;">
+                            <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                callback="getReconciledStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end,toggleValue)">
+                            </ta-date-range-picker>
+                        </div>
+                       
+                    </span>
+
+                        <span class=" pull-right" style="margin-top: -3%">
+                            <div class="btn-group" uib-dropdown dropdown-append-to-body>
+                                <button uib-dropdown-toggle class="btn btn-primary btn-sm dropdown-toggle" type="button"
+                                    ng-click="popoverOpened=false;popoverOpened1=false;popoverOpened2=false"> Action
+                                    <span class="caret"></span> </button>
+                                <ul class="dropdown-menu-right" uib-dropdown-menu role="menu"
+                                    aria-labelledby="split-button">
+
+                                    <li><a href="javascript:void(0)" ng-click="getBankBookAddReceiptModal('Receipt', ledger.selected, ledger.selected.ledgerID)"><i
+                                                class="fa fa-plus"></i>Receipt</a></li>
+                                    <li><a href="javascript:void(0)" ng-click="getBankBookAddPaymentModal('Payment', ledger.selected, ledger.selected.ledgerID)"><i
+                                                class="fa fa-plus"></i>Payment</a></li>
+                                    <li><a href="javascript:void(0)" ng-click="getBankBookAddContraModal('Contra', ledger.selected, ledger.selected.ledgerID)"><i
+                                                class="fa fa-plus"></i>Contra</a></li>
+                                    <li role="menuitem"><a href="javascript:void(0)" disable-double-click
+                                            ng-click="printReconciledStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end)">
+                                            <i class="fa fa-print"></i>Print</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </span>
+                    </header>
+
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-xs-4 col-md-3">
+
+                            </div>
+   
+                            <!--<div class="col-md-5" style="margin-left: 24%;">
+                                <span class="pull-right">Opening Balance: <i class="fa fa-rupee-sign"></i>
+                                    {{openingBalance| numberOrNull}} </span>
+                            </div>-->
+
+                        </div>
+                        <div id="grid1" ui-grid="bankTransactionlist" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-cellNav ui-grid-selection ui-grid-exporter class="grid" style="height:540px">
+                            <div class="nodatatxt" ng-if="bankTransactionlist.data.length==0">No Records Found</div>
+                        </div>
+                        <!--<div class=" col-xs-4 col-md-4" style="margin-left: 80%;">
+                            <span class="pull-left">Closing Balance: <i class="fa fa-rupee-sign"></i> {{closingBalance|
+                                numberOrNull}} </span>
+                        </div>-->
+
+                    </div>
+
+
+                </section>
+
+            </div>
+
+
+        </div>
+    </div>
+
+    <script type="text/ng-template" id="receiptTemplate.html">
+    <div></div>
+    <div class="form-group" id="action-ul">
+        <ul class="action-ul">
+            <li><a href="javascript:void(0)" ng-click="showCommonReceiptScreen('M','/bank-cash/bank-book','1')"><i class="fa fa-plus"></i> Member Receipts</a></li>
+            <li><a href="javascript:void(0)" ng-click="showCommonReceiptScreen('NM','/bank-cash/bank-book','1')"><i class="fa fa-plus"></i> Non Member Receipts</a></li>
+            <li><a href="javascript:void(0)" ng-click="showIncomeExpenseScreen('/bank-cash/bank-book','Income','1')"><i class="fa fa-plus" ></i> Other Receipts</a></li>
+    </div>
+
+</script>
+    <script type="text/ng-template" id="paymentTemplate.html">
+    <div></div>
+    <div class="form-group" id="action-ul">
+        <ul class="action-ul">
+            <li><a href="javascript:void(0)" ng-click="showCommonReceiptScreen('V','/bank-cash/bank-book','2')"><i class="fa fa-plus"></i> Vendor Payments</a></li>
+            <li><a href="javascript:void(0)" ng-click="showIncomeExpenseScreen('/bank-cash/bank-book','Expense','2')"><i class="fa fa-plus" ></i> Other Expense</a></li>
+    </div>
+</script>
+    <script type="text/ng-template" id="downloadTemplate.html">
+    <div></div>
+    <div class="form-group" id="action-ul">
+        <ul class="action-ul">
+            <li><a href="javascript:void(0)" ng-click="downloadTransactionReport(ledger.selected.ledgerID,'pdf','bank')"><i class="fa fa-download"></i> Bank Book(PDF)</a></li>
+            <li><a href="javascript:void(0)" ng-click="downloadVoucherReport('bankbook')"><i class="fa fa-download"></i> Voucher Report(PDF)</a></li>
+
+    </div>
+</script>
+
+
+    <script type="text/ng-template" id="tooltipTemplate.html">
+    <p class="p-5 text-wrap text-left">Notes: {{row.entity.description}}</p>
+    <p class="p-5 text-left">Creator by: {{row.entity.creatorName}}<br>Updated by: {{row.entity.updaterName}}</p>
+</script>
+</div>

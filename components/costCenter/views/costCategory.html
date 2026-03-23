@@ -1,0 +1,36 @@
+<div cg-busy="promise" data-ng-controller="CostController" ng-init="getCostCenterCategoryList()">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong>Cost Center Category</strong></span>
+                        <span>
+                            <div class="col-md-4" style="margin-top: 0px;">
+
+                            </div>
+			<!--Cost Center Category  New C C Category Add Cost Center Category-->
+                        </span>
+                        <span style="margin-left: 62%!important;">
+                            <button class="btn btn-primary btn-sm" type="button" uib-tooltip="New C C Category"
+                                tooltip-placement="bottom" ng-click="getAddCCCategoryModal()"><i class="fas fa-plus btn-xs"></i>
+                                Add Cost Center Category
+                            </button>
+                        </span>
+                        <span class=" pull-right">
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                    </header>
+                    <div class="panel-body">
+                        <div id="grid3" ui-grid="CategoryList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-cellNav ui-grid-exporter class="grid" style="height:520px">
+                            <div class="nodatatxt" ng-if="CategoryList.data.length==0">No
+                                Records Found</div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

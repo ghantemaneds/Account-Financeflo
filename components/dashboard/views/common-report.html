@@ -1,0 +1,266 @@
+<div cg-busy="promise" class="scroll-container" ng-controller="DashboardController">
+    <div class="pageheader" style="display: flex;justify-content: space-between">
+        <div>
+            <h2><i class="fa fa-bars"></i> More Reports </h2>
+        </div>
+        <div class="col-sm-3">
+            <input placeholder="What are you looking for?" class="form-control" type="text" ng-model="searchQuery"/>
+        </div>
+    </div>
+<br>
+<!----------------------------- Quick Links Card which are mostly used by clients ------------------------->
+<div class="row" style="margin-left: 3px;margin-right: 4px;">
+
+  <!-- Day Book -->
+  <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+    <a href="#/components/accountInfo/views/daybook" style="text-decoration:none; color:inherit;">
+      <div class="widgetbox widgetbox-default widgetbox-item-icon">
+        <div class="widgetbox-item-left widgetbox-icon-primary">
+          <span style="font-size: 50px;margin-left: -35%;" class="fa fa-book"></span>
+        </div>
+        <div class="widgetbox-data" style="text-align:center;margin-top: 4%;">
+          <div class="widgetbox-title"><b>Day Book</b></div>
+          <div class="widgetbox-subtitle">Record and track all daily transactions.</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Ledger -->
+  <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+    <a href="#/components/accountInfo/views/ledger" style="text-decoration:none; color:inherit;">
+      <div class="widgetbox widgetbox-default widgetbox-item-icon">
+        <div class="widgetbox-item-left widgetbox-icon-warning">
+          <span style="font-size: 50px;margin-left: -35%;" class="fa fa-book-open"></span>
+        </div>
+        <div class="widgetbox-data" style="margin-top: 4%;">
+          <div class="widgetbox-title"><b>Ledger</b></div>
+          <div class="widgetbox-subtitle">View and manage account balances.</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Profit & Loss -->
+  <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+    <a href="#/components/profitLoss/views/profitloss" style="text-decoration:none; color:inherit;">
+      <div class="widgetbox widgetbox-default widgetbox-item-icon">
+        <div class="widgetbox-item-left widgetbox-icon-info">
+          <span style="font-size: 50px; margin-left: -35%; color: #55b455;" class="fa fa-chart-pie"></span>
+        </div>
+        <div class="widgetbox-data" style="margin-top: 4%;">
+          <div class="widgetbox-title"><b>Profit & Loss</b></div>
+          <div class="widgetbox-subtitle">Check income and expenses summary.</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Balance Sheet -->
+  <div class="col-lg-3 col-sm-6 col-md-6 col-xs-12">
+    <a href="#/components/BalanceSheet/views/balancesheet" style="text-decoration:none; color:inherit;">
+      <div class="widgetbox widgetbox-default widgetbox-item-icon">
+        <div class="widgetbox-item-left widgetbox-icon-success">
+          <span style="font-size: 50px;margin-left: -35%;" class="fa fa-university"></span>
+        </div>
+        <div class="widgetbox-data" style="margin-top: 4%;">
+          <div class="widgetbox-title"><b>Balance Sheet</b></div>
+          <div class="widgetbox-subtitle">Analyze assets, liabilities & equity.</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+    <!-- Use ng-repeat to iterate over pages (sections) -->
+    <div class="page" ng-repeat="section in filteredReportData = (reportData | filter:searchQuery)">
+        <!-- Container for Stock Screens -->
+        <div class="stock-screens">
+            <!-- Section Header -->
+            <div class="section">
+                <h3 style="font-weight: bold;">{{section.section}}</h3>
+                <h5 style="color: gray; font-weight: 500;">{{section.title}}</h5>
+                <!-- Card Container for Reports -->
+                <div class="card-container">
+                    <!-- Use ng-repeat to iterate over reports within the section -->
+                    <div class="card" ng-repeat="report in section.reports">
+                        <a style="text-decoration: none; color: inherit;" ng-href="{{report.link}}" class="card-link" ng-click="report.report === 'Financial Summary Report' && SendEmailScreen()">
+                            <div class="report-title">{{report.report}}</div>
+                            <div class="report-description">{{report.description}}</div>
+                        </a>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No results message -->
+    <div ng-if="filteredReportData.length === 0" style="text-align: center; padding: 20px;">
+        <h4>No items found matching your search criteria.</h4>
+    </div>
+</div>
+
+
+<style>
+    
+    .pageheader {
+        position: sticky;
+        top: 0;
+        z-index: 1000; 
+    }
+    .scroll-container {
+        height: calc(100vh - 60px);
+        overflow-y: auto;
+        /* Enable vertical scrolling */
+    }
+
+    /* General styling for the stock screens */
+    .stock-screens {
+        background-color: white;
+        padding: 1px 20px 20px 20px;
+        border-radius: 8px;
+    }
+
+    /* Header section */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .create-btn {
+        background-color: #6c63ff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* Section spacing */
+    .section {
+        margin-top: 20px;
+    }
+
+    h3 {
+        margin-bottom: 10px;
+    }
+
+    /* Card container with flexbox layout */
+    .card-container {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    /* Individual card styling */
+    .card {
+        background-color: white;
+        padding: 15px;
+        border: 1px solid #e5e7eb;
+        border-radius: 5px;
+        width: calc(33.33% - 30px);
+        /* Ensures 3 cards in a row */
+        text-align: left;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.2s ease-in-out;
+    }
+
+    .card:hover {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Styling for the report title */
+    .report-title {
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 16px;
+
+    }
+
+    /* Styling for the report description */
+    .report-description {
+        color: gray;
+
+    }
+
+    /* Mobile responsiveness using media queries */
+    @media (max-width: 768px) {
+        .card {
+            width: calc(50% - 15px);
+            /* Ensures 2 cards per row on tablets and small screens */
+        }
+    }
+
+    @media (max-width: 480px) {
+        .card {
+            width: 100%;
+            /* Single card per row on small mobile screens */
+        }
+    }
+
+
+
+.widgetbox {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.widgetbox:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.widgetbox:active {
+  transform: scale(0.98);
+}
+
+/* Ripple effect */
+.widgetbox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(74,144,226,0.4);
+  opacity: 0;
+  border-radius: 50%;
+  transform: scale(1,1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.widgetbox:active::after {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0,0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(12,12);
+    opacity: 0;
+  }
+}
+
+/* Text styles */
+.widgetbox-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.widgetbox-subtitle {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+</style>

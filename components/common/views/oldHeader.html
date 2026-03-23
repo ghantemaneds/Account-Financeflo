@@ -1,0 +1,351 @@
+<!-- <style>
+    .HoverEffect:hover{
+        background-color: #91bcec;
+    }
+
+
+.dropdown-menu::-webkit-scrollbar {
+    width: 5px; 
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background-color: #888;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    background-color: #f1f1f1; 
+}
+</style>
+
+<div class="top-header clearfix">
+  <div class="logo {{admin.navbarlogo}} ">
+
+      <div class="logo-title " data-ng-controller="AppCtrl"><i class="fa fa-headset ph-5"></i>{{appName}}<strong></strong></div>
+
+  </div>
+
+  <div class="menu-button" toggle-off-canvas>
+      <a href="javascript:void(0)" alt=""> <i class="fa fa-fw fa-outdent "></i> </a>
+  </div>
+
+  <div class="top-nav" style="background:  linear-gradient( 135deg, #24548b 10%, #63acff 100%);">
+      <ul class="nav-left list-unstyled">
+          <li uib-tooltip="Business Workspace" tooltip-placement="bottom"> <a href="/login/#/components/dashboard/views/dashboard-v1" class="HoverEffect" ><i class="fa fa-university" ></i></a> </li>
+          <li class="dropdown text-normal HoverEffect " uib-dropdown>
+            <a href="javascript:void(0)" uib-dropdown-toggle class="dropdown-toggle" data-toggle="dropdown">
+               <span class="ph-5 "> 
+   <span class="text-bold" data-i18n="Menu"></span><i class="fa fa-caret-down"></i></span>
+            </a>
+            <ul class="dropdown-menu with-arrow pull-left mega-dropdown-menu" uib-dropdown-menu style="left:0px!important;width: 1002px;max-height: 400px;overflow-y: auto;">
+                <li class="col-sm-6">
+                    <ul>
+                        <li class="dropdown-header"><a href="#/components/dashboard/views/summarized-Dashboard">Dashboard</a></li>
+                        <li class="dropdown-header">Account</li>
+                        <li><a href="#/components/accountInfo/views/chartOfAcc">Account Group</a></li>
+                        <li><a href="#/components/accountInfo/views/ledgerAcc">GL Account</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Monthly Summary</a></li>
+                        <li class="divider"></li>
+                        <li class="dropdown-header">Bank And Cash</li>
+                        <li><a href="#/components/BankandCash/views/bankBooks">Bank Book</a></li>
+                        <li><a href="#/components/BankandCash/views/cashBook">Cash Book</a></li>
+                        <li><a href="#/components/Transactions/views/suspenseTransaction">Suspense Transactions</a></li>
+                        <li><a href="#/components/BankandCash/views/Reconciliation">UnReconcilled Transactions</a></li>
+                        <li><a href="#/components/BankandCash/views/Reconciled-bank-book">Reconciled Bank Book</a></li>
+                        <li><a href="#/components/BankandCash/views/bankStatements">Bank Statements</a></li>
+                       
+                    </ul>
+                </li>
+                <li class="col-sm-6">
+                    <ul>
+                        
+                        <li class="dropdown-header">Cost Center</li>
+                        <li><a href="#/components/costCenter/views/costCategory">Categories</a></li>
+                        <li><a href="#/components/costCenter/views/costCenter">Cost Centers</a></li>
+                        <li><a href="#/components/costCenter/views/CostCenterReportDashboard">Cost Centers Reports</a></li>
+                    </ul>
+                </li>
+                <li class="col-sm-6">
+                    <ul>
+                        <li class="divider"></li>
+                        <li class="dropdown-header">Report</li>
+                        <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li>
+                        <li><a href="#/components/profitLoss/views/profitloss">Profit & Loss</a></li>
+                        <li><a href="#/components/BalanceSheet/views/balancesheet">Balance Sheet</a></li>
+                        <li><a href="#/components/report/views/cashFlow-statement">Cash Flow</a></li>
+                        <li><a href="#/components/Trialbalance/views/trialbalance">Trial Balance</a></li>
+                       	<li><a href="#/components/report/views/Consolidated-Report-dashboard">Consolidated</a></li>
+
+                    </ul>
+                </li>
+            </ul>
+        </li>
+      </ul>
+      <ul class="nav-right pull-right list-unstyled ">
+          <li class="hidden-xs hidden-sm HoverEffect" fullscreen-Mode uib-tooltip="Full Screen" tooltip-placement="bottom" uib-dropdown></li>
+          <li class="dropdown text-normal HoverEffect  " uib-dropdown>
+            <a href="javascript:void(0)" uib-dropdown-toggle class="dropdown-toggle" data-toggle="dropdown">
+            <span class="ph-5 "> 
+  <i class="fa fa-university "></i> <span class="text-bold" data-i18n="{{orgName}}" ></span> <i class="fa fa-caret-down"></i></span>
+            </a>
+            <ul class="dropdown-menu with-arrow pull-right" uib-dropdown-menu>
+                <li>
+                    <a href="javascript:void(0)" style="display: flex; align-items: center;">
+                        <i class="fa fa-user" style="font-size: 24px;"></i> 
+                        <div style="display: flex; flex-direction: column; margin-left: 10px;">
+                            <span  data-i18n="{{userName}}"></span>
+                            <span  data-i18n="{{roleName}}"></span>
+                        </div>
+                    </a>
+                </li>
+                <hr>
+              
+                <li>
+                    <a href="/login/#/components/dashboard/views/dashboard-v1" > <i class="fa fa-sync"></i> <span data-i18n="Switch App"></span> </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" ng-click="logout()"> <i class="fa fa-sign-out-alt"></i> <span data-i18n="Log Out"></span> </a>
+                </li>
+            </ul>
+        </li>
+          <li >
+              <a  href="/login/#/components/dashboard/views/dashboard-v1" class="glyphicon glyphicon-th dropdown HoverEffect " uib-tooltip="Switch Apps" tooltip-placement="bottom" uib-dropdown></a>
+          </li>
+      </ul>
+  </div>
+</div> -->
+
+
+
+<!-- <style>
+    .HoverEffect:hover {
+        background-color: #91bcec;
+    }
+
+
+    .dropdown-menu::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .dropdown-menu::-webkit-scrollbar-thumb {
+        background-color: #888;
+    }
+
+    .dropdown-menu::-webkit-scrollbar-track {
+        background-color: #f1f1f1;
+    }
+</style> -->
+<!-- <div class="top-nav" style="background:  linear-gradient( 135deg, #4882c4 10%, #63acff 100%);"> -->
+
+    <style>
+        .HoverEffect:hover{
+            background-color: #91bcec;
+        }
+    </style>
+    
+    <div class="top-header clearfix">
+        <!-- Logo -->
+        <div class="logo {{admin.navbarlogo}} ">
+    
+            <div class="logo-title " data-ng-controller="AppCtrl"><i
+                    class="fa fa-headset ph-5"></i>{{appName}}<strong></strong></div>
+    
+        </div>
+    
+        <!-- needs to be put after logo to make it working-->
+        <div class="menu-button" toggle-off-canvas>
+            <a href="javascript:void(0)" alt=""> <i class="fa fa-fw fa-outdent "></i> </a>
+        </div>
+    
+        <div class="top-nav" style="background:  linear-gradient( 135deg, #24548b 10%, #63acff 100%);">
+            <ul class="nav-left list-unstyled">
+                <!-- <li uib-tooltip="Business Workspace" tooltip-placement="bottom"> <a
+                        href="/login/#/components/dashboard/views/dashboard-v1" class="HoverEffect"><i
+                            class="fa fa-university"></i></a> </li>-->
+                         <!--   <li class="HoverEffect"><a href="#/components/dashboard/views/summarized-Dashboard">Dashboard</a></li>-->
+    <li class="HoverEffect"><a href="/login/#/components/dashboard/views/dashboard-v1">Business Workspace</a>
+                </li>
+    
+                <li class="dropdown text-normal HoverEffect " uib-dropdown>
+                    <a href="javascript:void(0)" uib-dropdown-toggle class="dropdown-toggle" data-toggle="dropdown">
+                        <!--<img src="images/photos/user2.png" alt="" class="img-circle img40_40">--><span class="ph-5 ">
+                            <span class="text-bold" data-i18n="Menu"></span><i class="fa fa-caret-down"></i></span>
+                    </a>
+                    <ul class="dropdown-menu with-arrow pull-left mega-dropdown-menu" uib-dropdown-menu
+                        style="left:0px!important;width: 900px;max-height: 400px;overflow-y: auto;">
+                        <li class="col-sm-4">
+                            <ul>
+                                <li class="dropdown-header">Chart Of Account</li>
+                                <li><a href="#/components/accountInfo/views/chartOfAcc">Account Group</a></li>
+                                <li><a href="#/components/accountInfo/views/ledgerAcc">GL Account</a></li>
+                                <li><a href="#/components/costCenter/views/costCategory">Categories</a></li>
+                                <li><a href="#/components/costCenter/views/costCenter">Cost Centers</a></li>
+                                <!-- <li><a href="#/components/costCenter/views/costCategory">Cost Center Categories</a></li> -->
+    
+                                <!-- <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                            <li><a href="#/components/accountInfo/views/ledger">Monthly Summary</a></li> 
+    
+                                <li><a href="#/components/BankandCash/views/Reconciliation">UnReconcilled Transactions</a>-->
+                                <li class="divider"></li>
+                                <li class="dropdown-header">Bank And Cash</li>
+                                <li><a href="#/components/BankandCash/views/bankBooks">Bank Book</a></li>
+                                <li><a href="#/components/BankandCash/views/cashBook">Cash Book</a></li>
+                                <li><a href="#/components/Transactions/views/suspenseTransaction">Suspense Transactions</a>
+                                </li>
+                                <li><a href="#/components/BankandCash/views/combinedScreen-Unrencoilled-bankStatement">Bank Reconciliations</a>
+                                </li>
+                                <!--<li><a href="#/components/BankandCash/views/Reconciled-bank-book">Reconciled Bank Book</a>
+                                </li>-->
+                                <li><a href="#/components/BankandCash/views/bankStatements">Bank Statements</a></li>
+                                <li><a href="#/components/AiAssistant/view/paperDocument">AI Import Statement</a></li>
+                            </ul>
+                        </li>
+                        <li class="col-sm-4">
+                            <ul>
+                                <li class="dropdown-header">Transaction Statements</li>
+                                <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li>
+                                <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                                <li><a href="#/components/Transactions/views/transactionApproval">Pending Approvals</a></li>
+                                <li><a href="#/components/Transactions/views/memoTransactions">Cancelled Transactions</a>
+                                </li>
+                                <li class="divider"></li>
+    
+                                <li class="dropdown-header">Financial Report</li>
+                                <!-- <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li> -->
+                                <li><a href="#/components/profitLoss/views/profitloss">Profit & Loss</a></li>
+                                <!-- <li><a href="#/components/profitLoss/views/ProfitlossV2">Profit & Loss Tformat V2</a></li> -->
+                                <li><a href="#/components/BalanceSheet/views/balancesheet">Balance Sheet</a></li>
+    
+                                 <!--<li><a href="#/components/BalanceSheet/views/balanceSheetReportV3">Balance Sheet v2</a></li> -->
+    
+    
+                                <li><a href="#/components/Trialbalance/views/trialbalance">Trial Balance</a></li>
+                                <!--<li><a href="#/components/BalanceSheet/views/balanceSheetReportV2">Balance Sheet V2</a></li> -->
+                                <li><a href="#/components/report/views/cashFlow-statement">Cash Flow</a></li>
+                                <!-- <li><a href="#/components/Trialbalance/views/tridalbalanceV1">Trial Balance V1</a></li> -->
+                               <!-- <li><a href="#/components/report/views/Consolidated-Report-dashboard">Consolidated</a></li> -->
+                                <li><a href="#/components/report/views/consolidated-financial-TrialBalance">Consolidated Trial Balance</a></li>
+                                <li><a ng-click="SendEmailScreen()">Financial Summary Report</a></li>
+    
+    
+    
+                            </ul>
+                        </li>
+                        <li class="col-sm-4">
+                            
+                            <ul>
+                                <li class="dropdown-header">Detailed Report</li>
+    
+                                <li><a href="#/components/Trialbalance/views/IncomeReport">Income Report</a>
+                                </li>
+                                <li><a href="#/components/Trialbalance/views/ExpenseReport">Expense Report</a>
+                                </li>
+                                <li><a href="#/components/report/views/receivableReport">Receivable
+                                        Statement</a></li>
+                                <li><a href="#/components/report/views/payableReport">Payable Statements</a></li>
+                                <li><a href="#/components/report/views/fixedAssetReport">Fixed Assets</a></li>
+                                <li><a href="#/components/report/views/InvestmentAssetReport">Investment Assets</a></li>
+    
+    
+                                <!-- <li><a href="#/components/costCenter/views/CostCenterReportDashboard">Fixed Asset
+                                        Statement</a></li> -->
+                                        <li class="divider"></li>
+    
+                                <li class="dropdown-header">CostCenter Report</li>
+                                <li><a href="#/components/costCenter/views/costCenterReport">Income Vs Expense</a></li>
+                                <!--<li><a href="#/components/costCenter/views/costCenterReportV2">Income Vs Expense V2</a></li>-->
+    
+                                <li><a href="#/components/costCenter/views/costCenterAssetVsLiability">Asset vs Liability</a></li>
+                                <li><a href="#/components/costCenter/views/CCCashFlowReport">Cash Flow</a></li>
+                                <li   li><a href="#/components/dashboard/views/common-report">More Report</a></li>
+    
+    
+                                <!-- <li class="divider"></li> -->
+    
+                                <!-- <li class="dropdown-header">CostCenter Category Report</li>
+                                <li><a href="#/components/costCenter/views/CCCategoryReport">Income Vs Expense</a></li> -->
+                                <!-- <li><a href="#/components/costCenter/views/CCCategoryAssetVsLiability">Asset vs Liability</a></li> -->
+    <!--
+                                <li class="dropdown-header">Consolidate Report</li>
+                                <li><a href="#/components/accountInfo/views/daybook">Day Book</a></li>
+                                <li><a href="#/components/report/views/ConsolidatedProfitLoss">Profit & Loss</a></li>
+                                <li><a href="#/components/profitLoss/views/ProfitlossV2">Profit & Loss Tformat V2</a></li>
+                                <li><a href="#/components/report/views/ConsolidatedBalanceSheet">Balance Sheet</a></li>
+                                <li><a href="#/components/report/views/ConsolidatedTrialBalance">Trial Balance</a></li>
+                                <li><a href="#/components/BalanceSheet/views/balanceSheetReportV2">Balance Sheet V2</a></li>
+                                <li><a href="#/components/report/views/ConsolidatedCashFlow">Cash Flow</a></li> -->
+                            </ul>
+                        </li>
+              <!--<li class="col-sm-3">      
+                            <ul>
+                                <li class="dropdown-header">Ai Assistant</li>
+                                <li><a href="#/components/AiAssistant/view/paperDocument">Import Statement</a></li>
+    
+                            </ul>
+                        </li>--> 
+                    </ul>
+                </li>
+            </ul>
+            <ul class="nav-right pull-right list-unstyled ">
+                <li class="hidden-xs hidden-sm HoverEffect" fullscreen-Mode uib-tooltip="Full Screen"
+                    tooltip-placement="bottom" uib-dropdown></li>
+    
+    
+                <!-- <li class="dropdown text-normal  " uib-dropdown>
+                  <a class="HoverEffect" href="/login/#/components/common/views/organization-list" data-toggle="dropdown" uib-tooltip="Switch Organization" tooltip-placement="bottom">
+                <span class="ph-5 "> 
+    <i class="fa fa-university "></i> <span class="text-bold" data-i18n="{{orgName}}"></span></span>
+                  </a>
+                  <ul class="dropdown-menu with-arrow pull-right " uib-dropdown-menu>
+                      <li>
+                          <a class="HoverEffect" href="/login/#/components/common/views/organization-list"> <i class="fa fa-sync"></i> <span data-i18n="Switch Organization"></span> </a>
+                      </li>
+                      <li>
+                          <a class="HoverEffect" href="/login/#/components/dashboard/views/dashboard-v1"> <i class="fa fa-sync"></i> <span data-i18n="Switch Application"></span> </a>
+                      </li>
+    
+                  </ul>
+              </li> -->
+                <li class="dropdown text-normal HoverEffect  " uib-dropdown>
+                    <a href="javascript:void(0)" uib-dropdown-toggle class="dropdown-toggle" data-toggle="dropdown">
+                        <!--<img src="images/photos/user2.png" alt="" class="img-circle img40_40">--><span class="ph-5 ">
+                            <i class="fa fa-university "></i> <span class="text-bold" data-i18n="{{orgName}}"></span> <i
+                                class="fa fa-caret-down"></i></span>
+                    </a>
+                    <ul class="dropdown-menu with-arrow pull-right" uib-dropdown-menu>
+                        <li>
+                            <a href="javascript:void(0)" style="display: flex; align-items: center;">
+                                <i class="fa fa-user" style="font-size: 24px;"></i>
+                                <div style="display: flex; flex-direction: column; margin-left: 10px;">
+                                    <span data-i18n="{{userName}}"></span>
+                                    <span data-i18n="{{roleName}}"></span>
+                                </div>
+                            </a>
+                        </li>
+                        <hr>
+                        <!-- <li>
+                        <a href="/login/#/components/common/views/organization-list" > <i class="fa fa-sync"></i> <span data-i18n="Change Organization"></span> </a>
+                    </li>-->
+                        <li>
+                            <a href="/login/#/components/dashboard/views/dashboard-v1"> <i class="fa fa-sync"></i> <span
+                                    data-i18n="Switch App"></span> </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" ng-click="logout()"> <i class="fa fa-sign-out-alt"></i> <span
+                                    data-i18n="Log Out"></span> </a>
+                        </li>
+                    </ul>
+                </li>
+                 <!-- <li style="margin-top: 2px;">
+                    <a href="/login/#/components/dashboard/views/dashboard-v1"
+                        class="glyphicon glyphicon-th dropdown HoverEffect " uib-tooltip="Switch Apps"
+                        tooltip-placement="bottom" uib-dropdown></a>
+                </li> -->
+                <li class="hidden-xs HoverEffect"><a href="javascript:void(0)" data-right-Sidebar><i class="fa fa-indent"></i></a></li>
+                <!-- <li >
+                  <a class="HoverEffect" href="javascript:void(0)" ng-click="logout()" uib-tooltip="Log Out" tooltip-placement="bottom" uib-dropdown> <i class="fa fa-sign-out-alt"></i></a>
+              </li> -->
+    
+            </ul>
+        </div>
+    </div>

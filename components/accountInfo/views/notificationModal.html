@@ -1,0 +1,28 @@
+<style>
+    .modal[modal-render][index="1"] .modal-dialog {
+        width: 45% !important;
+        max-width: 45% !important;
+    }
+
+    .modal-body {
+        height: 30%;
+    }
+</style>
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header  btn-success">
+        <button class="close" style="font-weight:bold"></button>
+        <h4 class="modal-title"><i class="fa fa-check-square-o"></i> Success</h4>
+    </div>
+
+    <div class="modal-body">
+        <p class="text-success">{{ledgerData.message}} </p>
+    </div>
+
+    <div class="modal-footer ">
+        <button class="btn  btn-danger" ng-click="CancleSuccessModal()">Cancel</button>
+        <button data-dismiss="modal" class="btn  btn-success" ng-click="AddMoreCloseModal()">
+            Add
+            More</button>
+
+    </div>
+</div>

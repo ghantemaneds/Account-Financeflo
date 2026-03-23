@@ -1,0 +1,95 @@
+<!-- Page Header Start -->
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="ReportController" ng-init="InitAssetInvestmentReport(fyName.selected);">
+        <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-file"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                    
+                </strong>
+Investment Asset Report
+            </h2>
+            <div style="display:flex; width: 60%;">
+                <div class="col-md-4">
+                      <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false" 
+                                    reset-search-input="false" ng-disabled="disabled" style="width: 200px; color:black"
+                                     on-select="InitAssetInvestmentReport(fyName.selected)" title="Choose an Year">
+                                    <ui-select-match class="ui-select-match" placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+                                    <ui-select-choices class="ui-select-choices" repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search" refresh-delay="0">
+                                 <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+                                </ui-select-choices>
+                                </ui-select>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <div>
+                   <div class="btn-group" uib-dropdown dropdown-append-to-body is-open="status.isopen3">
+                                <button uib-dropdown-toggle class="btn btn-primary btn-m dropdown-toggle" type="button" style="margin-top: -5px;margin-right: 5px;"> <i
+                                    class="fa fa-print"></i>&nbsp;Print
+                                    <span class="caret"></span> </button>
+                                <ul class="dropright-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                                    <li role="menuitem"><a href="" ng-click="PrintInvestmentAssetReport(fyName.selected,'G')"><i
+                                                class="fa fa-print"></i> Summary PDF </a></li>
+                                    <li role="menuitem"><a href="" ng-click="PrintInvestmentAssetReport(fyName.selected,'L')"><i
+                                                class="fa fa-print"></i> Detail PDF </a></li>
+                                </ul>
+                            </div>
+                </div>
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/Trialbalance/views/IncomeReport">Income Statement</a></li>
+                        <li><a href="#/components/Trialbalance/views/ExpenseReport">Expense Statement</a></li>
+                        <li><a href="#/components/report/views/receivableReport">Receivable Statement</a></li>
+                        <li><a href="#/components/report/views/payableReport">Payable Statement</a></li>
+                        <li><a href="#/components/report/views/fixedAssetReport">Fixed Asset </a></li>
+                        <li><a href="#/components/report/views/InvestmentAssetReport">Investment Asset</a></li>
+                        <li><a href="#/components/report/views/cashflowReport-Income-Expense">Cash Flow Report (Income ,
+                                Expense)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <uib-tabset class="tab-block" active="assetSummaryTab.selectedIndex" >
+                        <uib-tab heading="Summary" style="margin-bottom:10px" index="1" ng-click="getInvestmentAssetStandardList(fyName.selected)">
+                            <div id="grid2" ui-grid="assetStandardList" ui-grid-resize-columns="true"
+                                ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid" style="height:510px">
+                                <div class="nodatatxt" ng-if="assetStandardList.data.length==0">No Records Found
+                                </div>
+                            </div>
+                        </uib-tab>
+                        <uib-tab heading="Detail " style="margin-bottom:10px" index="2"  ng-click="getInvestmentAssetStandardLedgerList(fyName.selected)">
+                            <div id="grid2" ui-grid="assetStandardLedgerList" ui-grid-resize-columns="true"
+                                ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid" style="height:510px">
+                                <div class="nodatatxt" ng-if="assetStandardLedgerList.data.length==0">No Records Found
+                                </div>
+                            </div>
+                        </uib-tab>
+                    </uib-tabset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+<style>
+    .modal-dialog {
+        width: 50% !important;
+    }
+
+    .modal-header {
+        padding: 9px 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+<div class="modal-content" cg-busy="promise" >
+    <div class="modal-header dialog-header-confirm btn-danger">
+        <button type="button" class="close" ng-click="closeDeleteModal()" data-dismiss="modal" aria-label="Close"><span
+                aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title"> Delete Transaction</h4>
+    </div>
+    <div class="modal-body touch-scroll ">
+        <form role="form" name="deleteTransactionForm" novalidate>
+            <div class="form-horizontal">
+                <input type="text" class="form-control" ng-model="deleteTransaction.transactionID" ng-show="false">
+                <input type="text" class="form-control" ng-model="deleteTransaction.groupID" ng-show="false">
+                <input type="text" class="form-control" ng-model="deleteTransaction.transactionType" ng-show="false">
+                <input type="text" class="form-control" ng-model="deleteTransaction.subGroupID" ng-show="false">
+
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Action</label>
+                    <div class="col-lg-4">
+                        <!-- <p>{{deleteType.selected.statusID}}</p><p>{{deleteType.selected.data}}</p> -->
+                        <ui-select ng-model="deleteType.selected" theme="bootstrap" limit="20" search-enabled="false"
+                            reset-search-input="false" style="color:black;width:100%;" required>
+                            <ui-select-match placeholder="Select Type">{{$select.selected.label }}</ui-select-match>
+                            <ui-select-choices
+                                repeat="type in deleteTypeList | filter: $select.search | limitTo:$select.limit"
+                                refresh-delay="0">
+                                <span ng-bind-html="type.label | highlight: $select.search"></span>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Amount </label>
+                    <div class="col-lg-4">
+                        <input type="text" name="amount" ng-model="deleteTransaction.amount" class="form-control"
+                            placeholder="amount" ng-disabled="true" required>
+                    </div>
+                </div>
+                <div class="form-group" style="padding:3px">
+                    <label class="col-lg-3 control-label" style="text-align:left!important">Notes</label>
+                    <div class="col-lg-9">
+                        <textarea class="form-control" style="resize:none" rows="1" 
+                            placeholder="Enter description" name='description' ng-model="deleteTransaction.description"
+                             required></textarea>
+                        <div class="help-block"
+                            ng-show="deleteTransactionForm.description.$dirty && deleteTransactionForm.description.$invalid">
+                            <small class="text-danger" ng-show="deleteTransactionForm.description.$error.required">Notes
+                                is required</small>
+                            <small class="text-danger"
+                                ng-show="deleteTransactionForm.description.$error.pattern">Special character not allowed
+                                in notes</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" ng-click="deleteTransactionForm.$valid && deleteTransactionRecord(deleteType.selected.statusID)"
+            ng-disabled="deleteTransactionForm.$invalid">Delete</button>
+    </div>
+    </form>
+</div>

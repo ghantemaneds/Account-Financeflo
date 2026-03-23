@@ -1,0 +1,196 @@
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="CostController" ng-init="initCostCenter();">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-file"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>  
+                </strong> Cost-Center Asset Vs Liability Report 
+            </h2>
+            <div style="display:flex; width: 60%;">
+                <div class="col-md-4" style="margin-top: 8px;">
+                    <ui-select multiple ng-model="projectTag.selected" theme="bootstrap" limit="20"
+                        search-enabled="true" reset-search-input="true" ng-disabled="disabled"
+                        style="color:black;width:100%;" remove-selected="true" on-remove="removeSelectedGroup()">
+                        <ui-select-match placeholder="Select Report Group">{{$item.projectAcronyms }}
+                        </ui-select-match>
+                        <ui-select-choices
+                            repeat="projectTag in projectTags | filter: $select.search | limitTo:$select.limit"
+                            refresh-delay="0" ng-hide="!$select.open">
+                            <span
+                                ng-bind-html="projectTag.projectAcronyms +'-'+projectTag.projectName | highlight: $select.search"></span><br />
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+                <div class="col-md-4" style="margin-top: 5px;">
+                    <ta-date-range-picker ng-model="dateRange" ranges="customRanges"></ta-date-range-picker>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-default" type="button" style="margin-top: 5px;margin-left: -75px;"
+                        ng-click="getTagWiseAssetVsLiability(dateRange.start,dateRange.end)">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <button class="btn btn-default" type="button" style="margin-top: -5px;"
+                    ng-click="printCostCenterForAssetLiability(dateRange.start,dateRange.end )">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/costCenter/views/costCenter">Cost-Center</a></li>
+                        <li><a href="#/components/costCenter/views/costCenterReport">Cost-Center Income Vs Expense
+                                Report</a></li>
+                        <li><a href="#/components/costCenter/views/CCCashFlowReport">Cost-Center Cash Flow Report</a>
+                        </li>
+                        <li><a href="#/components/costCenter/views/costCenterAssetVsLiability">Cost-Center Asset Vs
+                                Liability Report</a></li>
+                        <li><a href="#/components/costCenter/views/CostCenterIncomeExpenseSummaryReport">Income Expense
+                                Summary report</a></li>
+                        <li><a href="#/components/costCenter/views/CostCenterAssetLiabilitySummaryReport">Asset
+                                Liability Summary Report</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- initCostCenterCategory(); -->
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <!-- <uib-tabset class="tab-block" active="Tab.selectedIndex" id="nav-tab">
+                    <uib-tab heading="CostCenter" index="1"> -->
+                <section class="panel panel-default">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body">
+                                <div id="grid2" ui-grid="AssetLiabilityList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:480px">
+                                    <div class="nodatatxt" ng-if="AssetLiabilityList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                </section>
+                <!-- </uib-tab> -->
+                <!-- <uib-tab heading="CostCenter Category" index="2">
+                        <section class="panel panel-default">
+                            <header class="panel-heading" style="height: 75px;">
+                                <span class="pull-left" style="font-size:18px;margin-top:10px;"> <strong>Asset Vs Liability Category Report</strong></span>
+                                <span>
+                                    <div class="col-md-4" style="margin-top: 8px;">
+                                        <p>{{CategoryTag.selected.projectCategoryID}}</p>
+                                        <ui-select ng-model="CategoryTag.selected" theme="bootstrap" limit="50"
+                                            search-enabled="true" reset-search-input="true" ng-disabled="disabled"
+                                            style="color:black;width:100%;"
+                                            on-select="getProjectDetailsCategoryWise(CategoryTag.selected.projectCategoryID,dateRange.start,dateRange.end)"
+                                            required>
+                                            <ui-select-match class="ui-select-match" placeholder="Select Category">
+                                                {{$select.selected.projectCategoryName}}</ui-select-match>
+                                            <ui-select-choices class="ui-select-choices"
+                                                repeat="CategoryTag in CategoryReport | orderBy:'-data' | filter: $select.search"
+                                                refresh-delay="0">
+                                                <span
+                                                    ng-bind-html="CategoryTag.projectCategoryName + ' - ' + CategoryTag.description | highlight: $select.search"></span><br />
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
+                                    <div class="col-md-4" style="margin-top: 5px;">
+                                        <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                            callback="getProjectDetailsCategoryWise(CategoryTag.selected.projectCategoryID,dateRange.start,dateRange.end)">
+                                        </ta-date-range-picker>
+                                    </div>
+                                </span>
+                                <span style="margin-left: 1px!important;">
+                                    <button class="btn btn-default" style="margin-top: -10px;"
+                                        ng:click="selectedSummaryProjectDetails(dateRange.start,dateRange.end)">
+                                        <i class="fa fa-search"></i> Search
+                                    </button>
+                                </span>
+                                <span class=" pull-right">
+                            </span>
+                            </header>
+                            <div class="row">
+                                <div class="col-xs-12 col-md-9 col-lg-12">
+                                    <div class="panel-body">
+                                        <div id="grid2" ui-grid="AssetLiabilityCategoryWiseList" ui-grid-resize-columns="true"
+                                            ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                            style="height:480px">
+                                            <div class="nodatatxt" ng-if="AssetLiabilityCategoryWiseList.data.length==0">No
+                                                Records Found</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </uib-tab>
+                    </uib-tabset> -->
+                <!-- <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong>Asset Vs Liability Report </strong></span>
+                        <span>
+                            <div class="col-md-4">
+                                <ui-select multiple ng-model="projectTag.selected" theme="bootstrap" limit="20"
+                                    search-enabled="true" reset-search-input="true" ng-disabled="disabled"
+                                    style="color:black;width:100%;" remove-selected="true"
+                                    on-remove="removeSelectedGroup()">
+                                    <ui-select-match placeholder="Select Report Group">{{$item.projectAcronyms }}
+                                    </ui-select-match>
+                                    <ui-select-choices
+                                        repeat="projectTag in projectTags | filter: $select.search | limitTo:$select.limit"
+                                        refresh-delay="0" ng-hide="!$select.open">
+                                        <span
+                                            ng-bind-html="projectTag.projectAcronyms +'-'+projectTag.projectName | highlight: $select.search"></span><br />
+                                    </ui-select-choices>
+                                </ui-select>
+                            </div>
+                            <div class="col-md-4">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"></ta-date-range-picker>
+                            </div>
+                        </span>
+                        <div>
+                            <button class="btn btn-default" type="button"
+                                ng-click="getTagWiseAssetVsLiability(dateRange.start,dateRange.end)">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <span class=" pull-right">
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                        <br />
+                    </header>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body">
+
+                                <div id="grid2" ui-grid="AssetLiabilityList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:540px">
+                                    <div class="nodatatxt" ng-if="AssetLiabilityList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                </section> -->
+            </div>
+        </div>
+    </div>
+</div>

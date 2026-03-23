@@ -1,0 +1,49 @@
+<!-- Page Header Start -->
+<!-- <style>
+    body{
+        overflow: hidden;
+    }
+</style> -->
+<div cg-busy="promise" data-ng-controller="TrialBalanceController"
+    ng-init="getTrialBalance(dateRange.start,dateRange.end);">
+    <div class="page">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> Trial<strong> Balance V1 </strong></span>
+                        <span>
+                            <div class="col-md-6" style="margin-top: -8px;">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getTrialBalance(dateRange.start,dateRange.end)">
+                                </ta-date-range-picker>
+                            </div>
+                        </span>
+                        <span style="margin-left: 12%!important;">
+                        </span>
+                        <span class="pull-right" style="margin-top: -5px;">
+                            <div class="btn-group" uib-dropdown dropdown-append-to-body is-open="status.isopen3">
+                                <button uib-dropdown-toggle class="btn btn-sm dropdown-toggle" type="button"> Action
+                                    <span class="caret"></span> </button>
+                                <ul class="dropright-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                                    <li role="menuitem"><a href="" ng-click="getAddLedgerScreen()"><i
+                                                class="fa fa-download"></i> PDF </a></li>
+                                    <li role="menuitem"><a href="" ng-click="getUpdateLedgerScreen(ledger.selected)"><i
+                                                class="fa fa-download"></i> Excel </a></li>
+                                </ul>
+                            </div>
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                    </header>
+
+
+                            <div id="grid2" ui-grid="trialBalanceList" ui-grid-resize-columns="true"
+                                ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid" style="height:560px">
+                                <div class="nodatatxt" ng-if="trialBalanceList.data.length==0">No Records Found
+                                </div>
+                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

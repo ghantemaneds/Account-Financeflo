@@ -1,0 +1,21 @@
+<div class="modal-content">
+    <div class="modal-header dialog-header-confirm btn-default">
+        <button type="button" class="close" ng-click="cancelConfirmModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size:30px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title">Confirm Reconcile Detail</h4>
+    </div>
+    <!-- {{selectedBankLedgerID}}- -->
+    <div class="modal-body ">
+            <div class="form-horizontal">
+                <div class="form-group" style="padding:0px">
+                    <div class="col-lg-12">
+                        Are you sure you want to Reconcile All Transaction for this <b> #{{selectedBankLedgerID}}-{{selectedLedgerName}}</b>?
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="modal-footer ">
+        <button   class="btn btn-cmd btn-danger"  ng-click="cancelConfirmModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" ng-click="reconcileAllBankStatement(selectedBankLedgerID)">Confirm</button>
+    </div>
+</div>

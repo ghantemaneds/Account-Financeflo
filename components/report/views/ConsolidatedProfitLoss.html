@@ -1,0 +1,51 @@
+<!-- <style>
+    body{
+        overflow: hidden;
+    }
+</style> -->
+<div cg-busy="promise" data-ng-controller="ReportController" ng-init="getConsolidatedProftLossReport(dateRange.start,dateRange.end)">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"> <strong> Consolidated Profit Vs Loss Report
+                            </strong></span>
+                        <span>
+                            <div class="col-md-6"></div>
+                            <div class="col-md-4" style="margin-top: -5px;">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getConsolidatedProftLossReport(dateRange.start,dateRange.end) ">
+                                </ta-date-range-picker>
+                            </div>
+                        </span>
+                        <span class=" pull-right">
+                            <div class="col-md-4" style="margin-top: -5px;" >
+                                <button class="btn btn-default" type="button"
+                                    ng-click="getConProfitLossTformat()">
+                                    <i class="fa fa-chart-bar"></i> T Format
+                                </button>
+                            </div>
+                        </span>
+                        <!-- <span class=" pull-right">
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span> -->
+                        <br>
+                    </header>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body">
+                                <div id="grid2" ui-grid="consolidatedProfitLossList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-tree-view ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:540px">
+                                    <div class="nodatatxt" ng-if="consolidatedProfitLossList.data.length==0">No
+                                        Records Found</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

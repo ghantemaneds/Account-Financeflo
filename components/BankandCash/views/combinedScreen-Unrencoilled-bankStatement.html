@@ -1,0 +1,271 @@
+<style>
+    /* Adjust for draggable divider */
+    .split-container {
+        display: flex;
+        position: relative;
+        width: 100%;
+        height: 100vh;
+    }
+  
+    .pane-left, .pane-right {
+        overflow: auto;
+        height: 100%;
+    }
+  
+    .pane-left {
+        width: 50%; /* Initial width of left pane */
+        min-width: 10%;
+    }
+  
+    .pane-right {
+        flex-grow: 1; /* Fill remaining space */
+    }
+  
+    /* Draggable divider */
+    .divider {
+        width: 5px;
+        background-color: #ccc;
+        cursor: col-resize; /* Indicate draggable */
+        position: relative;
+    }
+  </style>
+<div cg-busy="promise" data-ng-controller="BankAndCashController">
+    <div class="page" style="padding-top: 5px!important;">
+        <div class="row split-container">
+            <!-- Bank Statement Section -->
+            <div class="col-xs-12 col-md-6 pane-left" style="padding-right: 2px!important;">
+                <section class="panel panel-default">
+                    <header class="panel-heading" style="display: flex; flex-direction: column;">
+                        <div>
+                            <span class="pull-left" style="font-size:18px; margin-right: 25px;">
+                                Bank <strong> Statement </strong>
+                            </span>
+                        </div>
+                        <div class="row" style="margin-top: 2.2%;">
+			    <div class="col-xs-12 col-md-5 ">
+                                <!-- <p>Here - {{dateRange}}</p> -->
+                                <ta-date-range-picker ng-model="BankStatementDateRange" ranges="customRanges"
+                                    callback="getBankStatement(ledger.selected.ledgerID,BankStatementDateRange.start,BankStatementDateRange.end);">
+                                </ta-date-range-picker>
+                            </div>
+                            <div class="col-xs-12 col-md-7">
+                                <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20"
+                                    reset-search-input="true" ng-disabled="true" style="color:black;width:100%;">
+                                    <ui-select-match placeholder="Bank Ledgers A/c">
+                                        {{$select.selected.strAccountHeadName}}
+                                    </ui-select-match>
+                                    <ui-select-choices
+                                        repeat="ledger in masterList | filter: $select.search |bankLedgerFilter| limitTo:$select.limit"
+                                        refresh-delay="0">
+                                        <span ng-switch on="ledger.isPrimary>0">
+                                            <span ng-switch-when="true">
+                                                <span
+                                                    ng-bind-html="ledger.strAccountHeadName + ' [Primary]' | highlight: $select.search"></span><br />
+                                                <small
+                                                    ng-bind-html="ledger.rootGroupName + ' - ' + ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                            </span>
+                                            <span ng-switch-default>
+                                                <span
+                                                    ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                                <small
+                                                    ng-bind-html="ledger.rootGroupName + ' - ' + ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                            </span>
+                                        </span>
+                                    </ui-select-choices>
+                                </ui-select>
+                            </div>
+                           
+                        </div>
+                    </header>
+                    <div class="panel-body">
+                        <div id="grid2" ui-grid="bankStatementList" ui-grid-resize-columns="true" ui-grid-auto-resize
+                            ui-grid-cellNav ui-grid-exporter class="grid" style="height:524px">
+                            <div class="nodatatxt" ng-if="bankStatementList.data.length==0">No Records Found</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="divider" uib-tooltip="Resize Screen" tooltip-placement="bottom"></div>
+            <!-- Reconciliation Section (Tabs for Unreconciled and Reconciliation) -->
+            <div class="col-xs-12 col-md-6 pane-right" style="padding-left: 2px!important;margin-right:-32px;  display: flex; flex-direction: column;">
+                <uib-tabset class="tab-block" id="nav-tab">
+                    <!-- Unreconciled Tab -->
+                    <uib-tab heading="UN-RECONCILED" index="1">
+                        <section class="panel panel-default">
+                            <header class="panel-heading">
+                                <div class="row">
+                                    <!-- <p>here -- {{dateRange}}</p> -->
+                                    <div class="col-xs-12 col-md-4">
+                                        <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                            callback="getUnReconciled(ledger.selected.ledgerID,dateRange.start,dateRange.end);getLedgerBalanceDetails(ledger.selected.ledgerID ,dateRange.start,dateRange.end);getReconciledStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end,toggleValue);"></ta-date-range-picker>
+                                    </div>
+                                    <div class="col-xs-12 col-md-6">
+                                        <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20"
+                                            reset-search-input="true" ng-disabled="disabled"
+                                            style="color:black;width:100%;"
+                                            on-select="getUnReconciled(ledger.selected.ledgerID,dateRange.start,dateRange.end);getLedgerBalanceDetails(ledger.selected.ledgerID ,dateRange.start,dateRange.end);getReconciledStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end,toggleValue);resetBankStatementGrid(ledger.selected.ledgerID);">
+                                            <ui-select-match
+                                                placeholder="Select Bank Ledger A/c">{{$select.selected.strAccountHeadName}}</ui-select-match>
+                                            <ui-select-choices
+                                                repeat="ledger in masterList | filter: $select.search |bankLedgerFilter| limitTo:$select.limit"
+                                                refresh-delay="0">
+                                                <span ng-switch on="ledger.isPrimary>0">
+                                                    <span ng-switch-when="true">
+                                                        <span
+                                                            ng-bind-html="ledger.strAccountHeadName + ' [Primary]' | highlight: $select.search"></span><br />
+                                                        <small
+                                                            ng-bind-html="ledger.rootGroupName + ' - ' + ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                                    </span>
+                                                    <span ng-switch-default>
+                                                        <span
+                                                            ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                                        <small
+                                                            ng-bind-html="ledger.rootGroupName + ' - ' + ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                                    </span>
+                                                </span>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
+ <div class="col-xs-12 col-md-2">
+                                        <button type="button" style="margin-top: 2px;"
+                                            ng-click="ExportUnReconcilledAndReconcilledExcel(unReconciliationList.data , dateRange.start,dateRange.end , 'Unreconciled Statement')"
+                                            ng-disabled="unReconciliationList.data.length == 0"
+                                            class="btn btn-primary btn-sm"><i class="fa fa-file"></i> Excel</button>
+                            </div>
+                                    <!-- <div class="col-xs-12 col-md-1 text-right">
+                                        <button uib-dropdown-toggle class="btn btn-primary btn-sm dropdown-toggle"
+                                            type="button"
+                                            ng-click="printReconsilation(ledger.selected.ledgerID,dateRange.start,dateRange.end)">
+                                            <i class="fa fa-print"></i>
+                                        </button>
+                                    </div> -->
+                                </div>
+                            </header>
+                            <div class="panel-body" style="padding: 5px;">
+                                <div id="grid2" ui-grid="unReconciliationList" ui-grid-resize-columns="true"
+                                    ui-grid-auto-resize ui-grid-cellNav ui-grid-exporter class="grid"
+                                    style="height:454px">
+                                    <div class="nodatatxt" ng-if="unReconciliationList.data.length==0">No Records Found
+                                    </div>
+                                </div>
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Balance as per company books <div class="btn btn-xs btn-default" tooltip-append-to-body="true" tooltip-placement="right">
+          A
+        </div>
+
+					    </th>
+                                            <th>Amount not reflected in Bank 
+						<div class="btn btn-xs btn-default"  
+             						uib-tooltip="Total Receipt(Debit Amount) - Total Payment(Credit Amount)"
+             tooltip-append-to-body="true" tooltip-placement="top">
+          B
+        </div>
+					    </th>
+                                            <th>Balance as per Bank <div class="btn btn-xs btn-default" tooltip-append-to-body="true" tooltip-placement="right">
+          A - B
+        </div>					    </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                         <tr>
+                                            <td><i class="fa fa-rupee-sign"></i> {{LedgerClosingBalance | numberOrNull}}
+                                            </td>
+                                            <td><i class="fa fa-rupee-sign"></i> {{DebitTotalAmount-CreditTotalAmount | numberOrNull}}</td>
+                                            <td><i class="fa fa-rupee-sign"></i> {{(LedgerClosingBalance - (DebitTotalAmount-CreditTotalAmount)) | numberOrNull}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </uib-tab>
+
+                    <!-- Reconciliation Tab -->
+                    <uib-tab heading="RECONCILED" index="2">
+                        <section class="panel panel-default">
+                            <header class="panel-heading">
+                                <div class="row">
+                                    <div class="col-xs-12 col-md-4 ">
+                                        <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                            callback="getUnReconciled(ledger.selected.ledgerID,dateRange.start,dateRange.end);getLedgerBalanceDetails(ledger.selected.ledgerID ,dateRange.start,dateRange.end);getReconciledStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end,toggleValue);">
+                                        </ta-date-range-picker>
+                                    </div>
+                                    <div class="col-xs-12 col-md-6">
+                                        <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20"
+                                            reset-search-input="true" ng-disabled="disabled"
+                                            style="color:black;width:100%;"
+                                            on-select="getUnReconciled(ledger.selected.ledgerID,dateRange.start,dateRange.end);getLedgerBalanceDetails(ledger.selected.ledgerID ,dateRange.start,dateRange.end);getReconciledStatement(ledger.selected.ledgerID,dateRange.start,dateRange.end,toggleValue);resetBankStatementGrid(ledger.selected.ledgerID);">
+                                            <ui-select-match
+                                                placeholder="Select Bank Ledger A/c">{{$select.selected.strAccountHeadName}}</ui-select-match>
+                                            <ui-select-choices
+                                                repeat="ledger in masterList | filter: $select.search |bankLedgerFilter| limitTo:$select.limit"
+                                                refresh-delay="0">
+                                                <span ng-switch on="ledger.isPrimary>0">
+                                                    <span ng-switch-when="true">
+                                                        <span
+                                                            ng-bind-html="ledger.strAccountHeadName + ' [Primary]' | highlight: $select.search"></span><br />
+                                                        <small
+                                                            ng-bind-html="ledger.rootGroupName + ' - ' + ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                                    </span>
+                                                    <span ng-switch-default>
+                                                        <span
+                                                            ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                                        <small
+                                                            ng-bind-html="ledger.rootGroupName + ' - ' + ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                                                    </span>
+                                                </span>
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
+  <div class="col-xs-12 col-md-2">
+                                        <button type="button" style="margin-top: 2px;"
+                                            ng-click="ExportUnReconcilledAndReconcilledExcel(ReconciliationBankTransactionlist.data , dateRange.start,dateRange.end , 'Reconcile Statement')"
+                                            ng-disabled="ReconciliationBankTransactionlist.data.length == 0"
+                                            class="btn btn-primary btn-sm"><i class="fa fa-file"></i> Excel</button>
+                                    </div>
+                               
+                                </div>
+                            </header>
+                            <div class="panel-body" style="padding: 5px;">
+                                <div id="grid1" ui-grid="ReconciliationBankTransactionlist "
+                                    ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-cellNav ui-grid-selection
+                                    ui-grid-exporter class="grid" style="height:545px">
+                                    <div class="nodatatxt" ng-if="ReconciliationBankTransactionlist.data.length==0">No
+                                        Records Found
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </uib-tab>
+                </uib-tabset>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // JavaScript for dragging the divider
+    const divider = document.querySelector('.divider');
+    const leftPane = document.querySelector('.pane-left');
+    const container = document.querySelector('.split-container');
+  
+    divider.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        document.addEventListener('mousemove', resize);
+        document.addEventListener('mouseup', stopResize);
+    });
+  
+    function resize(e) {
+        const containerRect = container.getBoundingClientRect();
+        const newWidth = e.clientX - containerRect.left;
+        const percentage = (newWidth / containerRect.width) * 100;
+        if (percentage >= 10 && percentage <= 90) {
+            leftPane.style.width = `${percentage}%`;
+        }
+    }
+  
+    function stopResize() {
+        document.removeEventListener('mousemove', resize);
+        document.removeEventListener('mouseup', stopResize);
+    }
+  </script>

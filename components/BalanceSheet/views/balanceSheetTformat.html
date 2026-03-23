@@ -1,0 +1,229 @@
+<style>
+.ul-style{
+    margin-left: -40px;
+    }
+
+.td-Center{
+    text-align: right;
+}
+
+.table-striped>tbody>tr:nth-child(odd)>td, .table-striped>tbody>tr:nth-child(odd)>th {
+    background-color: #fff;
+}
+</style>
+<div cg-busy="promise" data-ng-controller="BalanceController"
+    ng-init="getBalanceSheetTformat(dateRange.start,dateRange.end)">
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <header class="panel-heading">
+                        <span class="pull-left" style="font-size:18px;"><strong>BalanceSheet Report </strong></span>
+                        <span>
+                            <div class="col-md-6"></div>
+                            <div class="col-md-4" style="margin-top: -5px;">
+                                <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getBalanceSheetTformat(dateRange.start,dateRange.end) ">
+                                </ta-date-range-picker>
+                            </div>
+                        </span>
+                        <span class=" pull-right">
+                            <i class="fa fa-expand mr-5" data-fullscreen-widget=""></i>
+                        </span>
+                        <br>
+                    </header>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-6">
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered" style="margin-bottom: 0px!important;">
+                                    <thead>
+                                        <tr>
+                                            <th style="background-color:#f6f6f6;">Liability</th>
+                                            <th class="col-lg-1" style="text-align: center; background-color:#f6f6f6;">Amount</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><b>{{LiaList[0].categoryName}}</b>
+                                                <ul ng-repeat="equityList in equity">
+                                                    <li style="list-style-type: none;">{{equityList.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{LiaList[0].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="equityList in equity">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(equityList.id,equityList.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{equityList.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>{{LiaList[1].categoryName}}</b>
+                                                <ul  ng-repeat="List in liabilityList">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{LiaList[1].closingBalance}}
+                                                <ul  class="ul-style" ng-repeat="List in liabilityList">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>{{LiaList[2].categoryName}}</b>
+                                                <ul  ng-repeat="List in NonCurrentliability">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{LiaList[2].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in NonCurrentliability">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>{{LiaList[3].categoryName}}</b> 
+                                                <ul  ng-repeat="List in Currentliability">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{LiaList[3].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in Currentliability">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td> <b>{{LiaList[4].categoryName}}</b>
+                                                <ul ng-repeat="List in IncExpendetureliability">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{LiaList[4].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in IncExpendetureliability">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                       
+                                        
+                                        
+                                        <!-- <tr ng-repeat="Liability in LiaList">
+                                            <td ng-if="Liability.categoryName !== 'TOTAL'">{{Liability.categoryName}} </td>
+                                            <td class="col-lg-2" ng-if="Liability.categoryName !== 'TOTAL'"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(Liability.id,Liability.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{Liability.closingBalance}}</a></td>
+                                        </tr> -->
+                                        <!-- <tr>
+                                            <td>
+                                                <div ui-tree="options">
+                                                    <ol ui-tree-nodes ng-model="LiaList">
+                                                        <li ng-repeat="item in LiaList" ui-tree-node
+                                                            ng-include="'items_renderer.html'"></li>
+                                                    </ol>
+                                                </div>
+                                            </td>
+                                            <td class="col-lg-2"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(Liability.categoryID,Liability.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{item.closingBalance}}</a></td>
+                                        </tr> -->
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-9 col-lg-6">
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered" style="margin-bottom: 0px!important;">
+                                    <thead>
+                                        <tr>
+                                            <th style="background-color:#f6f6f6;">Asset</th>
+                                            <th class="col-lg-1" style="text-align: center; background-color:#f6f6f6;">Amount</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- <tr ng-repeat="asset in assetList">
+                                            <td ng-if="asset.categoryName !== 'TOTAL'">{{asset.categoryName}}</td>
+                                            <td class="col-lg-2" ng-if="asset.categoryName !== 'TOTAL'"><a style="cursor: pointer;"
+                                                    ng-click="getViewDetailsTformat(asset.id,asset.categoryName)"
+                                                    uib-tooltip="View category details" tooltip-append-to-body="true"
+                                                    tooltip-placement="bottom">{{asset.closingBalance}}</a></td>
+                                        </tr> -->
+                                        <tr>
+                                            <td><b>{{assetList[0].categoryName}}</b>
+                                                <ul ng-repeat="List in asset1">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{assetList[0].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in asset1">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>{{assetList[1].categoryName}}</b>
+                                                <ul ng-repeat="List in CurrentAsset">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{assetList[1].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in CurrentAsset">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>{{assetList[2].categoryName}}</b>
+                                                <ul ng-repeat="List in NonCurrentAsset">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{assetList[2].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in NonCurrentAsset">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>{{assetList[3].categoryName}}</b>
+                                                <ul ng-repeat="List in DiffAsset">
+                                                    <li style="list-style-type: none;">{{List.categoryName}}</li>
+                                                </ul>
+                                            </td>
+                                            <td class="td-Center">{{assetList[3].closingBalance}}
+                                                <ul class="ul-style" ng-repeat="List in DiffAsset">
+                                                    <li style="list-style-type: none;"><a style="cursor: pointer;" ng-click="getViewDetailsTformat(List.id,List.categoryName)" uib-tooltip="View category details" tooltip-append-to-body="true" tooltip-placement="bottom">{{List.closingBalance}}</a></li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-6">
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered" style="margin-bottom: 0px!important;">
+                                    <tr  ng-repeat="Liability in LiaList">
+                                        <td class="col-lg-10" ng-show="Liability.categoryName === 'TOTAL'"><b>{{Liability.categoryName}}</b></td>
+                                        <td class="col-lg-2" ng-show="Liability.categoryName === 'TOTAL'">&nbsp;&nbsp;&nbsp;&nbsp;<b>{{Liability.closingBalance}}</b></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-9 col-lg-6">
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered" style="margin-bottom: 0px!important;">
+                                    <tr ng-repeat="asset in assetList">
+                                        <td class="col-lg-10" ng-show="asset.categoryName === 'TOTAL'"><b>{{asset.categoryName}}</b></td>
+                                        <td class="col-lg-2"  ng-show="asset.categoryName === 'TOTAL'">&nbsp;&nbsp;&nbsp;&nbsp;<b>{{asset.closingBalance}}</b></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+

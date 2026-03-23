@@ -1,0 +1,168 @@
+<style>
+    .td-Center {
+        text-align: right;
+    }
+
+    .table-striped>tbody>tr:nth-child(odd)>td,
+    .table-striped>tbody>tr:nth-child(odd)>th {
+        background-color: #fff;
+    }
+
+
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="ReportController"
+    ng-init="getCashFlowTFormat(fyName.selected.startDate,fyName.selected.endDate)">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-file"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                </strong>  Cash Flow Report
+            </h2>
+            <div style="display:flex; width: 40%;">
+                <div class="col-md-8">
+                    <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false"
+                        reset-search-input="false" ng-disabled="disabled"
+                        on-select="getCashFlowTFormat(fyName.selected.startDate,fyName.selected.endDate)"
+                        style="width: 120px; color:black" title="Choose an Year">
+                        <ui-select-match class="ui-select-match"
+                            placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search"
+                            refresh-delay="0">
+                            <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+
+                <div>
+                    <button type="button" ng-click="ExportCashFlowToExcel(
+        expenseList,
+        incomeList,
+        fyName.selected.startDate,
+        fyName.selected.endDate
+    )" class="btn btn-primary btn-m" style="margin-top:-5px;margin-right:5px;">
+                        <i class="fa fa-file"></i> Excel Export
+                    </button>
+
+                </div>
+                <div>
+                    <button class="btn btn-primary btn-m" type="button" uib-tooltip="Print Report"
+                        style="margin-top: -5px;"
+                        ng-click="PrintStandAloneCashFlowReport(fyName.selected.startDate,fyName.selected.endDate)"
+                        tooltip-placement="bottom"><i class="fa fa-print"></i>Print
+                    </button>
+                </div>
+                <!-- Three dots menu -->
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/BalanceSheet/views/balancesheet">BalanceSheet Report</a></li>
+                        <li><a href="#/components/profitLoss/views/profitloss">Profit vs Loss</a></li>
+                        <li><a href="#/components/report/views/cashFlowTformat">Cash FLow Report</a></li>
+                        <li><a href="#/components/Trialbalance/views/trialbalance">Trial Balance Report</a></li>
+                        <li><a href="#/components/accountInfo/views/ledger">Ledger Statement</a></li>
+                        <li><a href="#/components/AiAssistant/view/AI-Report">AI Report</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <div class="panel-body" id="report">
+                        <div class="row">
+                            <div class="col-xs-12 col-md-9 col-lg-6">
+
+                                <div style="max-height: 75vh; overflow-y: auto;">
+
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Cash Out Flow</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="exp in expenseList"
+                                                ng-style="$last ? {'font-weight': 'bold'} : {}">
+                                                <td>{{exp.groupName}}</td>
+                                                <td style="text-align: right;"
+                                                    ng-style="$last ? {'font-weight': 'bold'} : {}">
+                                                    <a style="cursor: pointer;"
+                                                        ng-click="ViewCashFlowGroupDetailModal(exp.groupID,exp.groupName,'D')"
+                                                        uib-tooltip="View Group details" tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{exp.totalAmount | number:2 }}</a>
+                                                </td>
+                                            </tr>
+                                            <!-- Total row for expenses -->
+                                            <tr>
+                                                <td style="font-weight: bold; text-align: right;">Total:</td>
+                                                <td style="font-weight: bold; text-align: right;">{{CashFlowExpenseTotal
+                                                    | number:2 }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-6">
+                                <div style="max-height: 75vh; overflow-y: auto;">
+                                    <table class="table table-striped table-bordered"
+                                        style="margin-bottom: 0px!important;">
+                                        <thead>
+                                            <tr style="background-color:#f6f6f6;">
+                                                <th>Cash In Flow</th>
+                                                <th class="col-lg-1" style="text-align: center;">Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="inc in incomeList"
+                                                ng-style="$last ? {'font-weight': 'bold'} : {}">
+                                                <td>{{inc.groupName}}</td>
+                                                <td style="text-align: right;"
+                                                    ng-style="$last ? {'font-weight': 'bold'} : {}">
+                                                    <a style="cursor: pointer;"
+                                                        ng-click="ViewCashFlowGroupDetailModal(inc.groupID,inc.groupName,'C')"
+                                                        uib-tooltip="View Group details" tooltip-append-to-body="true"
+                                                        tooltip-placement="bottom">{{inc.totalAmount | number:2 }}</a>
+                                                </td>
+                                            </tr>
+                                            <!-- Total row for income -->
+                                            <tr>
+                                                <td style="font-weight: bold; text-align: right;">Total:</td>
+                                                <td style="font-weight: bold; text-align: right;">{{CashFlowIncomeTotal
+                                                    | number:2 }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

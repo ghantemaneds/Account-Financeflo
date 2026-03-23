@@ -1,0 +1,343 @@
+<!-- Page Header Start -->
+
+<style>
+  .page {
+    height: calc(100vh - 130px);
+    overflow-y: auto !important;
+  }
+
+
+  .input-group {
+    display: flex;
+    justify-content: center;
+    /* Centers content horizontally */
+    align-items: center;
+    /* Centers content vertically */
+  }
+
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Adds spacing between elements */
+  }
+
+  .switch span {
+    display: inline-block;
+    text-align: center;
+  }
+
+  .loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+  }
+
+  .loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #3498db;
+    border-top: 4px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+<div data-ng-controller="DashboardController">
+  <div class="pageheader">
+    <h2><i class="fa fa-home"></i> Accounts Overview Dashboard</h2>
+
+    <div class="breadcrumb-wrapper hidden-xs"
+      style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <ol class="breadcrumb"></ol>
+
+      <!-- Send Report Button -->
+      <!-- <button class="btn btn-primary" ng-click="SendEmailScreen()">
+      <i class="fa fa-envelope"></i> Send Financial Summary Report
+    </button> -->
+      <span class="pull-right" style="margin-right: -68%;">
+        <div class="col-md-6">
+          <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false" reset-search-input="false"
+            ng-disabled="disabled" style="width: 200px; color:black"
+            on-select="getDashboardData(fyName.selected.startDate,fyName.selected.endDate)" title="Choose an Year">
+            <ui-select-match class="ui-select-match"
+              placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+            <ui-select-choices class="ui-select-choices"
+              repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search" refresh-delay="0">
+              <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+            </ui-select-choices>
+          </ui-select>
+        </div>
+      </span>
+      <button class="btn btn-primary btn-sm" type="button" uib-tooltip="Send Report" tooltip-placement="bottom"
+        ng-click="SendEmailScreen()"><i class="fas fa-envelope btn-xs"></i>Financial Summary Report</button>
+    </div>
+  </div>
+
+  <div class="page " ng-init="getDashboardData(fyName.selected.startDate,fyName.selected.endDate)">
+    <div class="col-lg-8">
+      <div class="panel panel-default" style="border-radius: 10px; ">
+        <div class="panel-body" style="padding: 10px;">
+          <div class="col-lg-12">
+            <div class="panel">
+              <div class="panel-body text-bold text-center" 
+              style="padding: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); background: #f8f9fa; display: flex; align-items: center; justify-content: center; gap: 15px;">                <div style="text-align: center;">
+                  <h4 class="nm" style="margin: 0; font-size: 20px;">
+                    <strong>
+                      <span ng-if="(IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) > 0">
+                        Profit of
+                      </span>
+                      <span ng-if="(IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) < 0">
+                        Loss of
+                      </span>
+                      <span ng-if="(IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) === 0" >
+                        Break-even
+                      </span>
+                    </strong>
+                  </h4>
+                  <h4 class="nm text-bold" ng-class="{
+                  'text-success': (IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) > 0, 
+                  'text-danger': (IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) < 0, 
+                  'text-warning': (IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) === 0
+                }">
+                  {{ (IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) | number:2 }}
+                </h4>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <i ng-if="(IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) > 0" class="fa fa-thumbs-up text-success" 
+                   style="font-size: 30px; color: green;"></i>
+                <i ng-if="(IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) < 0" class="fa fa-thumbs-down text-danger" 
+                   style="font-size: 30px; color: red;"></i>
+                <i ng-if="(IncomeReportByLedgerTotal - ExpenseReportByLedgerTotal) === 0" class="fa fa-exchange text-warning" 
+                   style="font-size: 30px; color: orange;"></i>
+              </div>
+              </div>
+              <div class="panel-footer np" style="padding: 5px;">
+                <ul class="nav nav-section nav-justified">
+                  <li>
+                    <div class="section">
+                      <h5 class="text-black text-bold">{{ IncomeReportByLedgerTotal | number:2 || 0 }}</h5>
+                      <p style="margin-bottom: 0;">TOTAL INCOME</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="section">
+                      <h5 class="text-black text-bold">{{ ExpenseReportByLedgerTotal | number:2 }}</h5>
+                      <p style="margin-bottom: 0;">TOTAL EXPENSE</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <!-- Income List (Left Side) -->
+            <div class="col-md-6">
+              <div style="border: 1px solid #ddd; padding: 10px; 
+                        border-radius: 8px; box-shadow: 0px 2px 6px rgba(0,0,0,0.1); background: #f9f9f9;">
+                <h5 style="text-align: center; font-weight: bold; margin-bottom: 8px;">INCOME DETAIL
+                </h5>
+                <div style="max-height: 365px; overflow-y: auto; padding-right: 5px;">
+                  <div ng-repeat="income in IncomeLedgerList" style="margin-bottom: 8px;">
+                    <div class="clearfix">
+                      <span class="pull-left" style="font-weight: 600; color: #333; font-size: 13px;">{{
+                        income.ledgerName
+                        }} ({{ income.budgetPercent }}%)</span>
+                      <small class="pull-right" style="font-weight: bold;">{{ income.amount }}</small>
+                    </div>
+                    <uib-progressbar class="progressbar-xs progress-rounded progress-striped"
+                      value="income.budgetPercent" type="success"></uib-progressbar>
+                  </div>
+                  <div ng-if="!IncomeLedgerList" class="loader-container">
+                    <div class="loader"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Expense List (Right Side) -->
+            <div class="col-md-6">
+              <div style=" border: 1px solid #ddd; padding: 10px; 
+                        border-radius: 8px; box-shadow: 0px 2px 6px rgba(0,0,0,0.1); background: #f9f9f9;">
+                <h5 style="text-align: center; font-weight: bold; margin-bottom: 8px;">EXPENSE DETAIL
+                </h5>
+                <div style="max-height: 365px; overflow-y: auto; padding-right: 5px;">
+                  <div ng-repeat="expense in ExpenseLedgerList" style="margin-bottom: 8px;">
+                    <div class="clearfix">
+                      <span class="pull-left" style="font-weight: 600; color: #333; font-size: 13px;">{{
+                        expense.ledgerName
+                        }} ({{ expense.budgetPercent }}%)</span>
+                      <small class="pull-right" style="font-weight: bold;">{{ expense.amount }}</small>
+                    </div>
+                    <uib-progressbar class="progressbar-xs progress-rounded progress-striped"
+                      value="expense.budgetPercent" type="danger"></uib-progressbar>
+                  </div>
+                  <div ng-if="!ExpenseLedgerList" class="loader-container">
+                    <div class="loader"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div
+        style=" border: 1px solid #ddd;padding:10px;border-radius: 10px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); background: #f7f6f6;margin-bottom: 10px;">
+        <!-- <p class="input-group nm">
+        <label class="switch switch-primary">
+          <span>CASH & BANK ACCOUNTS {{assetTotalAmount || 0}}</span>&nbsp;&nbsp;
+        </label>
+      </p> -->
+        <p class="input-group nm" style="display: flex; align-items: center; justify-content: center;">
+          <label class="switch switch-primary" style="
+          font-size: 14px;
+          font-weight: 600;
+          color: #2c3e50;
+          background: #f1f3f5;
+          padding: 4px 8px;
+          border-radius: 4px;
+          display: flex;
+          align-items: center;
+          box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);">
+
+            <span style="font-size: 1.1rem; font-weight: bold;">CASH & BANK ACCOUNTS </span> &nbsp;&nbsp;
+            <button class="btn btn-primary btn-xxs" style="
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 3px;">
+              {{assetTotalAmount || 0}}
+            </button>
+
+          </label>
+        </p>
+        <div style="max-height: 220px; overflow-y: auto; padding-right: 5px;">
+          <div class="panel-body" style="background: #f7f6f6;">
+            <div ng-repeat="asset in assetList " style="margin-bottom: 15px;">
+              <div class="clearfix">
+                <span class="pull-left" style="font-weight: 600; color: #333;">{{asset.ledgerName }} ({{
+                  asset.percentage}}%)</span>
+                <small class="pull-right" style=" font-weight: bold;">{{asset.amount}}</small>
+              </div>
+              <uib-progressbar class="progressbar-xs progress-rounded progress-striped" value=" asset.percentage "
+                type="success"></uib-progressbar>
+            </div>
+            <div ng-if="!assetList" class="loader-container">
+              <div class="loader"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="border: 1px solid #ddd;padding:10px;border-radius: 10px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); background: #f7f6f6;margin-bottom: 10px;">
+        <!-- <p class="input-group nm">
+        <label class="switch switch-primary">
+          <span>LIABILITIES {{liabilityTotalAmount || 0}}</span>&nbsp;&nbsp;
+        </label>
+      </p> -->
+        <p class="input-group nm" style="display: flex; align-items: center; justify-content: center;">
+          <label class="switch switch-primary" style="
+          font-size: 14px;
+          font-weight: 600;
+          color: #2c3e50;
+          background: #f1f3f5;
+          padding: 4px 8px;
+          border-radius: 4px;
+          display: flex;
+          align-items: center;
+          box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);">
+
+            <span style="font-size: 1.1rem; font-weight: bold;">LIABILITIES </span>
+            <button class="btn btn-primary btn-xxs" style="
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 3px;">
+              {{liabilityTotalAmount || 0}}
+            </button>
+
+          </label>
+        </p>
+        <div style="max-height:220px; overflow-y: auto; padding-right: 5px;">
+          <div class="panel-body" style="background: #f7f6f6;">
+            <!-- <div ng-repeat="liability in liabilityList " style="margin-bottom: 15px;"> -->
+            <!-- <div ng-repeat="liability in liabilityList | filter: { ledgerID: '!0' }" style="margin-bottom: 15px;"> -->
+            <div ng-repeat="liability in liabilityList" ng-if="liability.categoryName !== 'DIFF IN OPENING BALANCE'"
+              style="margin-bottom: 15px;">
+              <div class="clearfix">
+                <span class="pull-left" style="font-weight: 600; color: #333;">{{liability.rootGroupName }}
+                  ({{liability.percentage }}%)</span>
+                <small class="pull-right" style=" font-weight: bold;">{{liability.amount}}</small>
+              </div>
+              <uib-progressbar class="progressbar-xs progress-rounded progress-striped" value=" liability.percentage "
+                type="danger"></uib-progressbar>
+            </div>
+            <div ng-if="!liabilityList" class="loader-container">
+              <div class="loader"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-12">
+      <div class="panel panel-default" style="border-radius: 10px;">
+        <div class="panel-body">
+          <div class="row">
+            <!-- Left Section: Cash In, Cash Out, Net Cash as Cards -->
+            <div class="col-md-3 d-flex flex-column align-items-center">
+              <!-- CASH FLOW Label Centered -->
+              <h4 style="text-align: center; font-weight: bold; margin-bottom: 20px;">CASH FLOW</h4>
+              <div class="d-flex flex-column gap-4"> <!-- Increased gap between cards -->
+                <!-- Cash In Card -->
+                <div class="card text-center p-4 shadow-lg"
+                  style="border-radius: 12px; border: 1px solid #ddd;margin-bottom: 4px; ">
+                  <h4 class="text-black text-bold">{{ CashFlowIncomeTotal | number:2 }}</h4>
+                  <p class="mb-0">CASH IN</p>
+                </div>
+                <!-- Cash Out Card -->
+                <div class="card text-center p-4 shadow-lg"
+                  style="border-radius: 12px; border: 1px solid #ddd; margin-bottom: 4px;">
+                  <h4 class="text-black text-bold">{{ CashFlowExpenseTotal | number:2 }}</h4>
+                  <p class="mb-0">CASH OUT</p>
+                </div>
+                <!-- Net Cash Card -->
+                <div class="card text-center p-4 shadow-lg"
+                  style="border-radius: 12px; border: 1px solid #ddd; margin-bottom: 4px;">
+                  <h4
+                    ng-class="(CashFlowIncomeTotal - CashFlowExpenseTotal) >= 0 ? 'text-success text-bold' : 'text-danger text-bold'">
+                    {{ (CashFlowIncomeTotal - CashFlowExpenseTotal) | number:2 }}
+                  </h4>
+                  <p class="mb-0">NET CASH</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Section: Trend Chart with Centered Loader -->
+            <div class="col-md-9">
+              <div id="line-chart"
+                style="width: 100%; height: 250px; display: flex; justify-content: center; align-items: center;">
+                <div ng-if="!CashFlowIncomeTotal">
+                  <div class="loader"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

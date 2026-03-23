@@ -1,0 +1,437 @@
+<!-- Page Header Start -->
+<style>
+    .pageheader .fa,
+    .pageheader .glyphicon {
+        font-size: 12px;
+        padding: 0px !important;
+        border: none;
+    }
+
+    /* MAIN CARD */
+    /* Container */
+    .excel-import-container {
+        padding: 5px;
+    }
+
+    /* MAIN CARD */
+    .import-card {
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+
+    }
+
+    /* UPLOAD BOX */
+    .upload-box {
+        border: 2px dashed #d1d5db;
+        border-radius: 8px;
+        text-align: center;
+        padding: 5px;
+        background: #fafafa;
+        transition: all 0.3s ease;
+    }
+
+    /* Hover */
+    .upload-box:hover {
+        border-color: #2f4050;
+        background: #f4f7fa;
+    }
+
+    /* Excel Icon */
+    .upload-icon {
+        font-size: 55px;
+        color: #1f8ef1;
+        margin-bottom: 5px;
+    }
+
+    /* File Input */
+    .upload-input {
+        max-width: 300px;
+        margin: auto;
+        margin-top: 5px;
+    }
+
+    /* Upload Card */
+    .upload-card {
+        background: #ffffff;
+        border: 1px dashed #cbd5e1;
+        border-radius: 14px;
+        padding: 30px;
+        text-align: center;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .upload-card:hover {
+        border-color: #2563eb;
+        background: #f1f5ff;
+    }
+
+    .upload-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .upload-sub {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+
+
+
+    /* FILE BAR */
+
+    .sheet-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f7f9fc;
+        padding: 0px 15px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        margin-top: 5px;
+    }
+
+    .file-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .excel-icon {
+        color: #1d6f42;
+        font-size: 20px;
+    }
+
+    .file-name {
+        font-weight: 600;
+        color: #333;
+    }
+
+
+    /* TABLE WRAPPER */
+
+    .table-wrapper {
+        margin-top: 15px;
+        max-height: 420px;
+        overflow: auto;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+    }
+
+
+    /* TABLE */
+
+    .excel-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+
+    /* TABLE HEADER */
+
+    .excel-table th {
+        position: sticky;
+        top: 0;
+        background: #2f4050;
+        color: #ffffff;
+        padding: 10px;
+        text-align: center;
+        font-weight: 600;
+        z-index: 3;
+    }
+
+
+    /* TABLE CELLS */
+
+    .excel-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #edf0f4;
+        white-space: nowrap;
+    }
+
+
+
+    /* ALTERNATE ROW COLORS */
+
+    .excel-table tbody tr:nth-child(odd) {
+        background: #ffffff;
+    }
+
+    .excel-table tbody tr:nth-child(even) {
+        background: #f7f9fc;
+    }
+
+
+    /* HOVER EFFECT */
+
+    .excel-table tbody tr:hover {
+        background: #eaf3ff;
+        transition: 0.2s;
+    }
+
+
+    /* TOTAL ROW */
+
+    .total-row {
+        background: #eef3fb;
+        font-weight: 600;
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+    }
+
+    .total-row td {
+        border-top: 2px solid #cfd6e0;
+    }
+
+
+    /* FOOTER BUTTONS */
+
+    .excel-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+
+    /* BUTTON IMPROVEMENT */
+
+    .btn-success {
+        background: #1ab394;
+        border-color: #1ab394;
+    }
+
+    .btn-success:hover {
+        background: #18a689;
+    }
+
+    .btn-danger {
+        background: #ed5565;
+        border-color: #ed5565;
+    }
+
+    .btn-danger:hover {
+        background: #da4453;
+    }
+
+    /* Text alignment */
+    .text-right {
+        text-align: right;
+    }
+
+    .excel-table td {
+        cursor: text;
+    }
+
+    .excel-table td:focus {
+        outline: none;
+        background: #fff8d6;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+</style>
+<div cg-busy="promise" data-ng-controller="BankAndCashController">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-book"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                </strong>
+                Import CashBook Statement
+            </h2>
+            <!-- <p>{{ledger.selected.ledgerID}}</p> -->
+            <div class="col-md-7" style="display:flex;">
+
+                <ui-select ng-model="ledger.selected" theme="bootstrap" limit="20" reset-search-input="true"
+                    ng-disabled="disabled" style="color:black;width:50%;" required>
+                    <ui-select-match placeholder="Select Ledgers A/c">{{$select.selected.strAccountHeadName
+                        }}</ui-select-match>
+                    <ui-select-choices
+                        repeat="ledger in masterList | filter: $select.search|cashLedgerFilter | limitTo:$select.limit "
+                        refresh-delay="0">
+                        <span ng-switch on="ledger.isPrimary>0">
+                            <span ng-switch-when="true">
+                                <span
+                                    ng-bind-html="ledger.strAccountHeadName +' [Primary]' | highlight: $select.search"></span><br />
+                                <small
+                                    ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                            </span>
+                            <span ng-switch-default>
+                                <span ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                                <small
+                                    ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                            </span>
+                        </span>
+                </ui-select>
+
+            </div>
+
+
+            <div class="breadcrumb-wrapper" style="display: flex;">
+
+                <div class="btn-group" uib-dropdown dropdown-append-to-body>
+
+                </div>
+
+                <!-- 
+                <button class="btn btn-success" ng-click="submit(ledger.selected.ledgerID)">
+                    Submit
+                </button> -->
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <!-- <li><a href="#/components/AiAssistant/view/paperDocument">AI Assistant</a></li>
+                        <li><a href="#/components/BankandCash/views/bankStatements">Bank Statement</a></li>
+                        <li><a href="#/components/BankandCash/views/bankBooks">Bank Book</a></li> -->
+                        <li><a href="#/components/BankandCash/views/cashBook">Cash Book</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- page header and end -->
+    <div class="excel-import-container">
+
+        <div class="import-card">
+
+            <!-- Upload -->
+            <!-- <div class="upload-box" ng-if="!excelData.length">
+
+                <div class="upload-icon">
+                    <i class="fa fa-file-excel-o"></i>
+                </div>
+
+                <h4>Select Excel File</h4>
+
+                <input type="file" id="excelFile" accept=".xlsx,.xls" class="form-control upload-input"
+                    onchange="angular.element(this).scope().loadExcelFile(this)" />
+
+            </div> -->
+            <div class="upload-card" ng-click="triggerFileInput()" ng-if="!excelData.length ">
+                <div class="upload-title">
+                    <i class="fa fa-file-excel-o"></i> Upload Excel
+                </div>
+                <div class="upload-sub">
+                    Click here or drag & drop your Excel file (.xlsx)
+                </div>
+
+                <input type="file" id="excelFile" style="display:none"
+                    onchange="angular.element(this).scope().loadExcelFile(this)" />
+            </div>
+
+
+
+
+
+
+        </div>
+
+
+        <!-- File Bar -->
+        <div ng-if="excelData.length" class="sheet-bar">
+
+            <div class="file-left">
+                <i class="fa fa-file-excel-o excel-icon"></i>
+                <span class="file-name">{{excelFileName}}</span>
+            </div>
+
+            <button class="btn btn-danger btn-sm" ng-click="removeFile()">
+                Remove File
+            </button>
+
+        </div>
+
+
+
+        <!-- Excel Table -->
+        <div class="table-wrapper" ng-if="excelData.length">
+
+            <table class="table table-bordered excel-table">
+
+                <thead>
+
+                    <tr>
+                        <th ng-repeat="h in headers track by $index">
+                            {{h}}</th>
+                    </tr>
+
+                </thead>
+                <tbody>
+
+                 <tr ng-repeat="row in excelData.slice(1, excelData.length - 1) track by $index">
+
+                        <td ng-repeat="h in headers track by $index" contenteditable="true"
+                            ng-class="{'text-right': isAmountColumn(h)}" ng-blur="updateCell(row,h,$event)">
+
+                            <span ng-if="isAmountColumn(h)">
+                                {{ (row[h] || 0) | number:2 }}
+                            </span>
+
+                            <span ng-if="!isAmountColumn(h)">
+                                {{row[h]}}
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+
+
+                <tfoot>
+
+                    <tr class="total-row">
+
+                        <td ng-repeat="h in headers" ng-class="{'amount-cell': isAmountColumn(h)}">
+
+                            <span ng-if="$index==0">
+                                TOTAL
+                            </span>
+
+                            <span ng-if="isAmountColumn(h)">
+                                {{ getColumnTotal(h) | number:2 }}
+                            </span>
+
+
+                        </td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+        <br>
+        <!-- Footer Buttons -->
+        <div class="excel-footer" ng-if="excelData.length">
+
+            <button class="btn btn-default" ng-click="removeFile()">
+                Close
+            </button>
+
+            <button class="btn btn-success" ng-click="submitExcel(ledger.selected)">
+                Submit
+            </button>
+
+        </div>
+
+
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<style>
+    .modal-dialog {
+        width: 80% !important;
+        /* overflow-y: initial !important */
+    }
+
+    .modal-body {
+        height: 60%;
+        /* overflow-y: auto; */
+    }
+</style>
+<div class="modal-content" ng-init="getDaySummary()" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size: 37px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="pull-left" style="font-size:18px;"><strong>Day Wise Summary</strong></span><br><br>
+            <span class="pull-left"><b>Period: </b> {{fromDate | date:"dd-MMM-yy"}} <b>To</b> {{toDate | date:"dd-MMM-yy"}}</span>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="panel-body">
+            <div id="grid3" ui-grid="daySummaryList" ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-cellNav
+                ui-grid-exporter class="grid" style="height:420px">
+                <div class="nodatatxt" ng-if="daySummaryList.data.length==0">No
+                    Records Found</div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+<style>
+    .modal-dialog {
+        width: 70% !important;
+        /* overflow-y: initial !important */
+    }
+    
+    .modal-body {
+        height: 60%;
+        /* overflow-y: auto; */
+    }
+</style>
+
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span
+			aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title">{{categoryName}}</h4>
+        <b>Period: </b> {{rptFromDate | date:"dd-MMM-yy"}} <b>To</b> {{rptToDate | date:"dd-MMM-yy"}}
+    </div>
+    <div class="modal-body" ng-init="getTrialBalanceDetails(rptFromDate,rptToDate,groupID)">
+        <form role="form" name="invoice-details" novalidate>
+            <div class="form-horizontal">
+
+                <div class="form-group" style="padding:0px">
+                    <div class="col-lg-12">
+                        <!-- <input type="text" ng-model="categoryName" ng-show="false">
+                        <input type="text" ng-model="groupId" ng-show="false">
+                        <input type="text" ng-model="rptFromDate" ng-show="false">
+                        <input type="text" ng-model="rptToDate" ng-show="false">
+                        <input type="text" ng-model="screenType" ng-show="false">
+                        <input type="text" ng-model="type" ng-show="false"> -->
+
+                        <div id="grid3" ui-grid="trialBalanceDetailsList" ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-exporter class="grid" style="height:400px">
+                            <div class="nodatatxt" ng-if="trialBalanceDetailsList.data.length==0">No Records Found</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+    </div>
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="closeModal()">Cancel</button>
+
+    </div>
+    </form>
+</div>

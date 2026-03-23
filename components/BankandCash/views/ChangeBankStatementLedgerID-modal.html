@@ -1,0 +1,186 @@
+<div class="modal-content" cg-busy="promise">
+    <div class="modal-header dialog-header-confirm btn-default">
+        <button type="button" class="close" ng-click="cancelConfirmModal()" data-dismiss="modal" aria-label="Close"
+            style="font-size:30px!important; color: red!important;"><span aria-hidden="false">&times;</span></button>
+        <h4 class="modal-title">Change Matched Account</h4>
+    </div>
+    <div class="modal-body ">
+        <!-- <p>Here -{{MatchedAccount.selected.ledgerID }}</p>
+        <p>Here -{{StatementID}}</p>
+        <p>Here -{{tableSelection.row}}</p> "doc_id": "1069","description": "Testing Receipt","tx_date": 1764527400000,
+
+ -->
+        <div class="form-horizontal">
+            <div class="form-group" style="padding:3px">
+                <label class="col-lg-3 control-label" style="text-align:left!important">Select Ledger
+                </label>
+                <div class="col-lg-8">
+                    <ui-select ng-model="MatchedAccount.selected" theme="bootstrap" limit="20" search-enabled="true"
+                        reset-search-input="true" style="color:black;width:100%;" title="Choose an Ledger"
+                        on-select="GetExistingTransactionList(MatchedAccount.selected.ledgerID, existingTrasactionDetails);"
+                        required>
+                        <ui-select-match
+                            placeholder="Select Ledger">{{$select.selected.strAccountHeadName}}</ui-select-match>
+                        <ui-select-choices repeat="ledger in masterList| filter: $select.search | limitTo:$select.limit"
+                            refresh-delay="0">
+                            <span ng-bind-html="ledger.strAccountHeadName | highlight: $select.search"></span><br />
+                            <small
+                                ng-bind-html="ledger.rootGroupName+' - '+ledger.strAccountPrimaryHead | highlight: $select.search"></small>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center reconcile-tab-wrapper">
+            <div class="btn-group reconcile-tabs">
+                 <button type="button" class="btn" ng-class="{'btn-warning active-tab': reconcileMode === 'UNRECONCILE',
+                           'btn-outline-warning': reconcileMode !== 'UNRECONCILE'}"
+                    ng-click="setReconcileMode('UNRECONCILE')">
+                    Un-Reconcile
+                </button>
+                <button type="button" class="btn" ng-class="{'btn-success active-tab': reconcileMode === 'RECONCILE',
+                           'btn-outline-success': reconcileMode !== 'RECONCILE'}"
+                    ng-click="setReconcileMode('RECONCILE')">
+                    Reconcile
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Ledger List -->
+        <div class="row" style="margin-top:10px;" ng-show="reconcileMode === 'UNRECONCILE'">
+            <div class="col-lg-12">
+                <!-- WHEN DATA EXISTS -->
+                <div ng-if="ExistingTransactionList.length" class="table-responsive table-scroll">
+                    <table class="table table-bordered table-hover table-condensed">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;"></th>
+                                <th style="width:60px;">Doc Id</th>
+                                <th style="width:130px;">Transaction Date</th>
+                                <th style="width:130px;">Bank Date</th>
+                                <th>Particular</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="ledger in ExistingTransactionList" ng-if="!ledger.bankDate"
+                                ng-class="{'table-active': ledger === tableSelection.row}" style="cursor:pointer;"
+                                ng-click="tableSelection.row = ledger">
+                                <td class="text-center">
+                                    <input type="radio" name="ledgerSelection" ng-model="tableSelection.row"
+                                        ng-value="ledger">
+                                </td>
+                                <td>{{ledger.docID}}</td>
+                                <td>{{ledger.transactionDate | date:'dd-MMM-yy'}}</td>
+                                <td>
+                                    <span ng-if="ledger.bankDate">
+                                        {{ ledger.bankDate | date:'dd-MMM-yy' }}
+                                    </span>
+                                    <span ng-if="!ledger.bankDate" class="text-muted">
+                                        Not Set
+                                    </span>
+                                </td>
+                                <td>{{ledger.description}}</td>
+                                <td style="text-align:right">{{ledger.amount}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- When no data -->
+                <div ng-if="!ExistingTransactionList.length" class="text-muted text-center"
+                    style="padding:20px; font-weight:600; font-size:18px;">
+                    No Transaction List found
+                </div>
+            </div>
+        </div>
+
+        <!-- Ledger List -->
+        <div class="row" style="margin-top:10px;" ng-show="reconcileMode === 'RECONCILE'">
+            <div class="col-lg-12">
+                <!-- WHEN DATA EXISTS -->
+                <div ng-if="ExistingTransactionList.length" class="table-responsive table-scroll">
+                    <table class="table table-bordered table-hover table-condensed">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;"></th>
+                                <th style="width:60px;">Doc Id</th>
+                                <th style="width:130px;">Transaction Date</th>
+                                <th style="width:130px;">Bank Date</th>
+                                <th>Particular</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="ledger in ExistingTransactionList" ng-if="ledger.bankDate"
+                                ng-class="{'table-active': ledger === tableSelection.row}" style="cursor:pointer;"
+                                ng-click="tableSelection.row = ledger">
+                                <td class="text-center">
+                                    <input type="radio" name="ledgerSelection" ng-model="tableSelection.row"
+                                        ng-value="ledger">
+                                </td>
+                                <td>{{ledger.docID}}</td>
+                                <td>{{ledger.transactionDate | date:'dd-MMM-yy'}}</td>
+                                <td>
+                                    <span ng-if="ledger.bankDate">
+                                        {{ ledger.bankDate | date:'dd-MMM-yy' }}
+                                    </span>
+                                    <span ng-if="!ledger.bankDate" class="text-muted">
+                                        Not Set
+                                    </span>
+                                </td>
+                                <td>{{ledger.description}}</td>
+                                <td style="text-align:right">{{ledger.amount}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- When no data -->
+                <div ng-if="!ExistingTransactionList.length" class="text-muted text-center"
+                    style="padding:20px; font-weight:600; font-size:18px;">
+                    No Transaction List found
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer ">
+        <button class="btn btn-cmd btn-danger" ng-click="cancelConfirmModal()">Cancel</button>
+        <button class="btn btn-cmd btn-success" ng-disabled="!MatchedAccount.selected.ledgerID"
+            ng-click="changeReconciledMatchedAccountLedger(MatchedAccount.selected.ledgerID , StatementID ,tableSelection.row)">Confirm</button>
+    </div>
+</div>
+
+<style>
+.table-scroll thead th {
+    position: sticky;
+    top: 0;
+    background: #f8f9fa;
+    z-index: 2;
+}
+.table-scroll {
+    max-height: 350px;   /* adjust as needed */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+    .reconcile-tab-wrapper {
+        margin: 15px 0;
+    }
+
+    .reconcile-tabs .btn {
+        padding: 6px 22px;
+        font-weight: 600;
+        min-width: 140px;
+        border-width: 2px;
+    }
+
+    .reconcile-tabs .btn+.btn {
+        margin-left: 10px;
+    }
+
+    /* Active tab shadow */
+    .active-tab {
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+</style>

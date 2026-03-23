@@ -1,0 +1,157 @@
+<div cg-busy="promise" data-ng-controller="ReportController"
+    ng-init="toggleState=false; initCashFlowIncomeExpenseReport(); getIncomeExpenseCashFlow(fyName.selected.startDate, fyName.selected.endDate);">
+    <div class="pageheader">
+        <div style="display:flex; align-items:center; gap:10px; ">
+            <h2><strong>
+                    <i class="fa fa-file"
+                        style="font-size: 26px;color: #343434;background: #fff;border: 2px solid #343434;padding: 6px;margin-right: 8px;display: inline-flex;align-items: center;justify-content: center;width: 36px;height: 38px;"></i>
+                </strong>
+ {{ toggleState ? 'Expense' : 'Income' }} Cash Flow Statement
+            </h2>
+            <div style="display:flex; width: 60%;">
+                <div class="col-md-6" style="margin-top: -6px;">
+                    <!-- <ta-date-range-picker ng-model="dateRange" ranges="customRanges"
+                                    callback="getCashFlow(dateRange.start,dateRange.end)">
+                                </ta-date-range-picker> -->
+                    <ui-select ng-model="fyName.selected" theme="bootstrap" search-enabled="false"
+                        reset-search-input="false" ng-disabled="disabled" style="width: 200px; color:black"
+                        on-select="getIncomeExpenseCashFlow(fyName.selected.startDate,fyName.selected.endDate,SearchBy.selected.SearchBy)"
+                        title="Choose an Year">
+                        <ui-select-match class="ui-select-match"
+                            placeholder="Select Year">{{$select.selected.fyName}}</ui-select-match>
+                        <ui-select-choices class="ui-select-choices"
+                            repeat="fyName in financialYear | orderBy:'-data' | filter: $select.search"
+                            refresh-delay="0">
+                            <span ng-bind-html="fyName.fyName | highlight: $select.search"></span>
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="breadcrumb-wrapper" style="display: flex;">
+                <div>
+                    <p class="input-group">
+                        <label class="switch switch-primary">
+                            <span style="vertical-align:5px!important">Income</span>&nbsp;&nbsp;
+                            <input type="checkbox" id="toggle" ng-model="toggleState" ng-change="toggleDiv()"
+                                style="color:#000">
+                            <i></i>&nbsp;&nbsp;<span style="vertical-align:5px!important">Expense</span>
+                        </label>
+                    </p>
+                </div>
+                <div uib-dropdown-toggle uib-dropdown dropdown-append-to-body uib-tooltip="More Option"
+                    tooltip-placement="bottom" style="display:inline-block; vertical-align:middle; margin-left:5px;">
+
+                    <span>
+                        <i class="fa fa-ellipsis-v"
+                            style="border:none;font-size:18px; cursor:pointer; vertical-align:middle; margin-top:-2px; transition: transform 0.2s, color 0.2s;"
+                            onmouseenter="this.style.color='#007bff'; this.style.transform='scale(1.2)';"
+                            onmouseleave="this.style.color=''; this.style.transform='scale(1)';">
+                        </i>
+                    </span>
+                    <!-- Dropdown menu -->
+                    <ul class="dropdown-menu dropdown-menu-right" uib-dropdown-menu role="menu">
+                        <li><a href="#/components/Trialbalance/views/IncomeReport">Income Statement</a></li>
+                        <li><a href="#/components/Trialbalance/views/ExpenseReport">Expense Statement</a></li>
+                        <li><a href="#/components/report/views/receivableReport">Receivable Statement</a></li>
+                        <li><a href="#/components/report/views/payableReport">Payable Statement</a></li>
+                        <li><a href="#/components/report/views/fixedAssetReport">Fixed Asset </a></li>
+                        <li><a href="#/components/report/views/InvestmentAssetReport">Investment Asset</a></li>
+                        <li><a href="#/components/report/views/cashflowReport-Income-Expense">Cash Flow Report (Income ,
+                                Expense)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page">
+        <div class="row">
+            <div class="col-xs-12 col-md-12 col-lg-12">
+                <section class="panel panel-default">
+                    <div class="row">
+                        <div class="col-xs-12 col-md-9 col-lg-12">
+                            <div class="panel-body" ng-show="!toggleState">
+                                <uib-tabset class="tab-block" active="Tab.selectedIndex" id="nav-tab">
+                                    <uib-tab heading="Annual" index="1">
+                                        <div class="panel-body">
+                                            <div id="grid2" ui-grid="AnnualCashFlowIncomeListLedger"
+                                                ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view
+                                                ui-grid-cellNav ui-grid-exporter class="grid" style="height:460px">
+                                                <div class="nodatatxt"
+                                                    ng-if="AnnualCashFlowIncomeListLedger.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                    <uib-tab heading="Quarterly" index="2">
+                                        <div class="panel-body">
+                                            <div id="grid3" ui-grid="cashFlowIncomeQuaterlyList"
+                                                ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view
+                                                ui-grid-cellNav ui-grid-exporter class="grid" style="height:460px">
+                                                <div class="nodatatxt"
+                                                    ng-if="cashFlowIncomeQuaterlyList.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                    <uib-tab heading="Monthly" index="3">
+                                        <div class="panel-body">
+                                            <div id="grid3" ui-grid="cashFlowIncomeMonthlyList"
+                                                ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view
+                                                ui-grid-cellNav ui-grid-exporter class="grid" style="height:460px">
+                                                <div class="nodatatxt" ng-if="cashFlowIncomeMonthlyList.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                </uib-tabset>
+                            </div>
+                            <div class="panel-body" ng-show="toggleState">
+                                <uib-tabset class="tab-block" active="Tab.selectedIndex" id="nav-tab">
+                                    <uib-tab heading="Annual" index="1">
+                                        <div class="panel-body">
+                                            <div id="grid2" ui-grid="AnnualCashFlowExpenseListLedger"
+                                                ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view
+                                                ui-grid-cellNav ui-grid-exporter class="grid" style="height:460px">
+                                                <div class="nodatatxt"
+                                                    ng-if="AnnualCashFlowExpenseListLedger.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                    <uib-tab heading="Quarterly" index="2">
+                                        <div class="panel-body">
+                                            <div id="grid3" ui-grid="cashFlowExpenseQuaterlyList"
+                                                ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view
+                                                ui-grid-cellNav ui-grid-exporter class="grid" style="height:460px">
+                                                <div class="nodatatxt"
+                                                    ng-if="cashFlowExpenseQuaterlyList.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                    <uib-tab heading="Monthly" index="3">
+                                        <div class="panel-body">
+                                            <div id="grid3" ui-grid="cashFlowExpenseMonthlyList"
+                                                ui-grid-resize-columns="true" ui-grid-auto-resize ui-grid-tree-view
+                                                ui-grid-cellNav ui-grid-exporter class="grid" style="height:460px">
+                                                <div class="nodatatxt"
+                                                    ng-if="cashFlowExpenseMonthlyList.data.length==0">
+                                                    No Records Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </uib-tab>
+                                </uib-tabset>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+<!-- <div class="cg-busy-default-wrapper">
+
+    <div class="cg-busy-default-sign" >
+ 
+       <div class="cg-busy-default-spinner">
+          <div class="bar1" ></div>
+          <div class="bar2"></div>
+          <div class="bar3"></div>
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+          <div class="bar6"></div>
+          <div class="bar7"></div>
+          <div class="bar8"></div>
+          <div class="bar9"></div>
+          <div class="bar10"></div>
+          <div class="bar11"></div>
+          <div class="bar12" ></div>
+       </div>
+ 
+       <div class="cg-busy-default-text" >Application initializing... </div>
+ 
+    </div>
+ 
+ </div> -->
+
+
+     <style>
+         .loader-wrapper {
+             text-align: center;
+             position: relative;
+         }
+         .loader {
+             border: 8px solid #f3f3f3; /* Light grey */
+             border-top: 8px solid #3498db; /* Blue */
+             border-radius: 50%;
+             width: 50px;
+             height: 50px;
+             animation: spin 1s linear infinite;
+             margin-top: -5%;
+             margin-left: -2%;
+             margin-bottom: 20px;
+             position: absolute;
+             top: 50%;
+             left: 50%;
+             transform: translate(-50%, -50%);
+         }
+ 
+         @keyframes spin {
+             0% { transform: rotate(0deg); }
+             100% { transform: rotate(360deg); }
+         }
+ 
+         .loading-text {
+             font-size: 18px;
+             margin-top: 20%;
+             color: #3498db;
+            }
+     </style>
+     <div class="loader-wrapper" data-ng-controller="AppCtrl">
+         <div class="loader"></div>
+         <div class="loading-text">Application initializing...</div>
+     </div>
+
+<!-- 
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .loader-wrapper {
+            text-align: center;
+            position: relative;
+        }
+
+        .dotted-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .dotted-spinner div {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3498db; /* Blue */
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .dotted-spinner div:nth-child(1) {
+            animation-delay: 0s;
+            top: 0;
+            left: 0;
+        }
+
+        .dotted-spinner div:nth-child(2) {
+            animation-delay: 0.2s;
+            top: 0;
+            left: 20px;
+        }
+
+        .dotted-spinner div:nth-child(3) {
+            animation-delay: 0.4s;
+            top: 0;
+            left: 40px;
+        }
+
+        .dotted-spinner div:nth-child(4) {
+            animation-delay: 0.6s;
+            top: 20px;
+            left: 0;
+        }
+
+        .dotted-spinner div:nth-child(5) {
+            animation-delay: 0.8s;
+            top: 20px;
+            left: 20px;
+        }
+
+        .dotted-spinner div:nth-child(6) {
+            animation-delay: 1s;
+            top: 20px;
+            left: 40px;
+        }
+
+        .dotted-spinner div:nth-child(7) {
+            animation-delay: 1.2s;
+            top: 40px;
+            left: 0;
+        }
+
+        .dotted-spinner div:nth-child(8) {
+            animation-delay: 1.4s;
+            top: 40px;
+            left: 20px;
+        }
+
+        .dotted-spinner div:nth-child(9) {
+            animation-delay: 1.6s;
+            top: 40px;
+            left: 40px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .loading-text {
+            font-size: 18px;
+            color: #3498db; /* Blue */
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-wrapper">
+        <div class="dotted-spinner">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="loading-text">Application initializing...</div>
+    </div>
+</body>
+</html> -->
+
+
+ 

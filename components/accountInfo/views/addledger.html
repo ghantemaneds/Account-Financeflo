@@ -1,0 +1,170 @@
+<style>
+    .modal-dialog {
+        width: 90% !important;
+        /* overflow-y: initial !important */
+    }
+    
+    .modal-body {
+        height: 60%;
+        /* overflow-y: auto; */
+    }
+
+    .uib-datepicker tbody .text-muted {
+      opacity: 0.5; /* Adjust opacity as needed */
+  }
+</style>
+
+<div class="modal-content" ng-init="initAddLedger()" data-ng-controller="AccountController" cg-busy="promise">
+    <div class="modal-header panel-heading dialog-header-confirm ">
+        <button type="button" class="close" ng-click="closeLedgerModal()" data-dismiss="modal" aria-label="Close" style="font-size: 37px!important; color: red!important;"><span
+                aria-hidden="false">&times;</span></button>
+        <div class="panel-heading">
+            <span class="text-large" style="font-size: 15px;"><strong> Add Ledger </strong></span>&nbsp;&nbsp;
+            <!-- <strong class="text-small"> </strong> -->
+        </div>
+    </div>
+    <div class="modal-body">
+        <form role="form" name="addLedgerForm" novalidate>
+            <fieldset>
+                <div class="form-horizontal">
+                    <div class="form-group form-group-sm">
+
+                        <div class="col-sm-6">
+                            <!-- <p>{{accountGroupID.selected}}</p> -->
+                            <div class="form-group required-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Group Account</label>
+                                <div class="col-sm-9">
+                                    <ui-select ng-model="accountGroupID.selected" theme="bootstrap" limit="20" search-enabled="true" reset-search-input="true" style="color:black;width:100%;" required>
+                                        <ui-select-match placeholder="Select Group Name">{{$select.selected.groupName}}</ui-select-match>
+                                        <ui-select-choices repeat="type in groupList | filter: $select.search | limitTo:$select.limit" refresh-delay="0">
+                                            <span ng-bind-html="'Category : ' +type.categoryName | highlight: $select.search"></span> <br />
+                                            <!-- <small ng-bind-html="type.rootName | highlight: $select.search"></small> -->
+                                            <span ng-bind-html="type.rootName + ' : ' + type.groupName | highlight: $select.search"></span><br />
+                                        </ui-select-choices>
+                                    </ui-select>
+                                </div>
+                            </div>
+
+                            <div class="form-group required-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Ledger Name</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="ledgerName" ng-model="addLedger.strAccountHeadName" minlength="3" maxlength="100" placeholder="Ledger name" class="form-control" required>
+                                    <div class="help-block" ng-show="addLedgerForm.ledgerName.$dirty && addLedgerForm.ledgerName.$invalid">
+                                        <small class="text-danger" ng-show="addLedgerForm.ledgerName.$error.required">Ledger name required</small>
+                                        <small class="text-danger" ng-show="addLedgerForm.ledgerName.$error.minlength">Ledger name is required to be at least 3 characters</small>
+                                        <small class="text-danger" ng-show="addLedgerForm.ledgerName.$error.maxlength">Ledger name cannot be longer than 100 characters</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group required-field ">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Type</label>
+                                <div class="col-sm-9">
+                                    <dl class="dl-vertical" style="margin-bottom:0px">
+                                        <dd>
+                                            <label class="ui-radio">
+                                                <input type="radio" value="D" ng-model="addLedger.ledgerType">
+                                                <span>Debit</span></label>
+                                            <label class="ui-radio no-req-field">
+                                                <input type="radio" value="C" ng-model="addLedger.ledgerType">
+                                                <span>Credit</span></label>
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+                            <div class="form-group required-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Opening Balance</label>
+                                <div class="col-sm-9">
+                                    <input type="text" class="form-control" name='openingBalance' placeholder="Amount " ng-model="addLedger.openingBalance" ng-maxlength="15" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" step="0.01" ng-disabled="((accountGroupID.selected.rootID==1) || (accountGroupID.selected.rootID==2))"
+                                        required>
+                                    <div class="help-block" ng-show="addLedgerForm.openingBalance.$dirty && addLedgerForm.openingBalance.$invalid">
+                                        <small class="error" ng-show="addLedgerForm.openingBalance.$error.pattern">Amount is invalid</small>
+                                        <small class="error" ng-show="addLedgerForm.openingBalance.$error.required">Amount is required</small>
+                                        <small class="error" ng-show="addLedgerForm.openingBalance.$error.maxlength">Amount is too long</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group optional-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Interest Balance</label>
+                                <div class="col-sm-9">
+                                    <input type="text" class="form-control" name='intOpnBalance' placeholder="Amount " ng-model="addLedger.intOpnBalance" ng-maxlength="15" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" step="0.01" ng-disabled="((accountGroupID.selected.rootID==1) || (accountGroupID.selected.rootID==2))"
+ required>
+                                    <div class="help-block" ng-show="addLedgerForm.intOpnBalance.$dirty && addLedgerForm.intOpnBalance.$invalid">
+                                        <small class="error" ng-show="addLedgerForm.intOpnBalance.$error.pattern">Amount is invalid</small>
+                                        <small class="error" ng-show="addLedgerForm.intOpnBalance.$error.required">Amount is required</small>
+                                        <small class="error" ng-show="addLedgerForm.intOpnBalance.$error.maxlength">Amount is too long</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group required-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Effective Date</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" ng-readonly="true" style="background-color: #fff;color:inherit" uib-datepicker-popup="dd-MMM-yy" ng-model="addLedger.effectiveDate" is-open="effectDate.opened" datepicker-options="{startingDay: 0,showWeeks: false}" show-button-bar="false"
+                                            required />
+                                        <span class="input-group-addon" ng-click="effectDate()"><i class="fa fa-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group required-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Type</label>
+                                <div class="col-sm-9 " style="padding-top:4px">
+                                    {{addLedger.accType.selected.label}}
+                                    <ui-select ng-model="addLedger.accType.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" style="color:black;width:100%;" ng-show="false" required>
+                                        <ui-select-match placeholder="Select A/c Type">{{$select.selected.label }} </ui-select-match>
+                                        <ui-select-choices repeat="type in accountTypeList | filter: $select.search | limitTo:$select.limit" refresh-delay="0">
+                                            <span ng-bind-html="type.label | highlight: $select.search"></span>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                </div>
+                            </div>
+
+                            <div class="form-group optional-field">
+                                <label class="col-sm-3 control-label" style="text-align:left!important">Report Groups</label>
+                                <div class="col-sm-9">
+                                    <ui-select multiple ng-model="addLedger.projectTags.selected" theme="bootstrap" limit="20" search-enabled="false" reset-search-input="false" ng-disabled="disabled" style="color:black;width:100%;" remove-selected="false">
+                                        <ui-select-match placeholder="Select Report Group">{{$item.projectAcronyms }} - {{$item.projectName }}
+                                        </ui-select-match>
+                                        <ui-select-choices repeat="projectTag in projectTags | filter: $select.search | limitTo:$select.limit" refresh-delay="0" ng-hide="!$select.open">
+                                            <span ng-bind-html="projectTag.projectAcronyms +'-'+projectTag.projectName | highlight: $select.search"></span><br />
+                                        </ui-select-choices>
+                                    </ui-select>
+                                    <!-- </ui-select-wrap>     -->
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--form-group-->
+                    <div class="col-sm-12">
+                        <div class="form-group optional-field">
+                            <label class="col-sm-3 control-label" style="text-align:left!important; ">Notes</label>
+                            <div class="col-sm-12" style=" margin-right: 200px;">
+                                <textarea class="form-control" placeholder="Enter Notes" name='description' style="resize:none" ng-model="addLedger.description" ng-pattern="/^[w+(\s\w+)/&quot&quot\\\]\[:;.|=,+-_&*?<>]+$/"></textarea>
+                                <div class="help-block" ng-show="addLedgerForm.description.$dirty && addLedgerForm.description.$invalid">
+                                    <small class="text-danger" ng-show="addLedgerForm.description.$error.required">Notes is
+                                        required</small>
+                                    <small class="text-danger" ng-show="addLedgerForm.description.$error.pattern">Notes is
+                                        required</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!--form-horizontal-->
+
+                <br />
+            </fieldset>
+            <div class="navbar navbar-absolute-bottom text-right">
+                <button class="btn  btn-success" ng-disabled="addLedgerForm.$invalid" ng-click='addLedgerForm.$valid && addLedgerDetails(accountGroupID.selected.groupdID)'> Save </button>
+                <button class="btn btn-danger" ng-click="closeLedgerModal()"> Cancel </button>
+            </div>
+        </form>
+    </div>
+</div>

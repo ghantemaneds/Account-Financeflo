@@ -1,0 +1,28 @@
+<style>
+    .modal[modal-render][index="1"] .modal-dialog {
+        width: 45% !important;
+        max-width: 45% !important;
+    }
+
+    .modal-body {
+        height: 30%;
+    }
+</style> 
+    <div class="modal-content" >
+      <div class="modal-header  {{resultCss}}">
+        <button class="close" style="font-weight:bold" ></button>
+        <h4 class="modal-title" ><i class="fa {{resultIcon}}"></i> {{result.title}}</h4>		
+      </div>
+	  
+      <div class="modal-body">
+        <p class="{{resultMsgCss}}">{{result.message}} </p>
+      </div>
+	  
+      <div class="modal-footer ">
+         <button  data-dismiss="modal" class="btn btn-primary btn-success" ng-show="result.showYesBtn" ng-click="this[result.method]();this[result.methodCancel]()" >Ok</button>
+         <button  data-dismiss="modal" class="btn btn-primary btn-success" ng-show="result.showLoginBtn" ng-click="logout()" >Login Again</button>
+		 <button  class="btn btn-primary btn-danger" ng-show="result.showNoBtn"  ng-click="cancel()">Cancel</button>
+      </div>
+    </div>
+ 
+  

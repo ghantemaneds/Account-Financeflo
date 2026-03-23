@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Excel Viewer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  min-height:100vh;
+  padding:40px 20px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  background:#fff;
+  border-radius:12px;
+  padding:30px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  font-size:24px;
+  font-weight:600;
+  color:#333;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  align-items:center;
+}
+
+input[type="file"]{
+  padding:8px;
+}
+
+select{
+  padding:8px 12px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+
+select:focus{
+  outline:none;
+  border-color:#667eea;
+}
+
+.table-wrapper{
+  margin-top:20px;
+  max-height:500px;
+  overflow:auto;
+  border:1px solid #eee;
+  border-radius:8px;
+}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  font-size:14px;
+}
+
+th, td{
+  padding:10px;
+  border-bottom:1px solid #eee;
+}
+
+th{
+  background:#f8f9fc;
+  font-weight:600;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+
+tr:nth-child(even){
+  background:#fafafa;
+}
+
+tr:hover{
+  background:#eef2ff;
+  transition:0.2s;
+}
+
+.footer-info{
+  margin-top:15px;
+  font-size:14px;
+  color:#555;
+}
+
+@media(max-width:768px){
+  .header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+}
+</style>
+</head>
+
+<body ng-controller="excelCtrl">
+
+<div class="container">
+
+<div class="header">
+  <h1>Excel Data Viewer</h1>
+  <div class="controls">
+    <!-- <input type="file" id="excel_file" accept=".xls,.xlsx"> -->
+    <select id="sheet_select" style="display:none;"></select>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <div id="excel_data"></div>
+</div>
+
+<div class="footer-info">
+  <span id="row_count"></span>
+</div>
+
+</div>
+
+
+<input type="file"
+       id="excelFile"
+       accept=".xlsx,.xls"
+       onchange="angular.element(this).scope().importExcel(this.files)"> 
+
+
+
+       
+
+<br><br>
+
+
+  <table border="1" ng-if="bankCashExcelData.length">
+
+<thead>
+<tr>
+<th ng-repeat="(key,value) in bankCashExcelData[0]">
+{{key}}
+</th>
+</tr>
+</thead>
+
+<tbody>
+<tr ng-repeat="row in bankCashExcelData">
+<td ng-repeat="(key,value) in row">
+{{value}}
+</td>
+</tr>
+</tbody>
+
+</table>
+ <script src="bankcash-service.js"></script>
+<script src="bankcash-controller.js"></script>
+
+<script>
+
+  
+
+let workbook;
+const fileInput = document.getElementById("excel_file");
+const sheetSelect = document.getElementById("sheet_select");
+
+fileInput.addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    workbook = XLSX.read(new Uint8Array(e.target.result), {type:"array"});
+    loadSheets();
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+function loadSheets(){
+  sheetSelect.innerHTML = "";
+  sheetSelect.style.display = "inline-block";
+
+  workbook.SheetNames.forEach((name)=>{
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    sheetSelect.appendChild(option);
+  });
+
+  showSheet(workbook.SheetNames[0]);
+}
+
+sheetSelect.addEventListener("change", function(){
+  showSheet(this.value);
+});
+
+function showSheet(sheetName){
+  const sheet = workbook.Sheets[sheetName];
+  const html = XLSX.utils.sheet_to_html(sheet);
+  document.getElementById("excel_data").innerHTML = html;
+
+  updateRowCount();
+}
+
+function updateRowCount(){
+  const table = document.querySelector("#excel_data table");
+  if(table){
+    document.getElementById("row_count").innerText =
+      "Total Rows: " + (table.rows.length - 1);
+  }
+}
+
+</script>
+
+
+</body>
+</html>
